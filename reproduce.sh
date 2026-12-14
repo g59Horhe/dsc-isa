@@ -12,7 +12,7 @@
 #   collect   every wait-0 counter dataset in results/ (CV32E40P)                    3 min
 #   ibex      the scalar datasets on Ibex 2- and 3-stage                             1 min
 #   sweeps    data-port and instruction-port latency sweeps                          30 s
-#   align     the branch-target alignment term (rebuilds 368 binaries)               1 min
+#   align     the branch-target alignment term (rebuilds the zero-wait binaries)     5 min
 #   questions the reviewer questions that run binaries: both-port wait states (Q4),  15 s (+ one build)
 #             the alignment term at prefetch FIFO depth 4 (Q3, builds a patched core)
 #   syn       Sky130 synthesis: flat totals, per-module attribution, Ibex            1.5 min
@@ -72,8 +72,8 @@ PNF="-O3+-Isw/pulpnn/include+-Wno-error=int-conversion+-fno-tree-loop-distribute
 EVPN="1 2 5 6 7 9"                # PULP-NN runs also count stores (split stores) and jumps
 COREV_BIN=${COREV_BIN:-$HOME/tools/corev-gcc/bin}   # CORE-V GCC 14.1 (corev-openhw-gcc-ubuntu2204-20240530), for the PULP-NN builds with hardware loops
 # sweep.sh takes sources relative to sw/
-S_DEC="scalar_rv|dwconv_asm.c|-O2 scalar_xp|dwconv_asm.c|-O2+$XP unal_rv|dwconv_simd_asm.c|-O2 unal_xp|dwconv_simd_asm.c|-O2+$XP al_rv|dwconv_simd_al_asm.c|-O2 al_xp|dwconv_simd_al_asm.c|-O2+$XP"
-S_IF="scalar_rv|dwconv_asm.c|-O2+$CL scalar_xp|dwconv_asm.c|-O2+$XP+$CL unal_rv|dwconv_simd_asm.c|-O2+$CL unal_xp|dwconv_simd_asm.c|-O2+$XP+$CL al_rv|dwconv_simd_al_asm.c|-O2+$CL al_xp|dwconv_simd_al_asm.c|-O2+$XP+$CL"
+S_DEC="scalar_rv|dwconv_asm.c|-O2 scalar_xp|dwconv_asm.c|-O2+$XP unal_rv|dwconv_simd_asm.c|-O2 unal_xp|dwconv_simd_asm.c|-O2+$XP al_rv|dwconv_simd_al_asm.c|-O2 al_xp|dwconv_simd_al_asm.c|-O2+$XP pair_rv|dwconv_simd_pair_asm.c|-O2 pair_xp|dwconv_simd_pair_asm.c|-O2+$XP pairm_rv|dwconv_simd_pair_asm.c|-O2+-DPAIR_MERGE=1 pairm_xp|dwconv_simd_pair_asm.c|-O2+-DPAIR_MERGE=1+$XP"   # R13: + paired split (pair) and merge (pairm)
+S_IF="scalar_rv|dwconv_asm.c|-O2+$CL scalar_xp|dwconv_asm.c|-O2+$XP+$CL unal_rv|dwconv_simd_asm.c|-O2+$CL unal_xp|dwconv_simd_asm.c|-O2+$XP+$CL al_rv|dwconv_simd_al_asm.c|-O2+$CL al_xp|dwconv_simd_al_asm.c|-O2+$XP+$CL pair_rv|dwconv_simd_pair_asm.c|-O2+$CL pair_xp|dwconv_simd_pair_asm.c|-O2+$XP+$CL"
 S_IF_PW="pw_rv|pwconv_asm.c|-O2+$CL pw_xp|pwconv_asm.c|-O2+$XP+$CL pws_rv|pwconv_simd_asm.c|-O2+$CL pws_xp|pwconv_simd_asm.c|-O2+$XP+$CL"
 
 stage_sims()    { log sims; make -C harness all && make -C harness_ibex all ibex2b ibex3b; }   # ibex*b: RV32B=1, for the Zbb measurement
@@ -116,6 +116,39 @@ stage_collect() {
     K_PWB="$K_PWB pwb_${n}_rv|sw/$f.c|-O2 pwb_${n}_xp|sw/$f.c|-O2+$XP pwb_${n}_rv_clip|sw/$f.c|-O2+$CL pwb_${n}_xp_clip|sw/$f.c|-O2+$XP+$CL"; done
   collect pwb "32:16:8:8 64:16:8:8 128:16:8:8" "$K_PWB"
   collect Os_pw "$PW" "pw_C_Os|sw/pwconv.c|-Os pw_simd_C_Os|sw/pwconv_simd.c|-Os"
+  # review round R13: the paired-output 3x3 SIMD kernels (sw/dwconv_simd_pair_asm.c, PAIR_MERGE=0 split, 1 merge), after PULP-NN's
+  # formulation, in every mode the 3x3 grid uses (results/clip_model.py's 3x3 SIMD cells, align_other.py, requant_mul_model.py)
+  PS=sw/dwconv_simd_pair_asm.c; FU2="-DREQUANT_CLIP=1+-DRQ_FUSE=1"
+  pk() { for m in 0 1; do echo -n "simd_pair${m}_asm_rv|$PS|-O2+-DPAIR_MERGE=$m$1 simd_pair${m}_asm_xp|$PS|-O2+-DPAIR_MERGE=$m+$XP$1 "; [ -n "${2:-}" ] && echo -n "simd_pair${m}_asm_rv_clip|$PS|-O2+-DPAIR_MERGE=$m+$CL$1 simd_pair${m}_asm_xp_clip|$PS|-O2+-DPAIR_MERGE=$m+$XP+$CL$1 "; [ -n "${3:-}" ] && echo -n "simd_pair${m}_asm_rv_clipf|$PS|-O2+-DPAIR_MERGE=$m+$FU2$1 simd_pair${m}_asm_xp_clipf|$PS|-O2+-DPAIR_MERGE=$m+$XP+$FU2$1 "; done; }
+  collect pair_dw3 "$DW" "$(pk '' c)"; collect zbb_pair_dw3 "$DW" "$(pk +-DREQUANT_ZBB=1)"
+  REAL_HDR_PREFIX=real/dw3 collect pair_real_dw3 "$DW" "$(pk '' c)"
+  for m in 1 2; do collect rqmul${m}_pair_dw3 "$DW" "$(pk +-DREQUANT_MUL=$m c f)"; done
+  PB="simd_pair0_asm_rv|$PS|-O2+-DPAIR_MERGE=0+-DREQUANT_BRANCH=1 simd_pair1_asm_rv|$PS|-O2+-DPAIR_MERGE=1+-DREQUANT_BRANCH=1"   # not-taken-branch saturation, RV32IMC control only
+  collect branch_pair_dw3 "$DW" "$PB"; REAL_HDR_PREFIX=real/dw3 collect branch_pair_real_dw3 "$DW" "$PB"
+  KBP=""; for e in $K_BLOCK; do case $e in blk_simd*|blk_full*) KBP="$KBP $e+-DBLOCK_PAIR=1";; esac; done   # the block on the paired kernel
+  collect block_pair "16:16:16" "$KBP" "-DREAL_HDR=real/block_16x16x16_16.h"
+  # review round R15: a bit-exact layer, MobileNetV1 Conv2d_3_depthwise with TFLite's requantisation (sw/requant.h REQUANT_TFL,
+  # sw/real/bx_dw3_*.h from sw/real/gen_bitexact.py); each run's count of outputs differing from TFLite's is its 'mismatch' row
+  # (results/bitexact_model.py)
+  T="-DREQUANT_TFL=1"; KBX="scalar_O3|sw/dwconv_opt.c|-O3+$T"
+  for c in "rv|" "xp|+$XP" "rv_clip|+$CL" "xp_clip|+$XP+$CL"; do n=${c%%|*}; f=${c#*|}
+    KBX="$KBX scalar_asm_$n|sw/dwconv_asm.c|-O2$f+$T"; for m in 0 1; do KBX="$KBX simd_pair${m}_asm_$n|$PS|-O2+-DPAIR_MERGE=$m$f+$T"; done; done
+  MISMATCH_ROW=1 REAL_HDR_PREFIX=real/bx_dw3 collect bx_dw3 "$DW" "$KBX"
+  # review round R17: the clip cells with RoundingDivideByPOT as cv.addRN (REQUANT_CLIP + RQ_FUSE), still bit-exact
+  TF="$T+-DREQUANT_CLIP=1+-DRQ_FUSE=1"; KBXF=""
+  for c in "rv_clipf|" "xp_clipf|+$XP"; do n=${c%%|*}; f=${c#*|}
+    KBXF="$KBXF scalar_asm_$n|sw/dwconv_asm.c|-O2$f+$TF"; for m in 0 1; do KBXF="$KBXF simd_pair${m}_asm_$n|$PS|-O2+-DPAIR_MERGE=$m$f+$TF"; done; done
+  MISMATCH_ROW=1 REAL_HDR_PREFIX=real/bx_dw3 collect bxf_dw3 "$DW" "$KBXF"
+  # review round R12: requantisation with a real multiplier (sw/requant.h REQUANT_MUL: 1 multiply-add-shift, 2 CMSIS-NN-style high
+  # multiply), the three hand-written grids with both clip forms (_clip: scalar add-and-shift then cv.clip; _clipf: cv.addRN) and -O3 C
+  # (results/requant_mul_model.py, checksums against requant_mul_ref.py)
+  FU="-DREQUANT_CLIP=1+-DRQ_FUSE=1"
+  rqgrid() { echo "${3}_rv|$2|-O2+$1 ${3}_xp|$2|-O2+$XP+$1 ${3}_rv_clip|$2|-O2+$CL+$1 ${3}_xp_clip|$2|-O2+$XP+$CL+$1 ${3}_rv_clipf|$2|-O2+$FU+$1 ${3}_xp_clipf|$2|-O2+$XP+$FU+$1"; }
+  for m in 1 2; do RM="-DREQUANT_MUL=$m"
+    collect rqmul${m}_dw3 "$DW" "$(rqgrid $RM sw/dwconv_asm.c scalar_asm) $(rqgrid $RM sw/dwconv_simd_asm.c simd_unal_asm) $(rqgrid $RM sw/dwconv_simd_al_asm.c simd_al_asm) scalar_O3|sw/dwconv_opt.c|-O3+$RM"
+    collect rqmul${m}_dw5 "$DW" "$(rqgrid $RM sw/dwconv5_os_asm.c dw5_os_asm) $(rqgrid $RM sw/dwconv5_simd_asm.c dw5_simd) dw5_C_O3|sw/dwconv5.c|-O3+$RM"
+    collect rqmul${m}_pw "$PW" "$(rqgrid $RM sw/pwconv_asm.c pw_asm) $(rqgrid $RM sw/pwconv_simd_asm.c pw_simd_asm) pw_C_O3|sw/pwconv.c|-O3+$RM"
+  done
   # PULP-NN: upstream GCC (pulpnn), CORE-V GCC without (pulpnncv0) and with (pulpnncv) hardware loops and post-increment;
   # each as a library build (PULPNN_LIB=1) and shape-specialised (_spec)
   for v in "pulpnn|1|rv32imc_xcvsimd_xcvalu|riscv32-unknown-elf-" "pulpnn_spec|0|rv32imc_xcvsimd_xcvalu|riscv32-unknown-elf-" \
@@ -142,17 +175,19 @@ stage_sweeps()  {
   KERNELS="$S_DEC" harness/sweep.sh > $OUT/decomp_latency_sweep.txt
   { for iw in 0 1 2 3; do echo "### IWAIT=$iw"; WAITS=0 IWAIT=$iw SHAPES="8:16:16 32:8:8" KERNELS="$S_IF" harness/sweep.sh; WAITS=0 IWAIT=$iw SHAPES="16:16:8:8" KERNELS="$S_IF_PW" harness/sweep.sh; done; } > $OUT/ifetch_latency_sweep.txt
 }
-stage_align()   { log align; (cd results && python3 align_term.py > ../$OUT/align_term.txt) && cp results/wait0_align.csv $OUT/; }
+stage_align()   { log align; (cd results && python3 align_term.py > ../$OUT/align_term.txt) && cp results/wait0_align.csv $OUT/
+  # review round R12: B_a and J for the other zero-wait sets and for the multiplier-requantisation runs (both rebuild every binary and assert its cycle count)
+  (cd results && python3 align_other.py > ../$OUT/align_other.md && python3 requant_mul_model.py --align > /dev/null && python3 bitexact_model.py --align > /dev/null) && cp results/wait0_align_other.csv results/wait0_rqmul_align.csv results/wait0_bx_align.csv $OUT/; }
 stage_questions() {   # Q4: the cycle model with wait states on both ports (96 runs); Q3: the alignment term with prefetch FIFO depth 4 (patched RTL copy in harness/obj_fifo4/)
   log questions
   (cd results && BOTH_PORTS_OUT=../$OUT/both_ports.csv python3 both_ports_model.py > ../$OUT/both_ports_model.md || echo "!! both_ports_model.py failed")
   (cd results && python3 align_rule_check.py > ../$OUT/align_rule_check.md || echo "!! align_rule_check.py failed")
 }
-stage_syn()     { log syn; make -C syn all attrib timing && make -C syn/ibex all wb0b wb1b; }   # timing = unplaced-netlist OpenSTA, kept as the negative example
+stage_syn()     { log syn; make -C syn all attrib timing booth && make -C syn/ibex all wb0b wb1b; }   # timing = unplaced-netlist OpenSTA, kept as the negative example
 stage_place()   { log place; make -C syn net-base-area net-pulp-area && make -C syn place-base place-pulp; }
 stage_models()  {
   log models
-  (cd results && for s in wait0_eqrequant_model.py wait0_decomp_model.py wait0_pw_model.py wait0_dw5_model.py dw5_os_model.py summary_kernels.py clip_model.py real_data_model.py block_model.py area_table.py pulpnn_model.py energy_model.py shapley_baselines.py time_adjusted.py saturation_model.py ibex_zbb_model.py stride2_model.py icache_check.py pw_blocked_model.py ubench_split.py; do python3 $s > ../$OUT/${s%.py}.md || echo "!! $s failed"; done; $VENV_PYTHON ibex_model.py > ../$OUT/ibex_model.md || echo "!! ibex_model.py failed (needs numpy)")
+  (cd results && for s in wait0_eqrequant_model.py wait0_decomp_model.py wait0_pw_model.py wait0_dw5_model.py dw5_os_model.py summary_kernels.py clip_model.py real_data_model.py block_model.py area_table.py pulpnn_model.py energy_model.py shapley_baselines.py time_adjusted.py saturation_model.py requant_mul_model.py ibex_zbb_model.py stride2_model.py icache_check.py pw_blocked_model.py ubench_split.py bitexact_model.py; do python3 $s > ../$OUT/${s%.py}.md || echo "!! $s failed"; done; $VENV_PYTHON ibex_model.py > ../$OUT/ibex_model.md || echo "!! ibex_model.py failed (needs numpy)")
   if [ -x "$COREV_BIN/riscv32-corev-elf-gcc" ]; then (cd results && COREV_BIN=$COREV_BIN python3 pulpnn_clip_loops.py > ../$OUT/pulpnn_clip_loops.md || echo "!! pulpnn_clip_loops.py failed"); else echo "!! $COREV_BIN/riscv32-corev-elf-gcc not found, skipping pulpnn_clip_loops.py"; fi
   [ -d paper ] && (cd results && python3 clip_model.py --latex ../paper/tab_decomp.tex --no-zbb > /dev/null && python3 area_table.py --latex ../paper/tab_area.tex > /dev/null)
   VENV_PYTHON=$VENV_PYTHON python3 results/paper_tables.py
@@ -183,7 +218,7 @@ for fn in ('decomp_latency_sweep.txt', 'ifetch_latency_sweep.txt'):
     if os.path.exists(f'{out}/{fn}'):
         a = sorted(l.split() for l in open(f'{out}/{fn}') if re.match(r'\d', l)); b = sorted(l.split() for l in open(f'results/{fn}') if re.match(r'\d', l))
         print(f'{fn:36s} {"identical" if a == b else "DIFFERS"}'); bad += a != b
-for fn in ('wait0_align.csv', 'both_ports.csv'):
+for fn in ('wait0_align.csv', 'wait0_align_other.csv', 'wait0_rqmul_align.csv', 'wait0_bx_align.csv', 'both_ports.csv'):
     if os.path.exists(f'{out}/{fn}'):
         same = open(f'{out}/{fn}').read() == open(f'results/{fn}').read(); print(f'{fn:36s} {"identical" if same else "DIFFERS"}'); bad += not same
 def ge(fn, pat):

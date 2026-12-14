@@ -24,11 +24,11 @@ def sets(base, where):   # -> {(shape,kernel): [(cycles, chk) per pad]}
     return out
 C = {}   # committed
 for b in ('wait0_decomp', 'wait0_clip_dw3', 'wait0_dw5', 'wait0_clip_dw5', 'wait0_dw5os', 'wait0_pw', 'wait0_clip_pw', 'wait0_eqrequant',
-          'wait0_real_dw3', 'wait0_clip_real_dw3', 'wait0_real_pw', 'wait0_clip_real_pw'):
+          'wait0_real_dw3', 'wait0_clip_real_dw3', 'wait0_real_pw', 'wait0_clip_real_pw', 'wait0_pair_dw3', 'wait0_pair_real_dw3'):   # R13: + paired 3x3
     C[b] = sets(b, R)
 N = {}
 for b, f in (('zbb_dw3', 'wait0_zbb_dw3'), ('zbb_dw5', 'wait0_zbb_dw5'), ('zbb_pw', 'wait0_zbb_pw'), ('zbb_real_dw3', 'wait0_zbb_real_dw3'), ('zbb_real_pw', 'wait0_zbb_real_pw'), ('br_dw3', 'wait0_branch_dw3'), ('br_dw5', 'wait0_branch_dw5'), ('br_pw', 'wait0_branch_pw'),
-             ('br_real_dw3', 'wait0_branch_real_dw3'), ('br_real_pw', 'wait0_branch_real_pw'), ('Os_dw', 'wait0_Os_dw'), ('Os_pw', 'wait0_Os_pw')):
+             ('br_real_dw3', 'wait0_branch_real_dw3'), ('br_real_pw', 'wait0_branch_real_pw'), ('zbb_pair_dw3', 'wait0_zbb_pair_dw3'), ('br_pair_dw3', 'wait0_branch_pair_dw3'), ('br_pair_real_dw3', 'wait0_branch_pair_real_dw3'), ('Os_dw', 'wait0_Os_dw'), ('Os_pw', 'wait0_Os_pw')):
     if os.path.exists(f'{M}/{f}_pad0.csv') and os.path.exists(f'{M}/{f}_pad1.csv'): N[b] = sets(f, M)
 best = lambda d, s, k: min(c for c, _, _ in d[(s, k)])
 instr = lambda d, s, k: min(d[(s, k)], key=lambda x: x[0])[2]
@@ -49,18 +49,19 @@ DW = ['8x16x16', '16x16x16', '8x32x32', '32x8x8']; PW = ['16x16x8x8', '8x8x16x16
 nout = {'3x3': lambda s: (lambda c, h, w: c * (h - 2) * (w - 2))(*map(int, s.split('x'))), '5x5': lambda s: (lambda c, h, w: c * (h - 4) * (w - 4))(*map(int, s.split('x'))),
         'pw': lambda s: (lambda ci, co, h, w: co * h * w)(*map(int, s.split('x')))}
 # family: (shapes, nofilter-set, clip-set, zbb-set, br-set, scalar_rv, scalar_xp, simd_rv, simd_xp, suffix for clip kernels)
-FAM = {'3x3': (DW, 'wait0_decomp', 'wait0_clip_dw3', 'zbb_dw3', 'br_dw3', 'scalar_asm_rv', 'scalar_asm_xp', 'simd_unal_asm_rv', 'simd_unal_asm_xp', '_clip'),
+FAM = {'3x3': (DW, 'wait0_decomp', 'wait0_clip_dw3', 'zbb_dw3', 'br_dw3', 'scalar_asm_rv', 'scalar_asm_xp', 'simd_pair0_asm_rv', 'simd_pair0_asm_xp', '_clip'),   # R13: paired SIMD cells
        '5x5': (DW, 'wait0_dw5os', 'wait0_dw5os', 'zbb_dw5', 'br_dw5', 'dw5_os_asm_rv', 'dw5_os_asm_xp', 'dw5_simd_rv', 'dw5_simd_xp', '_clip'),
        'pw': (PW, 'wait0_pw', 'wait0_clip_pw', 'zbb_pw', 'br_pw', 'pw_asm_rv', 'pw_asm_xp', 'pw_simd_asm_rv', 'pw_simd_asm_xp', '_clip')}
 def cell(fam, s, feat, sat):   # feat=(dp, ctl); sat in 'bf','clip','zbb','br'
     shapes, nf, cl, zb, br, srv, sxp, drv, dxp, suf = FAM[fam]
     k = [[srv, sxp], [drv, dxp]][feat[0]][feat[1]]
+    P3 = fam == '3x3' and feat[0]   # review round R13: the 3x3 SIMD cells are the paired-output kernel, in its own datasets
     if sat == 'bf':
-        d = C['wait0_dw5'] if (fam == '5x5' and feat[0]) else C[nf]; return best(d, s, k)
+        d = C['wait0_dw5'] if (fam == '5x5' and feat[0]) else C['wait0_pair_dw3'] if P3 else C[nf]; return best(d, s, k)
     if sat == 'clip':
-        d = C['wait0_clip_dw5'] if (fam == '5x5' and feat[0]) else C[cl]; return best(d, s, k + suf)
-    if sat == 'zbb': return best(N[zb], s, k)
-    if sat == 'br': return best(N[br], s, k)
+        d = C['wait0_clip_dw5'] if (fam == '5x5' and feat[0]) else C['wait0_pair_dw3'] if P3 else C[cl]; return best(d, s, k + suf)
+    if sat == 'zbb': return best(N['zbb_pair_dw3'] if P3 else N[zb], s, k)
+    if sat == 'br': return best(N['br_pair_dw3'] if P3 else N[br], s, k)
 print('# Saturation idiom and -Os\n')
 if 'zbb_dw3' in N:
     # checksums
@@ -68,8 +69,8 @@ if 'zbb_dw3' in N:
     for fam, (shapes, nf, cl, zb, br, srv, sxp, drv, dxp, suf) in FAM.items():
         for s in shapes:
             for k in (srv, sxp, drv, dxp):
-                ref = C['wait0_dw5'] if (fam == '5x5' and k.startswith('dw5_simd')) else C[nf]
-                if not chk_ok(N[zb], ref, s, k): bad.append((fam, s, k))
+                ref = C['wait0_dw5'] if (fam == '5x5' and k.startswith('dw5_simd')) else C['wait0_pair_dw3'] if k.startswith('simd_pair') else C[nf]
+                if not chk_ok(N['zbb_pair_dw3'] if k.startswith('simd_pair') else N[zb], ref, s, k): bad.append((fam, s, k))
     print(f'Zbb cells: checksums equal the committed branch-free cells: {"all" if not bad else bad}\n')
     print('## A. Zbb-style saturation (srai; cv.max; cv.min = 3 instructions, bounds in registers) as the saturation of every non-clip cell\n')
     print('| kernel | shape | scalar bf | scalar Zbb | scalar clip | full Xpulp | vs bf | vs Zbb | Shapley (Zbb grid): dp | ctl | clip over Zbb | bf->Zbb added first | Zbb->clip added last |')
@@ -88,7 +89,7 @@ if 'zbb_real_dw3' in N:
     print('\n## A2. Zbb-style saturation on real MobileNetV1 data (the clamp is exercised: 40 to 65% of outputs at 0, up to 7% at 255)\n')
     print('| kernel | shape | scalar bf (real) | scalar Zbb (real) | saved / output | full Xpulp (real) | speedup vs bf | vs Zbb | checksum |')
     print('|---|---|---|---|---|---|---|---|---|')
-    for fam, rs, rc, zs, srv, dxp in (('3x3', 'wait0_real_dw3', 'wait0_clip_real_dw3', 'zbb_real_dw3', 'scalar_asm_rv', 'simd_unal_asm_xp_clip'),
+    for fam, rs, rc, zs, srv, dxp in (('3x3', 'wait0_real_dw3', 'wait0_pair_real_dw3', 'zbb_real_dw3', 'scalar_asm_rv', 'simd_pair0_asm_xp_clip'),
                                       ('pw', 'wait0_real_pw', 'wait0_clip_real_pw', 'zbb_real_pw', 'pw_asm_rv', 'pw_simd_asm_xp_clip')):
         for s in FAM[fam][0]:
             bf = best(C[rs], s, srv); z = best(N[zs], s, srv); full = best(C[rc], s, dxp)
@@ -99,8 +100,8 @@ if 'br_dw3' in N:
     for fam, (shapes, nf, cl, zb, br, srv, sxp, drv, dxp, suf) in FAM.items():
         for s in shapes:
             for k in (srv, drv):
-                ref = C['wait0_dw5'] if (fam == '5x5' and k.startswith('dw5_simd')) else C[nf]
-                if not chk_ok(N[br], ref, s, k): bad.append((fam, s, k))
+                ref = C['wait0_dw5'] if (fam == '5x5' and k.startswith('dw5_simd')) else C['wait0_pair_dw3'] if k.startswith('simd_pair') else C[nf]
+                if not chk_ok(N['br_pair_dw3'] if k.startswith('simd_pair') else N[br], ref, s, k): bad.append((fam, s, k))
     print(f'\nBranchy cells, synthetic: checksums equal the committed cells: {"all" if not bad else bad}\n')
     print('## B. Not-taken-branch saturation in the RV32IMC-control hand kernels, synthetic data (never saturates)\n')
     print('| kernel | shape | scalar bf | scalar branchy | saved / output | SIMD rv bf | SIMD rv branchy | full Xpulp | speedup vs bf scalar | vs branchy scalar |')
@@ -113,11 +114,11 @@ if 'br_real_dw3' in N:
     print('\n## C. The same on real MobileNetV1 data (40 to 65% of outputs take the zero clamp)\n')
     print('| kernel | shape | scalar bf (real) | scalar branchy (real) | cost / output | SIMD rv bf | SIMD rv branchy | full Xpulp (real) | speedup vs bf | vs branchy | checksum |')
     print('|---|---|---|---|---|---|---|---|---|---|---|')
-    for fam, rs, rc, brs, srv, drv, dxp in (('3x3', 'wait0_real_dw3', 'wait0_clip_real_dw3', 'br_real_dw3', 'scalar_asm_rv', 'simd_unal_asm_rv', 'simd_unal_asm_xp_clip'),
-                                            ('pw', 'wait0_real_pw', 'wait0_clip_real_pw', 'br_real_pw', 'pw_asm_rv', 'pw_simd_asm_rv', 'pw_simd_asm_xp_clip')):
-        for s in FAM[fam][0]:
-            bf = best(C[rs], s, srv); b = best(N[brs], s, srv); sbf = best(C[rs], s, drv); sb = best(N[brs], s, drv); full = best(C[rc], s, dxp)
-            ok = chk_ok(N[brs], C[rs], s, srv) and chk_ok(N[brs], C[rs], s, drv)
+    for fam, rs, rc, brs, srv, drv, dxp, rsd, brsd in (('3x3', 'wait0_real_dw3', 'wait0_pair_real_dw3', 'br_real_dw3', 'scalar_asm_rv', 'simd_pair0_asm_rv', 'simd_pair0_asm_xp_clip', 'wait0_pair_real_dw3', 'br_pair_real_dw3'),
+                                            ('pw', 'wait0_real_pw', 'wait0_clip_real_pw', 'br_real_pw', 'pw_asm_rv', 'pw_simd_asm_rv', 'pw_simd_asm_xp_clip', 'wait0_real_pw', 'br_real_pw')):
+        for s in FAM[fam][0]:   # rsd, brsd: the SIMD cells' datasets (review round R13: the paired 3x3 kernel has its own)
+            bf = best(C[rs], s, srv); b = best(N[brs], s, srv); sbf = best(C[rsd], s, drv); sb = best(N[brsd], s, drv); full = best(C[rc], s, dxp)
+            ok = chk_ok(N[brs], C[rs], s, srv) and chk_ok(N[brsd], C[rsd], s, drv)
             print(f"| {fam} | {s} | {bf:,} | {b:,} | {(b-bf)/nout[fam](s):+.2f} | {sbf:,} | {sb:,} | {full:,} | {bf/full:.2f}x | {b/full:.2f}x | {'equal' if ok else 'DIFFERS'} |")
 if 'Os_dw' in N:
     print('\n## D. -Os baselines (GCC 16.1), all shapes, better alignment\n')

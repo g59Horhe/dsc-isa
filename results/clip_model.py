@@ -10,7 +10,7 @@ beside the order-dependent added-first and added-last values, the baseline's
 non-instruction cycle share, the cycle model applied to both sides, MACs per
 word loaded in the inner loop, and the model error over every hand-written run.
 Run from results/.  --latex PATH writes the paper's decomposition table; --no-zbb leaves out the Zbb rows (conference version)."""
-import csv, collections, glob, re, math, itertools, sys
+import os, csv, collections, glob, re, math, itertools, sys
 LATEX = sys.argv[sys.argv.index('--latex') + 1] if '--latex' in sys.argv else None
 def load(fn):
     d = collections.OrderedDict()
@@ -25,25 +25,31 @@ try:   # branch-target alignment term Ba and jump term J, measured per run by re
     JMP = {(r['shape'], r['kernel'], int(r['pad'])): int(r['jumps']) for r in csv.DictReader(open('wait0_align.csv'))}
 except FileNotFoundError:
     ALIGN = {}; JMP = {}
-def align(d, p):
+ALIGN_DS = {}   # review rounds R12-R13: B_a and J per dataset from align_other.py (the paired 3x3 kernels' sets among them)
+if os.path.exists('wait0_align_other.csv'):
+    for r in csv.DictReader(open('wait0_align_other.csv')): ALIGN_DS[(r['dataset'], r['shape'], r['kernel'], int(r['pad']))] = (int(r['ba']), int(r['jumps']))
+def align(d, p, base=None):
     """six-term model: add Ba (redirects whose target is a 32-bit instruction at 2 mod 4) and J (one cycle per jump) when measured"""
     for k, v in d.items():
-        v['ba'] = ALIGN.get((k[0], k[1], p), 0); v['j'] = JMP.get((k[0], k[1], p), 0); v['pred'] += v['ba'] + v['j']; v['resid'] = v['cycles'] - v['pred']
+        v['ba'], v['j'] = ALIGN_DS.get((base, k[0], k[1], p), (ALIGN.get((k[0], k[1], p), 0), JMP.get((k[0], k[1], p), 0)))
+        v['pred'] += v['ba'] + v['j']; v['resid'] = v['cycles'] - v['pred']
     return d
 def merge(*fns):
     out = [collections.OrderedDict(), collections.OrderedDict()]
     for base in fns:
-        for p in (0, 1): out[p].update(align(load(f'{base}_pad{p}.csv'), p))
+        for p in (0, 1): out[p].update(align(load(f'{base}_pad{p}.csv'), p, base))
     return out
 fam = {
- '3x3 depthwise': (merge('wait0_decomp', 'wait0_clip_dw3'), 'scalar_asm_rv', 'scalar_asm_xp', 'simd_unal_asm_rv', 'simd_unal_asm_xp', 'simd_unal_asm_rv_clip', 'simd_unal_asm_xp_clip', 'scalar_asm_rv_clip', 'scalar_asm_xp_clip', lambda s: (lambda c, h, w: c * (h - 2) * (w - 2))(*map(int, s.split('x'))), 'wait0_eqrequant', 'scalar_O3', 3, 14112),
+ # 3x3 SIMD cells: the paired-output kernel (sw/dwconv_simd_pair_asm.c, split form), the fastest formulation (review
+ # round R13, after PULP-NN's); the unaligned and aligned kernels stay in the CSVs for the comparison.
+ '3x3 depthwise': (merge('wait0_decomp', 'wait0_clip_dw3', 'wait0_pair_dw3'), 'scalar_asm_rv', 'scalar_asm_xp', 'simd_pair0_asm_rv', 'simd_pair0_asm_xp', 'simd_pair0_asm_rv_clip', 'simd_pair0_asm_xp_clip', 'scalar_asm_rv_clip', 'scalar_asm_xp_clip', lambda s: (lambda c, h, w: c * (h - 2) * (w - 2))(*map(int, s.split('x'))), 'wait0_eqrequant', 'scalar_O3', 1.5, 14112),
  # 5x5 scalar cells: the output-stationary kernel (sw/dwconv5_os_asm.c), the stronger of the two hand
  # baselines (dw5_os_model.py); the row-wise kernel's cells stay in the CSVs for the comparison.
  '5x5 depthwise': (merge('wait0_dw5', 'wait0_clip_dw5', 'wait0_dw5os'), 'dw5_os_asm_rv', 'dw5_os_asm_xp', 'dw5_simd_rv', 'dw5_simd_xp', 'dw5_simd_rv_clip', 'dw5_simd_xp_clip', 'dw5_os_asm_rv_clip', 'dw5_os_asm_xp_clip', lambda s: (lambda c, h, w: c * (h - 4) * (w - 4))(*map(int, s.split('x'))), 'wait0_dw5', 'dw5_C_O3', 10, 28800),
  '1x1 pointwise': (merge('wait0_pw', 'wait0_clip_pw'), 'pw_asm_rv', 'pw_asm_xp', 'pw_simd_asm_rv', 'pw_simd_asm_xp', 'pw_simd_asm_rv_clip', 'pw_simd_asm_xp_clip', 'pw_asm_rv_clip', 'pw_asm_xp_clip', lambda s: (lambda ci, co, h, w: co * h * w)(*map(int, s.split('x'))), 'wait0_pw', 'pw_C_O3', 4, 16384),
 }
 # act_words: inner-loop word loads per output in the best SIMD kernel, from the kernel structure
-# (3x3: one activation word per kernel row; 5x5: two activation words per kernel row; 1x1: CI/4 = 4 weight words
+# (3x3: three activation words per output pair, 1.5 per output; 5x5: two activation words per kernel row; 1x1: CI/4 = 4 weight words
 # at CI = 16, the pixel's activations being held in registers across the output channels).
 # macs: MACs at the headline shape.
 def shapley(cyc):
@@ -90,10 +96,10 @@ for name, (D, s_rv, s_xp, v_rv, v_xp, v_rvc, v_xpc, s_rvc, s_xpc, outs, o3base, 
            (1,0,0): c(v_rv), (1,1,0): c(v_xp), (1,0,1): c(v_rvc), (1,1,1): c(v_xpc)}
     sh = shapley(cyc); full = best(s0, v_xpc); base = best(s0, s_rv)
     # Zbb-style saturation (srai; cv.max; cv.min, bounds in registers; results/saturation_model.py) in the non-clip cells: wait0_zbb_* sets
-    ZB = {'3x3 depthwise': 'wait0_zbb_dw3', '5x5 depthwise': 'wait0_zbb_dw5', '1x1 pointwise': 'wait0_zbb_pw'}[name]
+    ZB = {'3x3 depthwise': ('wait0_zbb_dw3', 'wait0_zbb_pair_dw3'), '5x5 depthwise': ('wait0_zbb_dw5',), '1x1 pointwise': ('wait0_zbb_pw',)}[name]
     try:
         if '--no-zbb' in sys.argv: raise FileNotFoundError   # the conference table has no room for the Zbb rows
-        Z = merge(ZB); z = lambda k: min(Z[0][(s0, k)]['cycles'], Z[1][(s0, k)]['cycles'])
+        Z = merge(*ZB); z = lambda k: min(Z[0][(s0, k)]['cycles'], Z[1][(s0, k)]['cycles'])
         cycz = dict(cyc); cycz.update({(0,0,0): z(s_rv), (0,1,0): z(s_xp), (1,0,0): z(v_rv), (1,1,0): z(v_xp)}); shz = shapley(cycz)
     except FileNotFoundError:
         shz = None
@@ -110,6 +116,25 @@ for name, (D, s_rv, s_xp, v_rv, v_xp, v_rvc, v_xpc, s_rvc, s_xpc, outs, o3base, 
     af = (c(s_rv)/c(v_rv), c(s_rv)/c(s_xp), c(s_rv)/c(s_rvc)); al = (c(s_xpc)/c(v_xpc), c(v_rvc)/c(v_xpc), c(v_xp)/c(v_xpc))
     for i, lab in enumerate(("datapath", "control", "clip")): print(f"| {lab} | {af[i]:.2f}x | {al[i]:.2f}x | {sh[i]:.2f}x |")
     ix = {(0, 1): interaction(cyc, 0, 1), (0, 2): interaction(cyc, 0, 2), (1, 2): interaction(cyc, 1, 2)}
+    # review round R12: the three-way term of the 2^3 design on log-speedup (the dp x ctl second difference with clip over
+    # without it); the Shapley values split it equally among the three features
+    _v = lambda S: math.log(cyc[(0, 0, 0)] / cyc[S]); _d2 = lambda k: _v((1, 1, k)) - _v((1, 0, k)) - _v((0, 1, k)) + _v((0, 0, k))
+    ix3 = math.exp(_d2(1) - _d2(0))
+    if name.startswith('3x3'):   # review rounds R12-R13: best of the four SIMD formulations in every SIMD cell
+        _sfx = {(1, 0, 0): '_rv', (1, 1, 0): '_xp', (1, 0, 1): '_rv_clip', (1, 1, 1): '_xp_clip'}
+        _forms = ('simd_pair0_asm', 'simd_pair1_asm', 'simd_unal_asm', 'simd_al_asm')
+        _cb = dict(cyc); _win = {}
+        for k_, sf in _sfx.items():
+            _win[k_] = min(_forms, key=lambda f_: c(f_ + sf)); _cb[k_] = c(_win[k_] + sf)
+        _shb = shapley(_cb)
+        print(f"best formulation per cell ({name}, {s0}): {', '.join(f'{k_}: {v_}' for k_, v_ in _win.items())}; Shapley datapath {_shb[0]:.2f}x, control {_shb[1]:.2f}x, clip {_shb[2]:.2f}x; datapath only {c(s_rv)/_cb[(1,0,0)]:.2f}x")
+        for f_ in _forms:   # per output, full Xpulp, better alignment (Section VI-E's figures)
+            _v = best(s0, f_ + '_xp_clip'); _n = outs(s0)
+            print(f"3x3 formulation {f_} ({s0}, full Xpulp): {_v['cycles']:,} cycles, {_v['instr']/_n:.2f} instructions and {_v['split']/_n:.2f} split loads per output, {_v['cycles']/macs:.2f} cycles per MAC")
+        for f_ in _forms[1:]:   # the decomposition with each other formulation in all four SIMD cells, for comparison
+            _cf = dict(cyc); _cf.update({k_: c(f_ + sf) for k_, sf in _sfx.items()}); _sf = shapley(_cf)
+            print(f"with {f_} in every SIMD cell ({s0}): full Xpulp {c(s_rv)/_cf[(1,1,1)]:.2f}x; Shapley datapath {_sf[0]:.2f}x, control {_sf[1]:.2f}x, clip {_sf[2]:.2f}x")
+    print(f"three-way term ({name}, {s0}): {ix3:.2f}")
     print(f"pairwise Shapley interaction (factor on log-speedup, > 1: worth more together): datapath x control {ix[(0,1)]:.2f}, datapath x clip {ix[(0,2)]:.2f}, control x clip {ix[(1,2)]:.2f}")
     print(f"| product | | | {sh[0]*sh[1]*sh[2]:.2f}x (measured {c(s_rv)/c(v_xpc):.2f}x) |")
     if shz: print(f"\n{name}, {s0}, the same grid with a Zbb-style three-instruction saturation in every non-clip cell (wait0_zbb_*): full Xpulp {cycz[(0,0,0)]/cycz[(1,1,1)]:.2f}x over the Zbb scalar kernel; Shapley datapath {shz[0]:.2f}x, control {shz[1]:.2f}x, clip over Zbb {shz[2]:.2f}x")
@@ -140,7 +165,7 @@ for name, (D, s_rv, s_xp, v_rv, v_xp, v_rvc, v_xpc, s_rvc, s_xpc, outs, o3base, 
                       ("\\quad control + clip", f"{c(s_rv)/c(s_xpc):.2f}\\x"), ("\\quad datapath only", f"{c(s_rv)/c(v_rv):.2f}\\x"), ("\\quad datapath + control", f"{c(s_rv)/c(v_xp):.2f}\\x"),
                       ("\\quad datapath + clip", f"{c(s_rv)/c(v_rvc):.2f}\\x"), ("\\quad all three (full Xpulp)", f"{c(s_rv)/c(v_xpc):.2f}\\x"),
                       ("\\textit{pairwise interaction ($>1$: worth more together)}", None), ("\\quad datapath $\\times$ control", f"{ix[(0,1)]:.2f}"),
-                      ("\\quad datapath $\\times$ clip", f"{ix[(0,2)]:.2f}"), ("\\quad control $\\times$ clip", f"{ix[(1,2)]:.2f}")) if LATTICE else
+                      ("\\quad datapath $\\times$ clip", f"{ix[(0,2)]:.2f}"), ("\\quad control $\\times$ clip", f"{ix[(1,2)]:.2f}"), ("\\quad all three (three-way term)", f"{ix3:.2f}")) if LATTICE else
                      (("\\textit{added first, to the scalar kernel}", None), ("\\quad datapath alone", f"{af[0]:.2f}\\x"), ("\\quad control alone", f"{af[1]:.2f}\\x"), ("\\quad clip alone", f"{af[2]:.2f}\\x"),
                       ("\\textit{added last, on top of the other two}", None), ("\\quad datapath, last", f"{al[0]:.2f}\\x"), ("\\quad control, last", f"{al[1]:.2f}\\x"), ("\\quad clip, last", f"{al[2]:.2f}\\x"))),
                    ("\\textit{Zbb min/max saturation in the non-clip cells}", None if shz else "__skip__"), ("\\quad full Xpulp vs Zbb scalar", f"{cycz[(0,0,0)]/cycz[(1,1,1)]:.2f}\\x" if shz else "__skip__"),

@@ -96,6 +96,7 @@ static void init_data(void) {
 
 static void dwconv_asm(void) {
     for (int c = 0; c < CH; c++) {
+        RQ_CHANNEL(c);   /* the bit-exact mode's bias in tp; nothing otherwise */
         const signed char *wp = &weight[c][0][0];
         int w0 = wp[0], w1 = wp[1], w2 = wp[2], w3 = wp[3], w4 = wp[4],
             w5 = wp[5], w6 = wp[6], w7 = wp[7], w8 = wp[8];
@@ -192,7 +193,7 @@ static void dwconv_asm(void) {
                 const act_t *r0 = &input[c][oy * STRIDE][ox * STRIDE], *r1 = r0 + W, *r2 = r0 + 2 * W;
                 int s = r0[0]*w0 + r0[1]*w1 + r0[2]*w2 + r1[0]*w3 + r1[1]*w4 + r1[2]*w5
                       + r2[0]*w6 + r2[1]*w7 + r2[2]*w8;
-                *op++ = requant(s);
+                *op++ = requant(RQ_B(s, c));
             }
         }
     }
@@ -209,5 +210,8 @@ int main(void) {
         for (int y = 0; y < OH; y++)
             for (int x = 0; x < OW; x++)
                 sum += output[c][y][x];
+#ifdef BX_N   /* bit-exact mode (review round R15): report the outputs that differ from TFLite's reference kernels */
+    { int bad = 0; const unsigned char *o_ = (const unsigned char *)output; for (int i = 0; i < BX_N; i++) bad += o_[i] != bx_ref[i]; *(volatile int *)0x1000000C = bad; }
+#endif
     return sum & 0xFFFF;
 }

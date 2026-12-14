@@ -23,6 +23,9 @@ ALIGN = {}; JMP = {}
 if os.path.exists(f'{RES}/wait0_align.csv'):
     ALIGN = {(r['shape'], r['kernel'], int(r['pad'])): int(r['ba']) for r in csv.DictReader(open(f'{RES}/wait0_align.csv'))}
     JMP = {(r['shape'], r['kernel'], int(r['pad'])): int(r['jumps']) for r in csv.DictReader(open(f'{RES}/wait0_align.csv'))}
+ALIGN_DS = {}   # review rounds R12-R13: B_a and J per dataset for the sets align_other.py counts (the paired 3x3 kernels among them)
+if os.path.exists(f'{RES}/wait0_align_other.csv'):
+    for r in csv.DictReader(open(f'{RES}/wait0_align_other.csv')): ALIGN_DS[(r['dataset'], r['shape'], r['kernel'], int(r['pad']))] = (int(r['ba']), int(r['jumps']))
 def load(base, p, pre=''):   # pre: the kernel-name prefix of the set's rows in wait0_align.csv (s2_ for stride 2)
     d = collections.OrderedDict()
     for r in csv.DictReader(l for l in open(f'{RES}/{base}_pad{p}.csv') if not l.startswith('DONE')):
@@ -31,6 +34,7 @@ def load(base, p, pre=''):   # pre: the kernel-name prefix of the set's rows in 
     for k, v in d.items():
         v['instr'] = v['ev1']; v['ldstall'] = v['ev2']; v['loads'] = v['ev5']; v['brtaken'] = v['ev9']
         v['split'] = v['dread'] - v['loads']; v['ba'] = ALIGN.get((k[0], pre + k[1], p), 0); v['j'] = JMP.get((k[0], pre + k[1], p), 0)
+        if (base, k[0], k[1], p) in ALIGN_DS: v['ba'], v['j'] = ALIGN_DS[(base, k[0], k[1], p)]
         v['pred4'] = v['instr'] + 2 * v['brtaken'] + v['ldstall'] + v['split']; v['pred5'] = v['pred4'] + v['ba']; v['pred'] = v['pred5'] + v['j']
         v['resid4'] = v['cycles'] - v['pred4']; v['resid'] = v['cycles'] - v['pred']; v['pad'] = p
     return d
@@ -41,12 +45,13 @@ def merge(*bases):
     return out
 def best(D, s, k): return min(D[0][(s, k)], D[1][(s, k)], key=lambda v: v['cycles'])
 E = merge('wait0_eqrequant')
-D3 = merge('wait0_decomp', 'wait0_clip_dw3'); D5 = merge('wait0_dw5', 'wait0_clip_dw5', 'wait0_dw5os'); D1 = merge('wait0_pw', 'wait0_clip_pw')
+D3 = merge('wait0_decomp', 'wait0_clip_dw3', 'wait0_pair_dw3');   # review round R13: + the paired-output kernels
+D5 = merge('wait0_dw5', 'wait0_clip_dw5', 'wait0_dw5os'); D1 = merge('wait0_pw', 'wait0_clip_pw')
 # family: (data, shapes, O3 kernel, hand scalar cells (rv, xp, rv_clip, xp_clip), SIMD cells (rv, xp, rv_clip, xp_clip), MAC count fn, outputs fn, activation words per output)
 FAM = collections.OrderedDict([
   ('3\\x3 dw', dict(D=D3, shapes=DW, o3=('wait0_eqrequant', 'scalar_O3'), s=('scalar_asm_rv', 'scalar_asm_xp', 'scalar_asm_rv_clip', 'scalar_asm_xp_clip'),
-                    v=('simd_unal_asm_rv', 'simd_unal_asm_xp', 'simd_unal_asm_rv_clip', 'simd_unal_asm_xp_clip'),
-                    macs=lambda s: (lambda c, h, w: c * (h - 2) * (w - 2) * 9)(*map(int, s.split('x'))), outs=lambda s: (lambda c, h, w: c * (h - 2) * (w - 2))(*map(int, s.split('x'))), aw=3)),
+                    v=('simd_pair0_asm_rv', 'simd_pair0_asm_xp', 'simd_pair0_asm_rv_clip', 'simd_pair0_asm_xp_clip'),   # R13: paired outputs, split form
+                    macs=lambda s: (lambda c, h, w: c * (h - 2) * (w - 2) * 9)(*map(int, s.split('x'))), outs=lambda s: (lambda c, h, w: c * (h - 2) * (w - 2))(*map(int, s.split('x'))), aw=1.5)),
   ('5\\x5 dw', dict(D=D5, shapes=DW, o3=('wait0_dw5', 'dw5_C_O3'), s=('dw5_os_asm_rv', 'dw5_os_asm_xp', 'dw5_os_asm_rv_clip', 'dw5_os_asm_xp_clip'),
                     v=('dw5_simd_rv', 'dw5_simd_xp', 'dw5_simd_rv_clip', 'dw5_simd_xp_clip'),
                     macs=lambda s: (lambda c, h, w: c * (h - 4) * (w - 4) * 25)(*map(int, s.split('x'))), outs=lambda s: (lambda c, h, w: c * (h - 4) * (w - 4))(*map(int, s.split('x'))), aw=10)),
@@ -135,13 +140,13 @@ eq = [v for p in (0, 1) for v in E[p].values()]
 distinct = hw + [v for p in (0, 1) for k, v in E[p].items() if k[1] != 'scalar_asm']
 fullx = [v for base in ('wait0_clip_dw3', 'wait0_clip_dw5', 'wait0_clip_pw') for p in (0, 1) for k, v in load(base, p).items() if k[1].endswith('_xp_clip') and 'simd' in k[1]]   # full Xpulp: SIMD + hardware loops + clip
 extra = [v for base, pat in (('wait0_dw5', 'dw5_C_'), ('wait0_pw', 'pw_C_|pw_simd_C_'), ('wait0_block', 'blk_')) for p in (0, 1) for k, v in load(base, p).items() if re.match(pat, k[1])]
-def stats(rs, label):   # four terms; with Ba; the full model (Eq. 1, with Ba and J) as exact runs
-    e4 = [abs(v['resid4']) / v['cycles'] for v in rs]; e5 = [abs(v['cycles'] - v['pred5']) / v['cycles'] for v in rs]
-    return [label, str(len(rs)), P(sum(e4) / len(e4), 2), P(max(e4), 2), P(sum(e5) / len(e5), 2), P(max(e5), 2), f"{sum(v['resid'] == 0 for v in rs)} / {len(rs)}"]
+def stats(rs, label):   # review round R13: the four terms without B_a and J (what a counter-only model gives), and Eq. 1 itself
+    e4 = [abs(v['resid4']) / v['cycles'] for v in rs]; e = [abs(v['resid']) / v['cycles'] for v in rs]
+    return [label, str(len(rs)), P(sum(e4) / len(e4), 2), P(max(e4), 2), P(max(e), 2), f"{sum(v['resid'] == 0 for v in rs)} / {len(rs)}"]
 s2 = [v for p in (0, 1) for v in load('wait0_s2_dw3', p, 's2_').values()]   # review round R5: the sets the terms were not chosen on
 pwb = [v for p in (0, 1) for v in load('wait0_pwb', p).values()]   # review round R7: pointwise with the input channels in blocks, measured after the model was fixed
 fitrows = [stats(eq, 'equalised 3\\x3'), stats(hw, 'hand-written'), stats(fullx, '\\quad full Xpulp'), stats(distinct, 'all distinct'),
-           'MIDRULE', stats(extra, 'compiler, block'), stats(s2, 'stride 2, held out'), stats(pwb, '1\\x1 blocked')]   # PULP-NN's row is added after pulpnn_model.py runs, below
+           'MIDRULE', stats(extra, 'compiler, block'), stats(s2, 'stride 2'), stats(pwb, '1\\x1 blocked')]   # PULP-NN's row is added after pulpnn_model.py runs, below
 # residual histogram data
 bins = [0, 0.0025, 0.005, 0.01, 0.02, 0.04, 0.08]
 lab = ['0--0.25', '0.25--0.5', '0.5--1', '1--2', '2--4', '4--8']
@@ -176,7 +181,9 @@ for name, f in FAM.items():
             for j, feat in enumerate(('datapath', 'control', 'clip')):
                 figrows.append([f"{name.replace(chr(92)+'x', 'x').replace(' ', '')}-{feat}", f"{af[j]:.3f}", f"{sh[j]:.3f}", f"{al[j]:.3f}"])
     if name != '1\\x1 pw': rows.append('MIDRULE')
-write_tab('tab_decomp_all', 'llrrrrrrrrrrr', ['kernel', 'shape', 'hand cycles', 'full Xpulp', 'vs \\texttt{-O3}', 'vs hand', 'instr.\\ ratio', 'Eq.~1 both', 'Shapley dp', 'ctl', 'clip', 'split share', 'cyc/MAC'], rows)
+# review round R12: grouped header (a referee found the flat one hard to parse)
+write_tab('tab_decomp_all', 'llrrrrrrrrrrr', ['kernel', 'shape', 'hand', 'full Xpulp', 'vs \\texttt{-O3}', 'vs hand', 'instr.\\ ratio', 'Eq.~1', 'datapath', 'control', 'clip', '$A_{split}$ share', 'cyc/MAC'], rows,
+          prehead=' & & \\multicolumn{2}{c}{cycles} & \\multicolumn{4}{c}{speedup of full Xpulp} & \\multicolumn{3}{c}{Shapley values} & \\multicolumn{2}{c}{full Xpulp}')
 write_dat('fig_decomp', ['cell', 'first', 'shapley', 'last'], figrows)
 
 # ---------------------------------------------------------------- H. 5x5 two baselines
@@ -189,10 +196,13 @@ write_tab('tab_dw5', 'lrrrrrrrrrrrrr', ['shape', '\\texttt{-O3}', 'row-wise', 'o
 # ---------------------------------------------------------------- I. data-port latency sweep
 sw = {}
 for l in open(f'{RES}/decomp_latency_sweep.txt'):
-    m = re.match(r'(\S+)\s+(scalar_rv|scalar_xp|unal_rv|unal_xp|al_rv|al_xp)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)', l)
+    m = re.match(r'(\S+)\s+(scalar_rv|scalar_xp|unal_rv|unal_xp|al_rv|al_xp|pair_rv|pair_xp|pairm_rv|pairm_xp)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)', l)
     if m: sw[(m[1], m[2])] = [int(m[i]) for i in range(3, 7)]
 kmap = {'scalar_rv': ('scalar_asm_rv', 'scalar, RV32IMC ctl'), 'scalar_xp': ('scalar_asm_xp', 'scalar, Xpulp ctl'), 'unal_rv': ('simd_unal_asm_rv', 'SIMD unaligned, RV32IMC ctl'),
-        'unal_xp': ('simd_unal_asm_xp', 'SIMD unaligned, Xpulp ctl'), 'al_rv': ('simd_al_asm_rv', 'SIMD aligned, RV32IMC ctl'), 'al_xp': ('simd_al_asm_xp', 'SIMD aligned, Xpulp ctl')}
+        'unal_xp': ('simd_unal_asm_xp', 'SIMD unaligned, Xpulp ctl'), 'al_rv': ('simd_al_asm_rv', 'SIMD aligned, RV32IMC ctl'), 'al_xp': ('simd_al_asm_xp', 'SIMD aligned, Xpulp ctl'),
+        # review round R13: the paired-output kernels, split and merge
+        'pair_rv': ('simd_pair0_asm_rv', 'SIMD paired split, RV32IMC ctl'), 'pair_xp': ('simd_pair0_asm_xp', 'SIMD paired split, Xpulp ctl'),
+        'pairm_rv': ('simd_pair1_asm_rv', 'SIMD paired merge, RV32IMC ctl'), 'pairm_xp': ('simd_pair1_asm_xp', 'SIMD paired merge, Xpulp ctl')}
 rows = []; figrows = [[w] for w in range(4)]
 LAT_SHAPES = ['8x16x16', '32x8x8']   # the paper's Table VII: headline shape and the smallest window; every shape is in decomp_latency_sweep.txt
 for s in DW:
@@ -214,7 +224,7 @@ for l in open(f'{RES}/ifetch_latency_sweep.txt'):
     if m: cur = int(m[1]); continue
     m = re.match(r'(\S+)\s+(\S+)\s+(\d+)\s+\d+', l)
     if m and cur is not None: iw[(m[1], m[2], cur)] = int(m[3])
-rows = []; figrows = [[w] for w in range(4)]; pairs = [('scalar', 'scalar_rv', 'scalar_xp'), ('SIMD unaligned', 'unal_rv', 'unal_xp'), ('SIMD aligned', 'al_rv', 'al_xp')]
+rows = []; figrows = [[w] for w in range(4)]; pairs = [('scalar', 'scalar_rv', 'scalar_xp'), ('SIMD unaligned', 'unal_rv', 'unal_xp'), ('SIMD aligned', 'al_rv', 'al_xp'), ('SIMD paired', 'pair_rv', 'pair_xp')]
 shapes_iw = sorted(set(k[0] for k in iw), key=lambda s: (len(s), s))
 for s in shapes_iw:
     for lab, rv, xp in pairs:
@@ -224,15 +234,35 @@ for s in shapes_iw:
         if s == '8x16x16':
             for w in range(4): figrows[w].append(f"{x[w]/r[w]:.3f}")
 write_tab('tab_ifetch', 'llrrrrrrrrrrrr', ['shape', 'kernel', 'RV32IMC $w_i{=}0$', '1', '2', '3', 'Xpulp $w_i{=}0$', '1', '2', '3', 'ratio 0', '1', '2', '3'], rows)
-write_dat('fig_ifetch', ['w', 'scalar', 'unal', 'al'], figrows)
+write_dat('fig_ifetch', ['w', 'scalar', 'unal', 'al', 'pair'], figrows)
 
 # ---------------------------------------------------------------- K. area: headline table from area_table.py, per-module table from attrib_area.txt
 run(['python3', 'area_table.py', '--latex', f'{GEN}/tab_area.tex', '--routed']); run(['python3', 'clip_model.py', '--latex', f'{GEN}/tab_decomp.tex', '--lattice'])
 run(['python3', 'pw_blocked_model.py', '--latex', f'{GEN}/tab_pwb.tex'])   # review round R7: pointwise beyond 16 input channels
 run(['python3', 'pulpnn_model.py', '--latex', f'{GEN}/tab_pulpnn.tex', '--fit', f'{GEN}/pulpnn_fit.csv'])   # PULP-NN as the accelerated side (needs CORE-V GCC, COREV_BIN)
 pn = [dict(cycles=int(r['cycles']), resid4=int(r['cycles']) - int(r['pred4']), pred5=int(r['pred5']), resid=int(r['resid'])) for r in csv.DictReader(open(f'{GEN}/pulpnn_fit.csv'))]
-fitrows.append(stats(pn, 'PULP-NN'))   # four terms: split loads only; +B_a: with split stores and B_a; exact: with J too
-write_tab('tab_modelfit', 'lrrrrrr', ['runs', '$n$', '4 terms: mean', 'max', '$+B_a$: mean', 'max', 'exact'], fitrows)
+fitrows.append(stats(pn, 'PULP-NN'))   # without B_a, J: split loads only; Eq. 1: with split stores, B_a and J
+# review round R12: the zero-wait sets the model had not been checked on (align_other.py), and requantisation with a
+# multiplier (requant_mul_model.py --align), whose high-multiply scheme adds four cycles per mulh in every column
+oth = []; prd = []   # review round R13: the paired-output 3x3 runs get their own row
+for r in csv.DictReader(open(f'{RES}/wait0_align_other.csv')):
+    c_, p4 = int(r['cycles']), int(r['pred4']); (prd if r['group'] == 'paired 3x3' else oth).append(dict(cycles=c_, resid4=c_ - p4, pred5=p4 + int(r['ba']), resid=c_ - p4 - int(r['ba']) - int(r['jumps'])))
+RQA = {(int(r['mode']), r['family'], r['shape'], r['kernel'], int(r['pad'])): (int(r['ba']), int(r['jumps'])) for r in csv.DictReader(open(f'{RES}/wait0_rqmul_align.csv'))}
+def n_outputs(fam, s):
+    f = list(map(int, s.split('x'))); return f[1] * f[2] * f[3] if fam == 'pw' else f[0] * (f[1] - (2 if fam == 'dw3' else 4)) * (f[2] - (2 if fam == 'dw3' else 4))
+rqm = []
+for (m_, fam, s_, k_, p_), (ba_, j_) in RQA.items():
+    _d = load(f'wait0_rqmul{m_}_{fam}', p_)
+    if fam == 'dw3' and (s_, k_) not in _d: _d = load(f'wait0_rqmul{m_}_pair_dw3', p_)   # review round R13: the paired kernels' own datasets
+    v = _d[(s_, k_)]; p4 = v['pred4'] + (4 * n_outputs(fam, s_) if m_ == 2 else 0)
+    rqm.append(dict(cycles=v['cycles'], resid4=v['cycles'] - p4, pred5=p4 + ba_, resid=v['cycles'] - p4 - ba_ - j_))
+# review round R15: the bit-exact layer (bitexact_model.py --align), TFLite's requantisation, one mulh per output
+bxr = []
+for r in csv.DictReader(open(f'{RES}/wait0_bx_align.csv')):
+    c_, p4 = int(r['cycles']), int(r['pred4']) + 4 * n_outputs('dw3', r['shape'])
+    bxr.append(dict(cycles=c_, resid4=c_ - p4, pred5=p4 + int(r['ba']), resid=c_ - p4 - int(r['ba']) - int(r['jumps'])))
+fitrows += [stats(oth, 'other sets'), stats(prd, 'paired 3\\x3'), stats(rqm + bxr, 'multiplier')]   # R15: the bit-exact runs join the multiplier row (same mulh term)
+write_tab('tab_modelfit', 'lrrrrr', ['runs', '$n$', 'without $B_a$, $J$: mean', 'max', 'Eq.~1: max', 'exact'], fitrows)
 rows = []; other = [0, 0, 0]; mods = []
 for l in open(f'{ROOT}/syn/build/attrib_area.txt'):
     m = re.match(r'(cv32e40p_core\S*|design total)\s+([\d,]+)\s+([\d,]+)\s+(-?[\d,]+)', l)
@@ -269,8 +299,11 @@ if rows: write_tab('tab_real', 'lrrrrr', ['layer, shape', 'outputs 0', 'at 255',
 bt = md_tables(run(['python3', 'block_model.py']))
 hdr, brows = bt[0]
 bshort = lambda n: esc(n).replace('SIMD asm, RV32IMC ctrl', 'SIMD, RV32IMC ctl').replace('SIMD + hw loops', 'SIMD + loops').replace('full Xpulp (+ clip)', 'full Xpulp').replace('C -O3', 'C \\texttt{-O3}').replace('fused store', 'fused')
-rows = [[bshort(r[0]), N(min(int(c.replace(',', '')) for c in r[1].split(' / '))), r[2], N(int(r[3].replace(',', ''))), N(int(r[6].replace(',', ''))), esc(r[8])] for r in brows]
-write_tab('tab_block', 'lrrrrr', ['block variant', 'cycles', 'cyc/MAC', '$I$', '$B_t$', 'resid.'], rows)
+# review round R12: every counter from the run at the better alignment (block_model.py), the full set of Eq. 1's terms
+I_ = lambda c: N(int(c.replace(',', '')))
+rows = [[bshort(r[0]), N(min(int(c.replace(',', '')) for c in r[1].split(' / '))), r[2], I_(r[4]), I_(r[7]), I_(r[8]), I_(r[9]), I_(r[10]), I_(r[11])] for r in brows]
+assert all(r[12] == '+0' for r in brows), 'Eq. 1 must be exact on every block row'
+write_tab('tab_block', 'lrrrrrrr', ['block variant', 'cycles', '$I$', '$B_t$', '$S_{lu}$', '$A_{split}$', '$B_a$', '$J$'], [r[:2] + r[3:] for r in rows], size='\\setlength{\\tabcolsep}{2.5pt}')
 
 # ---------------------------------------------------------------- N. Ibex (ibex_model.py stdout), headline shapes
 it = md_tables(run([VENV, 'ibex_model.py']))
@@ -287,7 +320,7 @@ def runs(*bases):   # distinct (shape, kernel, alignment) runs in wait-0 dataset
     for base in bases:
         for p in (0, 1):
             d = {(r['shape'], r['kernel']) for r in csv.DictReader(l for l in open(f'{RES}/{base}_pad{p}.csv') if not l.startswith('DONE'))}
-            n += len(d); ks |= {k for _, k in d}
+            n += len(d); ks |= {(base, k) for _, k in d}   # review round R12: kernels per dataset, so kernels x shapes x 2 = runs
             for s_, k in d: sh[(base, k)].add(s_)
     return len(ks), max(len(v) for v in sh.values()), n
 def ds(pat): return sorted(f[:-9] for f in os.listdir(RES) if re.fullmatch(pat, f[:-9] if f.endswith('_pad0.csv') else ''))
@@ -298,7 +331,7 @@ inv = []
 def irow(lab, k, s, al, n, use): inv.append([lab, str(k), str(s), al, N(n), use])
 def rset(lab, use, *pats):   # every dataset whose name matches one of the patterns
     k, s, n = runs(*[b_ for pt in pats for b_ in ds(pt)]); irow(lab, k, s, '2', n, use)
-def kcount(sets): return len({k[1] for b_, pat in sets for k in load(b_, 0) if re.search(pat, k[1])})
+def kcount(sets): return len({(b_, k[1]) for b_, pat in sets for k in load(b_, 0) if re.search(pat, k[1])})
 irow('equalised 3\\x3 set', *runs('wait0_eqrequant')[:2], '2', len(eq), 'Sec. IV, V')
 for fam, sets in (('3\\x3', (('wait0_decomp', 'asm'), ('wait0_clip_dw3', 'asm'))),
                   ('5\\x5, both loop orders', (('wait0_dw5', 'dw5_asm|dw5_simd'), ('wait0_clip_dw5', 'dw5_asm|dw5_simd'), ('wait0_dw5os', 'dw5_os'))),
@@ -314,15 +347,56 @@ rset('C at \\texttt{-Os}', 'Sec. V', r'wait0_Os_(dw|pw)')
 rset("compiler's saturation branches", 'Sec. XI', r'wait0_branch_(dw3|dw5|pw)')
 rset('real MobileNetV1 data', 'Sec. X, XI', r'wait0_(real|clip_real|zbb_real|branch_real)_(dw3|pw)')
 rset('synthetic data as unsigned', 'Sec. X', r'wait0_syn_(dw3|pw)')
-k_, s_, _ = runs(*ds(r'wait0_pulpnn(cv0|cv)?(_spec)?_(dw3|dw5|pw)')); irow('PULP-NN, six builds', k_, s_, '2', len(pn), 'Sec. IV, XI')
+k_, s_, n_ = runs(*ds(r'wait0_pulpnn(cv0|cv)?(_spec)?_(dw3|dw5|pw)')); irow('PULP-NN, six builds', k_, s_, '2', n_, 'Sec. IV, XI')   # R16: synthetic runs only (len(pn) also counted the real-data row below)
 rset('PULP-NN, six builds, real data', 'Sec. XI', r'wait0_pulpnn(cv0|cv)?(_spec)?_real_(dw3|pw)')
+rset('requantisation with a multiplier, two schemes', 'Sec. XI', r'wait0_rqmul[12]_(dw3|dw5|pw|pair_dw3)')   # review rounds R12-R13
+rset('bit-exact layer, TFLite requantisation', 'Sec. XI', r'wait0_bxf?_dw3')   # review rounds R15, R17 (fused clip cells)
+rset('paired 3\\x3 kernels: default, Zbb, real data, branch', 'Sec. VI', r'wait0_(pair|zbb_pair|pair_real|branch_pair|branch_pair_real)_dw3')   # review round R13
+k_, s_, n_ = runs('wait0_block_pair'); irow('block on the paired kernel', k_, 1, '2', n_, 'Sec. X')
 for c, lab in (('ibex2', '2-stage'), ('ibex3', '3-stage')):
     rset(f'Ibex {lab}, scalar kernels', 'Sec. XII', rf'wait0_{c}_(dw3|dw5|dw5os|pw)')
     rset(f'Ibex {lab} with bitmanip', 'Sec. XII', rf'wait0_{c}b_\w+')
 inv.append('MIDRULE')
 k_, s_, n_ = sweep_runs('decomp_latency_sweep.txt', 4); irow('data-port wait states 0 to 3', k_, s_, 'pad 0', n_, 'Sec. VIII')
-k_, s_, n_ = sweep_runs('ifetch_latency_sweep.txt', 1); irow('instruction-port wait states 0 to 3', k_, s_, 'pad 0', n_, 'Sec. VIII')
+k_, s_, n_ = sweep_runs('ifetch_latency_sweep.txt', 1); irow('instruction-port wait states 0 to 3', '8; 4', '2; 1', 'pad 0', n_, 'Sec. VIII')   # 8 depthwise kernels at 2 shapes, 4 pointwise at 1 (R13: + paired)
 bp = list(csv.DictReader(open(f'{RES}/both_ports.csv'))); irow('wait states on both ports', len({r['kernel'] for r in bp}), 1, 'better', len(bp), 'Sec. XIII')
-er = list(csv.DictReader(open(f'{RES}/energy_runs.csv'))); irow('gate-level energy, routed netlists', len({(r['family'], r['role']) for r in er}), len({r['shape'] for r in er}), 'better', len(er), 'Sec. IX')
+er = list(csv.DictReader(open(f'{RES}/energy_runs.csv'))); irow('gate-level energy, routed netlists', len({(r['family'], r['role'], r['data']) for r in er}), 1, 'better', len(er), 'Sec. IX')   # kernel-data pairs at the headline shape; both cores, two operating points
 write_tab('tab_inventory', 'lrrrrl', ['run set', 'kernels', 'shapes', 'alignments', 'runs', 'used in'], inv)
+# ---------------------------------------------------------------- P. review round R12, for the supplementary material
+# requantisation with a multiplier (requant_mul_model.py): every shape, both schemes
+rt = md_tables(run(['python3', 'requant_mul_model.py']))
+hdr, rrows = rt[0]
+SCHEME = {'1': 'mul-add-shift', '2': 'high multiply'}
+rows = []
+for i, r in enumerate(rrows):
+    if i and r[0] != rrows[i - 1][0]: rows.append('MIDRULE')
+    sp = r[7].split(' / '); shc = r[8].split(' / '); shf = r[9].split(' / '); ex = r[10].split(' / ')
+    rows.append([SCHEME[r[0]] if i == 0 or r[0] != rrows[i - 1][0] else '', esc(r[1]).replace('x', '\\x'), r[2].replace('x', '\\x'), r[3], r[4], r[5], r[6],
+                 sp[0].replace('x', '\\x'), sp[1].replace('x', '\\x'), sp[2].replace('x', '\\x'), ' / '.join(shc), ' / '.join(shf), ' / '.join(ex)])
+write_tab('tab_rqmul', 'lllrrrrrrrccc', ['scheme', 'kernel', 'shape', 'hand', '\\texttt{-O3}', 'full, clip', 'full, fused', 'shift', 'clip', 'fused', 'dp / ctl / clip, clip form', 'fused form', 'extra cycles per output'], rows,
+          prehead=' & & & \\multicolumn{4}{c}{cycles at the better alignment} & \\multicolumn{3}{c}{speedup over the stronger baseline} & \\multicolumn{2}{c}{Shapley values} & hand / clip / fused')
+# review round R15: the bit-exact layer (bitexact_model.py): cycles, speedups and Shapley values, against the shift on the same data
+bt = md_tables(run(['python3', 'bitexact_model.py']))
+hdr, brows_ = bt[0]
+X = lambda c: c.replace('x', '\\x')
+fused = {r[0]: r for r in bt[1][1]}   # review round R17: the fused form (cv.addRN), split kernel
+write_tab('tab_bitexact', 'lrrrrrrcrrccc', ['shape', '\\texttt{-O3}', 'hand', 'split', 'merge', 'split', 'merge', 'dp / ctl / clip', 'cycles', 'speedup', 'dp / ctl / clip', 'speedup', 'dp / ctl / clip'],
+          [[X(r[0]), r[2], r[3], r[4], r[5], *[X(x) for x in r[6].split(' / ')], r[8], fused[r[0]][1], X(fused[r[0]][3].split(' / ')[0]), fused[r[0]][5],
+            X(r[9].split(' / ')[0]), ' / '.join(r[9].split(' / ')[1:])] for r in brows_],
+          prehead=' & \\multicolumn{4}{c}{bit-exact cycles} & \\multicolumn{2}{c}{speedup} & Shapley & \\multicolumn{3}{c}{fused, split} & \\multicolumn{2}{c}{shift, real data}')
+# the cycle model on the other zero-wait sets (align_other.py --model)
+at = md_tables(run(['python3', 'align_other.py', '--model']))
+write_tab('tab_align_other', 'lrccc', ['set', 'runs', 'four terms: mean / max', 'Eq.~1: mean / max', 'exact'], [[esc(c) for c in r] for r in at[0][1]])
+# CPI stacks (cycles per MAC by Eq. 1's terms), headline shapes, hand scalar and full Xpulp
+CPI = [('3\\x3 hand', 'wait0_decomp', 'scalar_asm_rv', '8x16x16', 14112), ('3\\x3 Xpulp', 'wait0_pair_dw3', 'simd_pair0_asm_xp_clip', '8x16x16', 14112),
+       ('5\\x5 hand', 'wait0_dw5os', 'dw5_os_asm_rv', '8x16x16', 28800), ('5\\x5 Xpulp', 'wait0_clip_dw5', 'dw5_simd_xp_clip', '8x16x16', 28800),
+       ('1\\x1 hand', 'wait0_pw', 'pw_asm_rv', '16x16x8x8', 16384), ('1\\x1 Xpulp', 'wait0_clip_pw', 'pw_simd_asm_xp_clip', '16x16x8x8', 16384)]
+crow = []
+for lab, base, k, s, macs in CPI:
+    v = min((load(base, p)[(s, k)] for p in (0, 1)), key=lambda v: v['cycles']); assert v['resid'] == 0, (base, k)
+    crow.append([lab.replace('\\x', 'x').replace(' ', '_'), *(f"{x / macs:.4f}" for x in (v['instr'], 2 * v['brtaken'], v['ldstall'], v['split'], v['ba'] + v['j']))])
+write_dat('fig_cpi', ['kernel', 'I', 'Bt', 'Slu', 'Asplit', 'BaJ'], crow)
+# listings of the measured inner loops (listings.py builds the binaries)
+run(['python3', 'listings.py', GEN])
+
 print('wrote', sorted(os.listdir(GEN)))

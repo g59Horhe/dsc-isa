@@ -25,7 +25,7 @@ SRCS = $(CORE)/rtl/include/cv32e40p_pkg.sv \
        $(filter-out %fp_wrapper.sv %cv32e40p_top.sv %register_file_latch.sv,$(sort $(wildcard $(CORE)/rtl/*.sv))) \
        $(CORE)/bhv/cv32e40p_sim_clock_gate.sv
 
-.PHONY: all convert base pulp clean
+.PHONY: all convert base pulp booth clean
 
 all: base pulp
 
@@ -44,6 +44,13 @@ pulp: build/cv32e40p.v
 	mkdir -p build/pulp
 	$(YOSYS) -q -l build/pulp/yosys.log -p "read_verilog -sv build/cv32e40p.v; chparam -set COREV_PULP 1 cv32e40p_core; script synth.ys; dfflibmap -liberty $(LIB); abc -liberty $(LIB); opt_clean -purge; tee -o build/pulp/stat.txt stat -liberty $(LIB); tee -q -o build/pulp/stat.json stat -liberty $(LIB) -json"
 	python3 area.py build/pulp/stat.json $(NAND2_AREA) > build/pulp/area.txt; cat build/pulp/area.txt
+
+# Review round R12: a second synthesis recipe as a cross-check of the extension's area, identical but for
+# Booth-encoded multipliers (synth -booth). Not used in the area tables; quoted in Section IX.
+booth: build/cv32e40p.v
+	for c in 0:base 1:pulp; do p=$${c%%:*}; n=$${c##*:}; mkdir -p build/booth-$$n; sed 's/^synth -top/synth -booth -top/' synth.ys > build/booth-$$n/synth_booth.ys; \
+	  $(YOSYS) -q -l build/booth-$$n/yosys.log -p "read_verilog -sv build/cv32e40p.v; chparam -set COREV_PULP $$p cv32e40p_core; script build/booth-$$n/synth_booth.ys; dfflibmap -liberty $(LIB); abc -liberty $(LIB); opt_clean -purge; tee -q -o build/booth-$$n/stat.json stat -liberty $(LIB) -json" && \
+	  python3 area.py build/booth-$$n/stat.json $(NAND2_AREA) > build/booth-$$n/area.txt || exit 1; done; grep -H 'NAND2 eq' build/booth-*/area.txt
 
 clean:
 	rm -rf build

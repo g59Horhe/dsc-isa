@@ -6,6 +6,7 @@
  * renamed. Build options:
  *   -DBLOCK_SIMD=1     SIMD hand kernels (dwconv_simd_asm.c, pwconv_simd_asm.c);
  *                      default: C kernels (dwconv_opt.c, pwconv.c)
+ *   -DBLOCK_PAIR=1     with BLOCK_SIMD: the paired-output depthwise kernel (dwconv_simd_pair_asm.c, review round R13)
  *   -DBLOCK_FUSED=1    the depthwise stage writes channel-last directly with a
  *                      strided store (OSTRIDE = CH), no separate transform
  *   -DXPULP_CTRL=1 -DREQUANT_CLIP=1 as usual for the asm stages
@@ -17,6 +18,9 @@
 #define NO_MAIN
 #ifndef BLOCK_SIMD
 #define BLOCK_SIMD 0
+#endif
+#ifndef BLOCK_PAIR
+#define BLOCK_PAIR 0
 #endif
 #ifndef BLOCK_FUSED
 #define BLOCK_FUSED 0
@@ -40,7 +44,10 @@ static out_t pw_output[PWP][CO];
 #define OSTRIDE CH
 #define DW_OUT_PTR(ch) ((out_t *)&pw_input[0][0] + (ch))
 #endif
-#if BLOCK_SIMD
+#if BLOCK_SIMD && BLOCK_PAIR   /* review round R13: the paired-output 3x3 kernel (dwconv_simd_pair_asm.c) as the depthwise stage */
+#include "dwconv_simd_pair_asm.c"
+static void dw_run(void) { dwconv_simd_pair_asm(); }
+#elif BLOCK_SIMD
 #include "dwconv_simd_asm.c"
 static void dw_run(void) { dwconv_simd_asm(); }
 #else

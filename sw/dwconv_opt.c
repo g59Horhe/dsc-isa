@@ -94,9 +94,9 @@ static void dwconv_opt(void) {
                         + r1[0] * w10 + r1[1] * w11 + r1[2] * w12
                         + r2[0] * w20 + r2[1] * w21 + r2[2] * w22;
 #if OSTRIDE == 1
-                *op++ = requant(acc);            /* unchanged default: the measured baseline */
+                *op++ = requant(RQ_B(acc, c));   /* RQ_B: acc unless the bit-exact mode adds the bias */
 #else
-                *op = requant(acc); op += OSTRIDE;
+                *op = requant(RQ_B(acc, c)); op += OSTRIDE;
 #endif
                 r0 += STRIDE; r1 += STRIDE; r2 += STRIDE;
             }
@@ -118,6 +118,9 @@ int main(void) {
         for (int y = 0; y < OH; y++)
             for (int x = 0; x < OW; x++)
                 sum += output[c][y][x];
+#ifdef BX_N   /* bit-exact mode (review round R15): report the outputs that differ from TFLite's reference kernels */
+    { int bad = 0; const unsigned char *o_ = (const unsigned char *)output; for (int i = 0; i < BX_N; i++) bad += o_[i] != bx_ref[i]; *(volatile int *)0x1000000C = bad; }
+#endif
     return sum & 0xFFFF;
 }
 #endif

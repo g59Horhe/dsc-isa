@@ -14,6 +14,13 @@ _start:
 #else
     li      tp, -128
 #endif
+#elif REQUANT_MUL
+    # multiplier-based requantisation (sw/requant.h, review round R12): the multiplier lives in tp
+#if REQUANT_MUL == 1
+    li      tp, 23
+#else
+    li      tp, 1518500250
+#endif
 #endif
 
     la      t0, _bss_start

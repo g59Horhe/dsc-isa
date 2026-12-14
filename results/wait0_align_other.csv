@@ -1,0 +1,837 @@
+group,dataset,shape,kernel,pad,cycles,pred4,ba,jumps
+Zbb grid,wait0_zbb_dw3,8x16x16,scalar_asm_rv,0,44817,44361,336,120
+Zbb grid,wait0_zbb_dw3,8x16x16,scalar_asm_rv,1,44601,44361,120,120
+Zbb grid,wait0_zbb_dw3,8x16x16,scalar_asm_xp,0,43266,43034,112,120
+Zbb grid,wait0_zbb_dw3,8x16x16,scalar_asm_xp,1,43505,43146,239,120
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_unal_asm_rv,0,30949,30838,111,0
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_unal_asm_rv,1,32294,30838,1456,0
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_unal_asm_xp,0,23223,23223,0,0
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_unal_asm_xp,1,23342,23335,7,0
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_al_asm_rv,0,29784,29648,16,120
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_al_asm_rv,1,30111,29648,343,120
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_al_asm_xp,0,28432,28193,119,120
+Zbb grid,wait0_zbb_dw3,8x16x16,simd_al_asm_xp,1,28537,28305,112,120
+Zbb grid,wait0_zbb_dw3,16x16x16,scalar_asm_rv,0,89191,88711,240,240
+Zbb grid,wait0_zbb_dw3,16x16x16,scalar_asm_rv,1,89623,88711,672,240
+Zbb grid,wait0_zbb_dw3,16x16x16,scalar_asm_xp,0,86999,86280,479,240
+Zbb grid,wait0_zbb_dw3,16x16x16,scalar_asm_xp,1,86520,86056,224,240
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_unal_asm_rv,0,61862,61654,208,0
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_unal_asm_rv,1,64581,61654,2927,0
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_unal_asm_xp,0,46438,46423,15,0
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_unal_asm_xp,1,46647,46647,0,0
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_al_asm_rv,0,59545,59289,16,240
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_al_asm_rv,1,60216,59289,687,240
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_al_asm_xp,0,56857,56378,239,240
+Zbb grid,wait0_zbb_dw3,16x16x16,simd_al_asm_xp,1,57066,56602,224,240
+Zbb grid,wait0_zbb_dw3,8x32x32,scalar_asm_rv,0,187406,187399,7,0
+Zbb grid,wait0_zbb_dw3,8x32x32,scalar_asm_rv,1,189791,187399,2392,0
+Zbb grid,wait0_zbb_dw3,8x32x32,scalar_asm_xp,0,177095,177088,7,0
+Zbb grid,wait0_zbb_dw3,8x32x32,scalar_asm_xp,1,177328,177328,0,0
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_unal_asm_rv,0,146662,139463,7199,0
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_unal_asm_rv,1,139463,139463,0,0
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_unal_asm_xp,0,104431,104424,7,0
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_unal_asm_xp,1,104184,104184,0,0
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_al_asm_rv,0,133288,131113,1927,248
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_al_asm_rv,1,131369,131113,8,248
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_al_asm_xp,0,124154,123426,480,248
+Zbb grid,wait0_zbb_dw3,8x32x32,simd_al_asm_xp,1,123681,123186,247,248
+Zbb grid,wait0_zbb_dw3,32x8x8,scalar_asm_rv,0,32034,32034,0,0
+Zbb grid,wait0_zbb_dw3,32x8x8,scalar_asm_rv,1,32417,32034,383,0
+Zbb grid,wait0_zbb_dw3,32x8x8,scalar_asm_xp,0,31650,31650,0,0
+Zbb grid,wait0_zbb_dw3,32x8x8,scalar_asm_xp,1,31873,31842,31,0
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_unal_asm_rv,0,23683,23652,31,0
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_unal_asm_rv,1,24772,23652,1120,0
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_unal_asm_xp,0,18500,18469,31,0
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_unal_asm_xp,1,18661,18661,0,0
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_al_asm_rv,0,24487,24231,32,224
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_al_asm_rv,1,24678,24231,223,224
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_al_asm_xp,0,24263,23847,192,224
+Zbb grid,wait0_zbb_dw3,32x8x8,simd_al_asm_xp,1,24102,23655,223,224
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_asm_rv,0,155685,150317,5368,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_asm_rv,1,150605,150317,288,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_asm_xp,0,116615,116615,0,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_asm_xp,1,116799,116711,88,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_simd_rv,0,43012,43012,0,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_simd_rv,1,43107,43012,95,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_simd_xp,0,37747,37740,7,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_simd_xp,1,37644,37644,0,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_os_asm_rv,0,124859,124859,0,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_os_asm_rv,1,126003,124859,1144,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_os_asm_xp,0,120638,120638,0,0
+Zbb grid,wait0_zbb_dw5,8x16x16,dw5_os_asm_xp,1,120542,120542,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_asm_rv,0,301206,300630,576,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_asm_rv,1,311366,300630,10736,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_asm_xp,0,233592,233416,176,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_asm_xp,1,233224,233224,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_simd_rv,0,85972,85972,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_simd_rv,1,86163,85972,191,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_simd_xp,0,75252,75237,15,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_simd_xp,1,75429,75429,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_os_asm_rv,0,251986,249698,2288,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_os_asm_rv,1,249698,249698,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_os_asm_xp,0,241059,241059,0,0
+Zbb grid,wait0_zbb_dw5,16x16x16,dw5_os_asm_xp,1,241251,241251,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_asm_rv,0,797751,791487,6264,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_asm_rv,1,816351,791487,24864,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_asm_xp,0,605551,605551,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_asm_xp,1,605991,605775,216,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_simd_rv,0,230407,230407,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_simd_rv,1,230630,230407,223,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_simd_xp,0,200184,200184,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_simd_xp,1,199967,199960,7,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_os_asm_rv,0,678333,678333,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_os_asm_rv,1,684597,678333,6264,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_os_asm_xp,0,654143,654143,0,0
+Zbb grid,wait0_zbb_dw5,8x32x32,dw5_os_asm_xp,1,653919,653919,0,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_asm_rv,0,76613,74597,2016,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_asm_rv,1,74981,74597,384,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_asm_xp,0,60040,60040,0,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_asm_xp,1,60264,60168,96,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_simd_rv,0,21893,21797,96,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_simd_rv,1,21828,21797,31,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_simd_xp,0,19653,19622,31,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_simd_xp,1,19494,19494,0,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_os_asm_rv,0,56262,56166,96,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_os_asm_rv,1,56550,56166,384,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_os_asm_xp,0,54503,54503,0,0
+Zbb grid,wait0_zbb_dw5,32x8x8,dw5_os_asm_xp,1,54375,54375,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_asm_rv,0,58756,58756,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_asm_rv,1,59716,58756,960,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_asm_xp,0,53828,53828,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_asm_xp,1,53892,53892,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_simd_asm_rv,0,18052,18052,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_simd_asm_rv,1,19012,18052,960,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_simd_asm_xp,0,13126,13126,0,0
+Zbb grid,wait0_zbb_pw,16x16x8x8,pw_simd_asm_xp,1,13190,13190,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_asm_rv,0,69125,69125,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_asm_rv,1,70917,69125,1792,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_asm_xp,0,59909,59909,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_asm_xp,1,59653,59653,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_simd_asm_rv,0,30469,28677,1792,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_simd_asm_rv,1,28677,28677,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_simd_asm_xp,0,19205,19205,0,0
+Zbb grid,wait0_zbb_pw,8x8x16x16,pw_simd_asm_xp,1,19461,19461,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_asm_rv,0,118083,116099,1984,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_asm_rv,1,116099,116099,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_asm_xp,0,106115,106115,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_asm_xp,1,106051,106051,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_simd_asm_rv,0,37445,35461,1984,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_simd_asm_rv,1,35461,35461,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_simd_asm_xp,0,25476,25476,0,0
+Zbb grid,wait0_zbb_pw,16x32x8x8,pw_simd_asm_xp,1,25412,25412,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_asm_rv,0,235272,235272,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_asm_rv,1,239112,235272,3840,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_asm_xp,0,215816,215816,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_asm_xp,1,215560,215560,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_simd_asm_rv,0,76039,72199,3840,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_simd_asm_rv,1,72199,72199,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_simd_asm_xp,0,52487,52487,0,0
+Zbb grid,wait0_zbb_pw,16x16x16x16,pw_simd_asm_xp,1,52743,52743,0,0
+-Os,wait0_Os_dw,8x16x16,scalar_Os,0,82333,80877,1456,0
+-Os,wait0_Os_dw,8x16x16,scalar_Os,1,80884,80877,7,0
+-Os,wait0_Os_dw,8x16x16,simd_unal_Os,0,48285,48174,7,104
+-Os,wait0_Os_dw,8x16x16,simd_unal_Os,1,49734,48174,1456,104
+-Os,wait0_Os_dw,8x16x16,simd_al_Os,0,58291,54476,567,3248
+-Os,wait0_Os_dw,8x16x16,simd_al_Os,1,58172,54476,448,3248
+-Os,wait0_Os_dw,8x16x16,dw5_C_Os,0,357047,349943,192,6912
+-Os,wait0_Os_dw,8x16x16,dw5_C_Os,1,385655,349943,28800,6912
+-Os,wait0_Os_dw,16x16x16,scalar_Os,0,161765,161750,15,0
+-Os,wait0_Os_dw,16x16x16,scalar_Os,1,164662,161750,2912,0
+-Os,wait0_Os_dw,16x16x16,simd_unal_Os,0,99463,96343,2912,208
+-Os,wait0_Os_dw,16x16x16,simd_unal_Os,1,96566,96343,15,208
+-Os,wait0_Os_dw,16x16x16,simd_al_Os,0,116582,108951,1135,6496
+-Os,wait0_Os_dw,16x16x16,simd_al_Os,1,116343,108951,896,6496
+-Os,wait0_Os_dw,16x16x16,dw5_C_Os,0,714088,699880,384,13824
+-Os,wait0_Os_dw,16x16x16,dw5_C_Os,1,771304,699880,57600,13824
+-Os,wait0_Os_dw,8x32x32,scalar_Os,0,369006,369006,0,0
+-Os,wait0_Os_dw,8x32x32,scalar_Os,1,375973,369006,6967,0
+-Os,wait0_Os_dw,8x32x32,simd_unal_Os,0,219358,219119,7,232
+-Os,wait0_Os_dw,8x32x32,simd_unal_Os,1,226311,219119,6960,232
+-Os,wait0_Os_dw,8x32x32,simd_al_Os,0,255151,237391,3120,14640
+-Os,wait0_Os_dw,8x32x32,simd_al_Os,1,253958,237391,1927,14640
+-Os,wait0_Os_dw,8x32x32,dw5_C_Os,0,2091128,1896696,156800,37632
+-Os,wait0_Os_dw,8x32x32,dw5_C_Os,1,1934520,1896696,192,37632
+-Os,wait0_Os_dw,32x8x8,scalar_Os,0,60612,60581,31,0
+-Os,wait0_Os_dw,32x8x8,scalar_Os,1,61541,60581,960,0
+-Os,wait0_Os_dw,32x8x8,simd_unal_Os,0,37766,36646,960,160
+-Os,wait0_Os_dw,32x8x8,simd_unal_Os,1,36837,36646,31,160
+-Os,wait0_Os_dw,32x8x8,simd_al_Os,0,41217,37762,768,2687
+-Os,wait0_Os_dw,32x8x8,simd_al_Os,1,40672,37762,223,2687
+-Os,wait0_Os_dw,32x8x8,dw5_C_Os,0,164807,161735,0,3072
+-Os,wait0_Os_dw,32x8x8,dw5_C_Os,1,178375,161735,13568,3072
+-Os,wait0_Os_pw,16x16x8x8,pw_C_Os,0,198019,182596,15423,0
+-Os,wait0_Os_pw,16x16x8x8,pw_C_Os,1,182596,182596,0,0
+-Os,wait0_Os_pw,16x16x8x8,pw_simd_C_Os,0,66947,63812,3135,0
+-Os,wait0_Os_pw,16x16x8x8,pw_simd_C_Os,1,63812,63812,0,0
+-Os,wait0_Os_pw,8x8x16x16,pw_C_Os,0,216834,202243,14591,0
+-Os,wait0_Os_pw,8x8x16x16,pw_C_Os,1,202243,202243,0,0
+-Os,wait0_Os_pw,8x8x16x16,pw_simd_C_Os,0,55298,53251,2047,0
+-Os,wait0_Os_pw,8x8x16x16,pw_simd_C_Os,1,53251,53251,0,0
+-Os,wait0_Os_pw,16x32x8x8,pw_C_Os,0,391495,360775,30720,0
+-Os,wait0_Os_pw,16x32x8x8,pw_C_Os,1,360775,360775,0,0
+-Os,wait0_Os_pw,16x32x8x8,pw_simd_C_Os,0,129351,123207,6144,0
+-Os,wait0_Os_pw,16x32x8x8,pw_simd_C_Os,1,123207,123207,0,0
+-Os,wait0_Os_pw,16x16x16x16,pw_C_Os,0,730372,730372,0,0
+-Os,wait0_Os_pw,16x16x16x16,pw_C_Os,1,792067,730372,61695,0
+-Os,wait0_Os_pw,16x16x16x16,pw_simd_C_Os,0,255236,255236,0,0
+-Os,wait0_Os_pw,16x16x16x16,pw_simd_C_Os,1,267779,255236,12543,0
+branch saturation,wait0_branch_dw3,8x16x16,scalar_asm_rv,0,46161,45593,448,120
+branch saturation,wait0_branch_dw3,8x16x16,scalar_asm_rv,1,45721,45593,8,120
+branch saturation,wait0_branch_dw3,8x16x16,simd_unal_asm_rv,0,32405,32294,111,0
+branch saturation,wait0_branch_dw3,8x16x16,simd_unal_asm_rv,1,33750,32294,1456,0
+branch saturation,wait0_branch_dw3,8x16x16,simd_al_asm_rv,0,31246,31103,23,120
+branch saturation,wait0_branch_dw3,8x16x16,simd_al_asm_rv,1,31559,31103,336,120
+branch saturation,wait0_branch_dw3,16x16x16,scalar_asm_rv,0,91431,91175,16,240
+branch saturation,wait0_branch_dw3,16x16x16,scalar_asm_rv,1,92311,91175,896,240
+branch saturation,wait0_branch_dw3,16x16x16,simd_unal_asm_rv,0,64774,64566,208,0
+branch saturation,wait0_branch_dw3,16x16x16,simd_unal_asm_rv,1,67493,64566,2927,0
+branch saturation,wait0_branch_dw3,16x16x16,simd_al_asm_rv,0,62471,62200,31,240
+branch saturation,wait0_branch_dw3,16x16x16,simd_al_asm_rv,1,63112,62200,672,240
+branch saturation,wait0_branch_dw3,8x32x32,scalar_asm_rv,0,194366,194359,7,0
+branch saturation,wait0_branch_dw3,8x32x32,scalar_asm_rv,1,196751,194359,2392,0
+branch saturation,wait0_branch_dw3,8x32x32,simd_unal_asm_rv,0,153622,146423,7199,0
+branch saturation,wait0_branch_dw3,8x32x32,simd_unal_asm_rv,1,146423,146423,0,0
+branch saturation,wait0_branch_dw3,8x32x32,simd_al_asm_rv,0,138328,138072,8,248
+branch saturation,wait0_branch_dw3,8x32x32,simd_al_asm_rv,1,140247,138072,1927,248
+branch saturation,wait0_branch_dw3,32x8x8,scalar_asm_rv,0,32994,32994,0,0
+branch saturation,wait0_branch_dw3,32x8x8,scalar_asm_rv,1,33377,32994,383,0
+branch saturation,wait0_branch_dw3,32x8x8,simd_unal_asm_rv,0,24643,24612,31,0
+branch saturation,wait0_branch_dw3,32x8x8,simd_unal_asm_rv,1,25732,24612,1120,0
+branch saturation,wait0_branch_dw3,32x8x8,simd_al_asm_rv,0,25477,25190,63,224
+branch saturation,wait0_branch_dw3,32x8x8,simd_al_asm_rv,1,25606,25190,192,224
+branch saturation,wait0_branch_dw5,8x16x16,dw5_asm_rv,0,156741,151373,5368,0
+branch saturation,wait0_branch_dw5,8x16x16,dw5_asm_rv,1,151661,151373,288,0
+branch saturation,wait0_branch_dw5,8x16x16,dw5_simd_rv,0,44068,44068,0,0
+branch saturation,wait0_branch_dw5,8x16x16,dw5_simd_rv,1,44163,44068,95,0
+branch saturation,wait0_branch_dw5,8x16x16,dw5_os_asm_rv,0,125915,125915,0,0
+branch saturation,wait0_branch_dw5,8x16x16,dw5_os_asm_rv,1,127059,125915,1144,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_asm_rv,0,303318,302742,576,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_asm_rv,1,313478,302742,10736,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_simd_rv,0,88084,88084,0,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_simd_rv,1,88275,88084,191,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_os_asm_rv,0,254098,251810,2288,0
+branch saturation,wait0_branch_dw5,16x16x16,dw5_os_asm_rv,1,251810,251810,0,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_asm_rv,0,803799,797535,6264,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_asm_rv,1,822399,797535,24864,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_simd_rv,0,236455,236455,0,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_simd_rv,1,236678,236455,223,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_os_asm_rv,0,684381,684381,0,0
+branch saturation,wait0_branch_dw5,8x32x32,dw5_os_asm_rv,1,690645,684381,6264,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_asm_rv,0,76997,74981,2016,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_asm_rv,1,75365,74981,384,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_simd_rv,0,22277,22181,96,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_simd_rv,1,22212,22181,31,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_os_asm_rv,0,56646,56550,96,0
+branch saturation,wait0_branch_dw5,32x8x8,dw5_os_asm_rv,1,56934,56550,384,0
+branch saturation,wait0_branch_pw,16x16x8x8,pw_asm_rv,0,59716,59716,0,0
+branch saturation,wait0_branch_pw,16x16x8x8,pw_asm_rv,1,60676,59716,960,0
+branch saturation,wait0_branch_pw,16x16x8x8,pw_simd_asm_rv,0,19012,19012,0,0
+branch saturation,wait0_branch_pw,16x16x8x8,pw_simd_asm_rv,1,19972,19012,960,0
+branch saturation,wait0_branch_pw,8x8x16x16,pw_asm_rv,0,70917,70917,0,0
+branch saturation,wait0_branch_pw,8x8x16x16,pw_asm_rv,1,72709,70917,1792,0
+branch saturation,wait0_branch_pw,8x8x16x16,pw_simd_asm_rv,0,32261,30469,1792,0
+branch saturation,wait0_branch_pw,8x8x16x16,pw_simd_asm_rv,1,30469,30469,0,0
+branch saturation,wait0_branch_pw,16x32x8x8,pw_asm_rv,0,120067,118083,1984,0
+branch saturation,wait0_branch_pw,16x32x8x8,pw_asm_rv,1,118083,118083,0,0
+branch saturation,wait0_branch_pw,16x32x8x8,pw_simd_asm_rv,0,39429,37445,1984,0
+branch saturation,wait0_branch_pw,16x32x8x8,pw_simd_asm_rv,1,37445,37445,0,0
+branch saturation,wait0_branch_pw,16x16x16x16,pw_asm_rv,0,239112,239112,0,0
+branch saturation,wait0_branch_pw,16x16x16x16,pw_asm_rv,1,242952,239112,3840,0
+branch saturation,wait0_branch_pw,16x16x16x16,pw_simd_asm_rv,0,79879,76039,3840,0
+branch saturation,wait0_branch_pw,16x16x16x16,pw_simd_asm_rv,1,76039,76039,0,0
+real data,wait0_real_dw3,8x16x16,scalar_O3,0,52953,52946,7,0
+real data,wait0_real_dw3,8x16x16,scalar_O3,1,53722,52946,776,0
+real data,wait0_real_dw3,8x16x16,scalar_asm_rv,0,52324,51868,336,120
+real data,wait0_real_dw3,8x16x16,scalar_asm_rv,1,52108,51868,120,120
+real data,wait0_real_dw3,8x16x16,scalar_asm_xp,0,50765,50533,112,120
+real data,wait0_real_dw3,8x16x16,scalar_asm_xp,1,50997,50645,232,120
+real data,wait0_real_dw3,8x16x16,simd_unal_asm_rv,0,40024,38568,1456,0
+real data,wait0_real_dw3,8x16x16,simd_unal_asm_rv,1,38679,38568,111,0
+real data,wait0_real_dw3,8x16x16,simd_unal_asm_xp,0,30953,30953,0,0
+real data,wait0_real_dw3,8x16x16,simd_unal_asm_xp,1,31072,31065,7,0
+real data,wait0_real_dw3,8x16x16,simd_al_asm_rv,0,37632,37377,135,120
+real data,wait0_real_dw3,8x16x16,simd_al_asm_rv,1,37721,37377,224,120
+real data,wait0_real_dw3,8x16x16,simd_al_asm_xp,0,36281,36034,127,120
+real data,wait0_real_dw3,8x16x16,simd_al_asm_xp,1,36162,35922,120,120
+real data,wait0_real_dw3,16x16x16,scalar_O3,0,107436,105884,1552,0
+real data,wait0_real_dw3,16x16x16,scalar_O3,1,105899,105884,15,0
+real data,wait0_real_dw3,16x16x16,scalar_asm_rv,0,104219,103739,240,240
+real data,wait0_real_dw3,16x16x16,scalar_asm_rv,1,104651,103739,672,240
+real data,wait0_real_dw3,16x16x16,scalar_asm_xp,0,101996,101292,464,240
+real data,wait0_real_dw3,16x16x16,scalar_asm_xp,1,101532,101068,224,240
+real data,wait0_real_dw3,16x16x16,simd_unal_asm_rv,0,80039,77112,2927,0
+real data,wait0_real_dw3,16x16x16,simd_unal_asm_rv,1,77320,77112,208,0
+real data,wait0_real_dw3,16x16x16,simd_unal_asm_xp,0,61896,61881,15,0
+real data,wait0_real_dw3,16x16x16,simd_unal_asm_xp,1,62105,62105,0,0
+real data,wait0_real_dw3,16x16x16,simd_al_asm_rv,0,75241,74746,255,240
+real data,wait0_real_dw3,16x16x16,simd_al_asm_rv,1,75434,74746,448,240
+real data,wait0_real_dw3,16x16x16,simd_al_asm_xp,0,72314,71835,239,240
+real data,wait0_real_dw3,16x16x16,simd_al_asm_xp,1,72523,72059,224,240
+real data,wait0_real_dw3,8x32x32,scalar_O3,0,244988,241628,3360,0
+real data,wait0_real_dw3,8x32x32,scalar_O3,1,241867,241628,239,0
+real data,wait0_real_dw3,8x32x32,scalar_asm_rv,0,223140,223140,0,0
+real data,wait0_real_dw3,8x32x32,scalar_asm_rv,1,225539,223140,2399,0
+real data,wait0_real_dw3,8x32x32,scalar_asm_xp,0,213085,213085,0,0
+real data,wait0_real_dw3,8x32x32,scalar_asm_xp,1,212852,212845,7,0
+real data,wait0_real_dw3,8x32x32,simd_unal_asm_rv,0,175225,175225,0,0
+real data,wait0_real_dw3,8x32x32,simd_unal_asm_rv,1,182424,175225,7199,0
+real data,wait0_real_dw3,8x32x32,simd_unal_asm_xp,0,140193,140186,7,0
+real data,wait0_real_dw3,8x32x32,simd_unal_asm_xp,1,139946,139946,0,0
+real data,wait0_real_dw3,8x32x32,simd_al_asm_rv,0,167129,166866,15,248
+real data,wait0_real_dw3,8x32x32,simd_al_asm_rv,1,169042,166866,1928,248
+real data,wait0_real_dw3,8x32x32,simd_al_asm_xp,0,159930,159187,495,248
+real data,wait0_real_dw3,8x32x32,simd_al_asm_xp,1,159443,158947,248,248
+real data,wait0_real_dw3,32x8x8,scalar_O3,0,37768,37768,0,0
+real data,wait0_real_dw3,32x8x8,scalar_O3,1,37928,37768,160,0
+real data,wait0_real_dw3,32x8x8,scalar_asm_rv,0,37985,37602,383,0
+real data,wait0_real_dw3,32x8x8,scalar_asm_rv,1,37602,37602,0,0
+real data,wait0_real_dw3,32x8x8,scalar_asm_xp,0,37442,37411,31,0
+real data,wait0_real_dw3,32x8x8,scalar_asm_xp,1,37219,37219,0,0
+real data,wait0_real_dw3,32x8x8,simd_unal_asm_rv,0,29220,29220,0,0
+real data,wait0_real_dw3,32x8x8,simd_unal_asm_rv,1,30371,29220,1151,0
+real data,wait0_real_dw3,32x8x8,simd_unal_asm_xp,0,24260,24229,31,0
+real data,wait0_real_dw3,32x8x8,simd_unal_asm_xp,1,24037,24037,0,0
+real data,wait0_real_dw3,32x8x8,simd_al_asm_rv,0,30277,29798,255,224
+real data,wait0_real_dw3,32x8x8,simd_al_asm_rv,1,30022,29798,0,224
+real data,wait0_real_dw3,32x8x8,simd_al_asm_xp,0,29638,29222,192,224
+real data,wait0_real_dw3,32x8x8,simd_al_asm_xp,1,29861,29414,223,224
+real data,wait0_real_pw,16x16x8x8,pw_C_O3,0,64832,63809,1023,0
+real data,wait0_real_pw,16x16x8x8,pw_C_O3,1,63809,63809,0,0
+real data,wait0_real_pw,16x16x8x8,pw_asm_rv,0,64770,63810,960,0
+real data,wait0_real_pw,16x16x8x8,pw_asm_rv,1,63810,63810,0,0
+real data,wait0_real_pw,16x16x8x8,pw_asm_xp,0,58946,58946,0,0
+real data,wait0_real_pw,16x16x8x8,pw_asm_xp,1,58882,58882,0,0
+real data,wait0_real_pw,16x16x8x8,pw_simd_asm_rv,0,24066,23106,960,0
+real data,wait0_real_pw,16x16x8x8,pw_simd_asm_rv,1,23106,23106,0,0
+real data,wait0_real_pw,16x16x8x8,pw_simd_asm_xp,0,18178,18178,0,0
+real data,wait0_real_pw,16x16x8x8,pw_simd_asm_xp,1,18242,18242,0,0
+real data,wait0_real_pw,8x8x16x16,pw_C_O3,0,77215,76960,255,0
+real data,wait0_real_pw,8x8x16x16,pw_C_O3,1,76960,76960,0,0
+real data,wait0_real_pw,8x8x16x16,pw_asm_rv,0,80905,79113,1792,0
+real data,wait0_real_pw,8x8x16x16,pw_asm_rv,1,79113,79113,0,0
+real data,wait0_real_pw,8x8x16x16,pw_asm_xp,0,69638,69638,0,0
+real data,wait0_real_pw,8x8x16x16,pw_asm_xp,1,69894,69894,0,0
+real data,wait0_real_pw,8x8x16x16,pw_simd_asm_rv,0,40454,38662,1792,0
+real data,wait0_real_pw,8x8x16x16,pw_simd_asm_rv,1,38662,38662,0,0
+real data,wait0_real_pw,8x8x16x16,pw_simd_asm_xp,0,29190,29190,0,0
+real data,wait0_real_pw,8x8x16x16,pw_simd_asm_xp,1,29446,29446,0,0
+real data,wait0_real_pw,16x32x8x8,pw_C_O3,0,128324,126277,2047,0
+real data,wait0_real_pw,16x32x8x8,pw_C_O3,1,126277,126277,0,0
+real data,wait0_real_pw,16x32x8x8,pw_asm_rv,0,128264,126280,1984,0
+real data,wait0_real_pw,16x32x8x8,pw_asm_rv,1,126280,126280,0,0
+real data,wait0_real_pw,16x32x8x8,pw_asm_xp,0,116296,116296,0,0
+real data,wait0_real_pw,16x32x8x8,pw_asm_xp,1,116232,116232,0,0
+real data,wait0_real_pw,16x32x8x8,pw_simd_asm_rv,0,47621,45637,1984,0
+real data,wait0_real_pw,16x32x8x8,pw_simd_asm_rv,1,45637,45637,0,0
+real data,wait0_real_pw,16x32x8x8,pw_simd_asm_xp,0,35589,35589,0,0
+real data,wait0_real_pw,16x32x8x8,pw_simd_asm_xp,1,35653,35653,0,0
+real data,wait0_real_pw,16x16x16x16,pw_C_O3,0,263944,263944,0,0
+real data,wait0_real_pw,16x16x16x16,pw_C_O3,1,268039,263944,4095,0
+real data,wait0_real_pw,16x16x16x16,pw_asm_rv,0,259085,255245,3840,0
+real data,wait0_real_pw,16x16x16x16,pw_asm_rv,1,255245,255245,0,0
+real data,wait0_real_pw,16x16x16x16,pw_asm_xp,0,235532,235532,0,0
+real data,wait0_real_pw,16x16x16x16,pw_asm_xp,1,235788,235788,0,0
+real data,wait0_real_pw,16x16x16x16,pw_simd_asm_rv,0,96264,92424,3840,0
+real data,wait0_real_pw,16x16x16x16,pw_simd_asm_rv,1,92424,92424,0,0
+real data,wait0_real_pw,16x16x16x16,pw_simd_asm_xp,0,72712,72712,0,0
+real data,wait0_real_pw,16x16x16x16,pw_simd_asm_xp,1,72968,72968,0,0
+real data,wait0_clip_real_dw3,8x16x16,scalar_asm_rv_clip,0,43028,42460,448,120
+real data,wait0_clip_real_dw3,8x16x16,scalar_asm_rv_clip,1,42588,42460,8,120
+real data,wait0_clip_real_dw3,8x16x16,scalar_asm_xp_clip,0,41357,41125,112,120
+real data,wait0_clip_real_dw3,8x16x16,scalar_asm_xp_clip,1,41589,41237,232,120
+real data,wait0_clip_real_dw3,8x16x16,simd_unal_asm_rv_clip,0,30616,29160,1456,0
+real data,wait0_clip_real_dw3,8x16x16,simd_unal_asm_rv_clip,1,29271,29160,111,0
+real data,wait0_clip_real_dw3,8x16x16,simd_unal_asm_xp_clip,0,21545,21545,0,0
+real data,wait0_clip_real_dw3,8x16x16,simd_unal_asm_xp_clip,1,21664,21657,7,0
+real data,wait0_clip_real_dw3,8x16x16,simd_al_asm_rv_clip,0,28216,27969,127,120
+real data,wait0_clip_real_dw3,8x16x16,simd_al_asm_rv_clip,1,28321,27969,232,120
+real data,wait0_clip_real_dw3,8x16x16,simd_al_asm_xp_clip,0,26865,26626,119,120
+real data,wait0_clip_real_dw3,8x16x16,simd_al_asm_xp_clip,1,26746,26514,112,120
+real data,wait0_clip_real_dw3,16x16x16,scalar_asm_rv_clip,0,85179,84923,16,240
+real data,wait0_clip_real_dw3,16x16x16,scalar_asm_rv_clip,1,86059,84923,896,240
+real data,wait0_clip_real_dw3,16x16x16,scalar_asm_xp_clip,0,83180,82476,464,240
+real data,wait0_clip_real_dw3,16x16x16,scalar_asm_xp_clip,1,82716,82252,224,240
+real data,wait0_clip_real_dw3,16x16x16,simd_unal_asm_rv_clip,0,61223,58296,2927,0
+real data,wait0_clip_real_dw3,16x16x16,simd_unal_asm_rv_clip,1,58504,58296,208,0
+real data,wait0_clip_real_dw3,16x16x16,simd_unal_asm_xp_clip,0,43080,43065,15,0
+real data,wait0_clip_real_dw3,16x16x16,simd_unal_asm_xp_clip,1,43289,43289,0,0
+real data,wait0_clip_real_dw3,16x16x16,simd_al_asm_rv_clip,0,56425,55930,255,240
+real data,wait0_clip_real_dw3,16x16x16,simd_al_asm_rv_clip,1,56618,55930,448,240
+real data,wait0_clip_real_dw3,16x16x16,simd_al_asm_xp_clip,0,53498,53019,239,240
+real data,wait0_clip_real_dw3,16x16x16,simd_al_asm_xp_clip,1,53707,53243,224,240
+real data,wait0_clip_real_dw3,8x32x32,scalar_asm_rv_clip,0,179940,179940,0,0
+real data,wait0_clip_real_dw3,8x32x32,scalar_asm_rv_clip,1,182339,179940,2399,0
+real data,wait0_clip_real_dw3,8x32x32,scalar_asm_xp_clip,0,169885,169885,0,0
+real data,wait0_clip_real_dw3,8x32x32,scalar_asm_xp_clip,1,169652,169645,7,0
+real data,wait0_clip_real_dw3,8x32x32,simd_unal_asm_rv_clip,0,132025,132025,0,0
+real data,wait0_clip_real_dw3,8x32x32,simd_unal_asm_rv_clip,1,139224,132025,7199,0
+real data,wait0_clip_real_dw3,8x32x32,simd_unal_asm_xp_clip,0,96993,96986,7,0
+real data,wait0_clip_real_dw3,8x32x32,simd_unal_asm_xp_clip,1,96746,96746,0,0
+real data,wait0_clip_real_dw3,8x32x32,simd_al_asm_rv_clip,0,123937,123666,23,248
+real data,wait0_clip_real_dw3,8x32x32,simd_al_asm_rv_clip,1,125834,123666,1920,248
+real data,wait0_clip_real_dw3,8x32x32,simd_al_asm_xp_clip,0,116722,115987,487,248
+real data,wait0_clip_real_dw3,8x32x32,simd_al_asm_xp_clip,1,116235,115747,240,248
+real data,wait0_clip_real_dw3,32x8x8,scalar_asm_rv_clip,0,31073,30690,383,0
+real data,wait0_clip_real_dw3,32x8x8,scalar_asm_rv_clip,1,30690,30690,0,0
+real data,wait0_clip_real_dw3,32x8x8,scalar_asm_xp_clip,0,30530,30499,31,0
+real data,wait0_clip_real_dw3,32x8x8,scalar_asm_xp_clip,1,30307,30307,0,0
+real data,wait0_clip_real_dw3,32x8x8,simd_unal_asm_rv_clip,0,22308,22308,0,0
+real data,wait0_clip_real_dw3,32x8x8,simd_unal_asm_rv_clip,1,23459,22308,1151,0
+real data,wait0_clip_real_dw3,32x8x8,simd_unal_asm_xp_clip,0,17348,17317,31,0
+real data,wait0_clip_real_dw3,32x8x8,simd_unal_asm_xp_clip,1,17125,17125,0,0
+real data,wait0_clip_real_dw3,32x8x8,simd_al_asm_rv_clip,0,23365,22886,255,224
+real data,wait0_clip_real_dw3,32x8x8,simd_al_asm_rv_clip,1,23110,22886,0,224
+real data,wait0_clip_real_dw3,32x8x8,simd_al_asm_xp_clip,0,22726,22310,192,224
+real data,wait0_clip_real_dw3,32x8x8,simd_al_asm_xp_clip,1,22949,22502,223,224
+real data,wait0_clip_real_pw,16x16x8x8,pw_asm_rv_clip,0,58626,57666,960,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_asm_rv_clip,1,57666,57666,0,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_asm_xp_clip,0,52802,52802,0,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_asm_xp_clip,1,52738,52738,0,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_simd_asm_rv_clip,0,17922,16962,960,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_simd_asm_rv_clip,1,16962,16962,0,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_simd_asm_xp_clip,0,12034,12034,0,0
+real data,wait0_clip_real_pw,16x16x8x8,pw_simd_asm_xp_clip,1,12098,12098,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_asm_rv_clip,0,68617,66825,1792,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_asm_rv_clip,1,66825,66825,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_asm_xp_clip,0,57350,57350,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_asm_xp_clip,1,57606,57606,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_simd_asm_rv_clip,0,28166,26374,1792,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_simd_asm_rv_clip,1,26374,26374,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_simd_asm_xp_clip,0,16902,16902,0,0
+real data,wait0_clip_real_pw,8x8x16x16,pw_simd_asm_xp_clip,1,17158,17158,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_asm_rv_clip,0,115976,113992,1984,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_asm_rv_clip,1,113992,113992,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_asm_xp_clip,0,104008,104008,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_asm_xp_clip,1,103944,103944,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_simd_asm_rv_clip,0,35333,33349,1984,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_simd_asm_rv_clip,1,33349,33349,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_simd_asm_xp_clip,0,23301,23301,0,0
+real data,wait0_clip_real_pw,16x32x8x8,pw_simd_asm_xp_clip,1,23365,23365,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_asm_rv_clip,0,234509,230669,3840,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_asm_rv_clip,1,230669,230669,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_asm_xp_clip,0,210956,210956,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_asm_xp_clip,1,211212,211212,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_simd_asm_rv_clip,0,71688,67848,3840,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_simd_asm_rv_clip,1,67848,67848,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_simd_asm_xp_clip,0,48136,48136,0,0
+real data,wait0_clip_real_pw,16x16x16x16,pw_simd_asm_xp_clip,1,48392,48392,0,0
+real data,wait0_zbb_real_dw3,8x16x16,scalar_asm_rv,0,44596,44028,448,120
+real data,wait0_zbb_real_dw3,8x16x16,scalar_asm_rv,1,44156,44028,8,120
+real data,wait0_zbb_real_dw3,8x16x16,scalar_asm_xp,0,42925,42693,112,120
+real data,wait0_zbb_real_dw3,8x16x16,scalar_asm_xp,1,43157,42805,232,120
+real data,wait0_zbb_real_dw3,8x16x16,simd_unal_asm_rv,0,32184,30728,1456,0
+real data,wait0_zbb_real_dw3,8x16x16,simd_unal_asm_rv,1,30839,30728,111,0
+real data,wait0_zbb_real_dw3,8x16x16,simd_unal_asm_xp,0,23113,23113,0,0
+real data,wait0_zbb_real_dw3,8x16x16,simd_unal_asm_xp,1,23232,23225,7,0
+real data,wait0_zbb_real_dw3,8x16x16,simd_al_asm_rv,0,29784,29537,127,120
+real data,wait0_zbb_real_dw3,8x16x16,simd_al_asm_rv,1,29889,29537,232,120
+real data,wait0_zbb_real_dw3,8x16x16,simd_al_asm_xp,0,28433,28194,119,120
+real data,wait0_zbb_real_dw3,8x16x16,simd_al_asm_xp,1,28314,28082,112,120
+real data,wait0_zbb_real_dw3,16x16x16,scalar_asm_rv,0,88315,88059,16,240
+real data,wait0_zbb_real_dw3,16x16x16,scalar_asm_rv,1,89195,88059,896,240
+real data,wait0_zbb_real_dw3,16x16x16,scalar_asm_xp,0,86316,85612,464,240
+real data,wait0_zbb_real_dw3,16x16x16,scalar_asm_xp,1,85852,85388,224,240
+real data,wait0_zbb_real_dw3,16x16x16,simd_unal_asm_rv,0,64359,61432,2927,0
+real data,wait0_zbb_real_dw3,16x16x16,simd_unal_asm_rv,1,61640,61432,208,0
+real data,wait0_zbb_real_dw3,16x16x16,simd_unal_asm_xp,0,46216,46201,15,0
+real data,wait0_zbb_real_dw3,16x16x16,simd_unal_asm_xp,1,46425,46425,0,0
+real data,wait0_zbb_real_dw3,16x16x16,simd_al_asm_rv,0,59561,59066,255,240
+real data,wait0_zbb_real_dw3,16x16x16,simd_al_asm_rv,1,59754,59066,448,240
+real data,wait0_zbb_real_dw3,16x16x16,simd_al_asm_xp,0,56634,56155,239,240
+real data,wait0_zbb_real_dw3,16x16x16,simd_al_asm_xp,1,56843,56379,224,240
+real data,wait0_zbb_real_dw3,8x32x32,scalar_asm_rv,0,187140,187140,0,0
+real data,wait0_zbb_real_dw3,8x32x32,scalar_asm_rv,1,189539,187140,2399,0
+real data,wait0_zbb_real_dw3,8x32x32,scalar_asm_xp,0,177085,177085,0,0
+real data,wait0_zbb_real_dw3,8x32x32,scalar_asm_xp,1,176852,176845,7,0
+real data,wait0_zbb_real_dw3,8x32x32,simd_unal_asm_rv,0,139225,139225,0,0
+real data,wait0_zbb_real_dw3,8x32x32,simd_unal_asm_rv,1,146424,139225,7199,0
+real data,wait0_zbb_real_dw3,8x32x32,simd_unal_asm_xp,0,104193,104186,7,0
+real data,wait0_zbb_real_dw3,8x32x32,simd_unal_asm_xp,1,103946,103946,0,0
+real data,wait0_zbb_real_dw3,8x32x32,simd_al_asm_rv,0,131137,130866,23,248
+real data,wait0_zbb_real_dw3,8x32x32,simd_al_asm_rv,1,133034,130866,1920,248
+real data,wait0_zbb_real_dw3,8x32x32,simd_al_asm_xp,0,123922,123187,487,248
+real data,wait0_zbb_real_dw3,8x32x32,simd_al_asm_xp,1,123435,122947,240,248
+real data,wait0_zbb_real_dw3,32x8x8,scalar_asm_rv,0,32225,31842,383,0
+real data,wait0_zbb_real_dw3,32x8x8,scalar_asm_rv,1,31842,31842,0,0
+real data,wait0_zbb_real_dw3,32x8x8,scalar_asm_xp,0,31682,31651,31,0
+real data,wait0_zbb_real_dw3,32x8x8,scalar_asm_xp,1,31459,31459,0,0
+real data,wait0_zbb_real_dw3,32x8x8,simd_unal_asm_rv,0,23460,23460,0,0
+real data,wait0_zbb_real_dw3,32x8x8,simd_unal_asm_rv,1,24611,23460,1151,0
+real data,wait0_zbb_real_dw3,32x8x8,simd_unal_asm_xp,0,18500,18469,31,0
+real data,wait0_zbb_real_dw3,32x8x8,simd_unal_asm_xp,1,18277,18277,0,0
+real data,wait0_zbb_real_dw3,32x8x8,simd_al_asm_rv,0,24517,24038,255,224
+real data,wait0_zbb_real_dw3,32x8x8,simd_al_asm_rv,1,24262,24038,0,224
+real data,wait0_zbb_real_dw3,32x8x8,simd_al_asm_xp,0,23878,23462,192,224
+real data,wait0_zbb_real_dw3,32x8x8,simd_al_asm_xp,1,24101,23654,223,224
+real data,wait0_zbb_real_pw,16x16x8x8,pw_asm_rv,0,59650,58690,960,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_asm_rv,1,58690,58690,0,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_asm_xp,0,53826,53826,0,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_asm_xp,1,53762,53762,0,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_simd_asm_rv,0,18946,17986,960,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_simd_asm_rv,1,17986,17986,0,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_simd_asm_xp,0,13058,13058,0,0
+real data,wait0_zbb_real_pw,16x16x8x8,pw_simd_asm_xp,1,13122,13122,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_asm_rv,0,70665,68873,1792,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_asm_rv,1,68873,68873,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_asm_xp,0,59398,59398,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_asm_xp,1,59654,59654,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_simd_asm_rv,0,30214,28422,1792,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_simd_asm_rv,1,28422,28422,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_simd_asm_xp,0,18950,18950,0,0
+real data,wait0_zbb_real_pw,8x8x16x16,pw_simd_asm_xp,1,19206,19206,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_asm_rv,0,118024,116040,1984,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_asm_rv,1,116040,116040,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_asm_xp,0,106056,106056,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_asm_xp,1,105992,105992,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_simd_asm_rv,0,37381,35397,1984,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_simd_asm_rv,1,35397,35397,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_simd_asm_xp,0,25349,25349,0,0
+real data,wait0_zbb_real_pw,16x32x8x8,pw_simd_asm_xp,1,25413,25413,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_asm_rv,0,238605,234765,3840,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_asm_rv,1,234765,234765,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_asm_xp,0,215052,215052,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_asm_xp,1,215308,215308,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_simd_asm_rv,0,75784,71944,3840,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_simd_asm_rv,1,71944,71944,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_simd_asm_xp,0,52232,52232,0,0
+real data,wait0_zbb_real_pw,16x16x16x16,pw_simd_asm_xp,1,52488,52488,0,0
+real data,wait0_branch_real_dw3,8x16x16,scalar_asm_rv,0,50901,48516,1517,868
+real data,wait0_branch_real_dw3,8x16x16,scalar_asm_rv,1,49819,48516,435,868
+real data,wait0_branch_real_dw3,8x16x16,simd_unal_asm_rv,0,38916,35216,2952,748
+real data,wait0_branch_real_dw3,8x16x16,simd_unal_asm_rv,1,36075,35216,111,748
+real data,wait0_branch_real_dw3,8x16x16,simd_al_asm_rv,0,35020,34025,127,868
+real data,wait0_branch_real_dw3,8x16x16,simd_al_asm_rv,1,36621,34025,1728,868
+real data,wait0_branch_real_dw3,16x16x16,scalar_asm_rv,0,100752,96783,2275,1694
+real data,wait0_branch_real_dw3,16x16x16,scalar_asm_rv,1,100022,96783,1545,1694
+real data,wait0_branch_real_dw3,16x16x16,simd_unal_asm_rv,0,75991,70156,4381,1454
+real data,wait0_branch_real_dw3,16x16x16,simd_unal_asm_rv,1,73272,70156,1662,1454
+real data,wait0_branch_real_dw3,16x16x16,simd_al_asm_rv,0,71193,67790,1709,1694
+real data,wait0_branch_real_dw3,16x16x16,simd_al_asm_rv,1,71386,67790,1902,1694
+real data,wait0_branch_real_dw3,8x32x32,scalar_asm_rv,0,216124,208878,3623,3623
+real data,wait0_branch_real_dw3,8x32x32,scalar_asm_rv,1,218523,208878,6022,3623
+real data,wait0_branch_real_dw3,8x32x32,simd_unal_asm_rv,0,168209,160963,3623,3623
+real data,wait0_branch_real_dw3,8x32x32,simd_unal_asm_rv,1,175408,160963,10822,3623
+real data,wait0_branch_real_dw3,8x32x32,simd_al_asm_rv,0,160121,152604,3646,3871
+real data,wait0_branch_real_dw3,8x32x32,simd_al_asm_rv,1,162018,152604,5543,3871
+real data,wait0_branch_real_dw3,32x8x8,scalar_asm_rv,0,36180,34938,726,516
+real data,wait0_branch_real_dw3,32x8x8,scalar_asm_rv,1,36143,34938,689,516
+real data,wait0_branch_real_dw3,32x8x8,simd_unal_asm_rv,0,27588,26556,516,516
+real data,wait0_branch_real_dw3,32x8x8,simd_unal_asm_rv,1,28739,26556,1667,516
+real data,wait0_branch_real_dw3,32x8x8,simd_al_asm_rv,0,28129,27134,255,740
+real data,wait0_branch_real_dw3,32x8x8,simd_al_asm_rv,1,28906,27134,1032,740
+real data,wait0_branch_real_pw,16x16x8x8,pw_asm_rv,0,63850,62290,960,600
+real data,wait0_branch_real_pw,16x16x8x8,pw_asm_rv,1,64090,62290,1200,600
+real data,wait0_branch_real_pw,16x16x8x8,pw_simd_asm_rv,0,24346,21586,2160,600
+real data,wait0_branch_real_pw,16x16x8x8,pw_simd_asm_rv,1,22186,21586,0,600
+real data,wait0_branch_real_pw,8x8x16x16,pw_asm_rv,0,76230,73643,1792,795
+real data,wait0_branch_real_pw,8x8x16x16,pw_asm_rv,1,76028,73643,1590,795
+real data,wait0_branch_real_pw,8x8x16x16,pw_simd_asm_rv,0,36574,33192,2587,795
+real data,wait0_branch_real_pw,8x8x16x16,pw_simd_asm_rv,1,34782,33192,795,795
+real data,wait0_branch_real_pw,16x32x8x8,pw_asm_rv,0,128584,123960,3304,1320
+real data,wait0_branch_real_pw,16x32x8x8,pw_asm_rv,1,126600,123960,1320,1320
+real data,wait0_branch_real_pw,16x32x8x8,pw_simd_asm_rv,0,49261,43317,4624,1320
+real data,wait0_branch_real_pw,16x32x8x8,pw_simd_asm_rv,1,44637,43317,0,1320
+real data,wait0_branch_real_pw,16x16x16x16,pw_asm_rv,0,259683,248817,8524,2342
+real data,wait0_branch_real_pw,16x16x16x16,pw_asm_rv,1,251159,248817,0,2342
+real data,wait0_branch_real_pw,16x16x16x16,pw_simd_asm_rv,0,96862,85996,8524,2342
+real data,wait0_branch_real_pw,16x16x16x16,pw_simd_asm_rv,1,88338,85996,0,2342
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_O3,0,52953,52946,7,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_O3,1,53722,52946,776,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_asm_rv,0,52324,51868,336,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_asm_rv,1,52108,51868,120,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_asm_xp,0,50765,50533,112,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,scalar_asm_xp,1,50997,50645,232,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_unal_asm_rv,0,40024,38568,1456,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_unal_asm_rv,1,38679,38568,111,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_unal_asm_xp,0,30953,30953,0,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_unal_asm_xp,1,31072,31065,7,0
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_al_asm_rv,0,37632,37377,135,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_al_asm_rv,1,37721,37377,224,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_al_asm_xp,0,36281,36034,127,120
+synthetic as unsigned,wait0_syn_dw3,8x16x16,simd_al_asm_xp,1,36162,35922,120,120
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_O3,0,107436,105884,1552,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_O3,1,105899,105884,15,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_asm_rv,0,104219,103739,240,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_asm_rv,1,104651,103739,672,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_asm_xp,0,101996,101292,464,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,scalar_asm_xp,1,101532,101068,224,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_unal_asm_rv,0,80039,77112,2927,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_unal_asm_rv,1,77320,77112,208,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_unal_asm_xp,0,61896,61881,15,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_unal_asm_xp,1,62105,62105,0,0
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_al_asm_rv,0,75241,74746,255,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_al_asm_rv,1,75434,74746,448,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_al_asm_xp,0,72314,71835,239,240
+synthetic as unsigned,wait0_syn_dw3,16x16x16,simd_al_asm_xp,1,72523,72059,224,240
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_O3,0,244988,241628,3360,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_O3,1,241867,241628,239,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_asm_rv,0,223140,223140,0,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_asm_rv,1,225539,223140,2399,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_asm_xp,0,213085,213085,0,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,scalar_asm_xp,1,212852,212845,7,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_unal_asm_rv,0,175225,175225,0,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_unal_asm_rv,1,182424,175225,7199,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_unal_asm_xp,0,140193,140186,7,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_unal_asm_xp,1,139946,139946,0,0
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_al_asm_rv,0,167129,166866,15,248
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_al_asm_rv,1,169042,166866,1928,248
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_al_asm_xp,0,159930,159187,495,248
+synthetic as unsigned,wait0_syn_dw3,8x32x32,simd_al_asm_xp,1,159443,158947,248,248
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_O3,0,37768,37768,0,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_O3,1,37928,37768,160,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_asm_rv,0,37985,37602,383,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_asm_rv,1,37602,37602,0,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_asm_xp,0,37442,37411,31,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,scalar_asm_xp,1,37219,37219,0,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_unal_asm_rv,0,29220,29220,0,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_unal_asm_rv,1,30371,29220,1151,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_unal_asm_xp,0,24260,24229,31,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_unal_asm_xp,1,24037,24037,0,0
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_al_asm_rv,0,30277,29798,255,224
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_al_asm_rv,1,30022,29798,0,224
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_al_asm_xp,0,29638,29222,192,224
+synthetic as unsigned,wait0_syn_dw3,32x8x8,simd_al_asm_xp,1,29861,29414,223,224
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_C_O3,0,64832,63809,1023,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_C_O3,1,63809,63809,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_asm_rv,0,64770,63810,960,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_asm_rv,1,63810,63810,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_asm_xp,0,58946,58946,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_asm_xp,1,58882,58882,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_simd_asm_rv,0,24066,23106,960,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_simd_asm_rv,1,23106,23106,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_simd_asm_xp,0,18178,18178,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x8x8,pw_simd_asm_xp,1,18242,18242,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_C_O3,0,76960,76960,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_C_O3,1,77215,76960,255,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_asm_rv,0,80905,79113,1792,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_asm_rv,1,79113,79113,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_asm_xp,0,69638,69638,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_asm_xp,1,69894,69894,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_simd_asm_rv,0,40454,38662,1792,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_simd_asm_rv,1,38662,38662,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_simd_asm_xp,0,29190,29190,0,0
+synthetic as unsigned,wait0_syn_pw,8x8x16x16,pw_simd_asm_xp,1,29446,29446,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_C_O3,0,128324,126277,2047,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_C_O3,1,126277,126277,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_asm_rv,0,128264,126280,1984,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_asm_rv,1,126280,126280,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_asm_xp,0,116296,116296,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_asm_xp,1,116232,116232,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_simd_asm_rv,0,47621,45637,1984,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_simd_asm_rv,1,45637,45637,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_simd_asm_xp,0,35589,35589,0,0
+synthetic as unsigned,wait0_syn_pw,16x32x8x8,pw_simd_asm_xp,1,35653,35653,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_C_O3,0,263944,263944,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_C_O3,1,268039,263944,4095,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_asm_rv,0,259085,255245,3840,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_asm_rv,1,255245,255245,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_asm_xp,0,235532,235532,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_asm_xp,1,235788,235788,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_simd_asm_rv,0,96264,92424,3840,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_simd_asm_rv,1,92424,92424,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_simd_asm_xp,0,72712,72712,0,0
+synthetic as unsigned,wait0_syn_pw,16x16x16x16,pw_simd_asm_xp,1,72968,72968,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_rv,0,29070,28398,672,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_rv,1,28509,28398,111,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_rv_clip,0,18094,17422,672,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_rv_clip,1,17533,17422,111,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_xp,0,24710,24703,7,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_xp,1,24815,24815,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_xp_clip,0,13734,13727,7,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair0_asm_xp_clip,1,13839,13839,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_rv,0,28318,28318,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_rv,1,28429,28318,111,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_rv_clip,0,17342,17342,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_rv_clip,1,17453,17342,111,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_xp,0,26758,26751,7,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_xp,1,26863,26863,0,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_xp_clip,0,15782,15775,7,0
+paired 3x3,wait0_pair_dw3,8x16x16,simd_pair1_asm_xp_clip,1,15887,15887,0,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_rv,0,56997,56774,223,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_rv,1,58118,56774,1344,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_rv_clip,0,35045,34822,223,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_rv_clip,1,36166,34822,1344,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_xp,0,49607,49607,0,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_xp,1,49398,49383,15,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_xp_clip,0,27655,27655,0,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair0_asm_xp_clip,1,27446,27431,15,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_rv,0,57013,56565,448,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_rv,1,56788,56565,223,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_rv_clip,0,35061,34613,448,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_rv_clip,1,34836,34613,223,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_xp,0,53686,53671,15,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_xp,1,53447,53447,0,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_xp_clip,0,31734,31719,15,0
+paired 3x3,wait0_pair_dw3,16x16x16,simd_pair1_asm_xp_clip,1,31495,31495,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_rv,0,128447,128447,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_rv,1,132046,128447,3599,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_rv_clip,0,78047,78047,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_rv_clip,1,81646,78047,3599,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_xp,0,111168,111168,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_xp,1,111415,111408,7,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_xp_clip,0,60768,60768,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair0_asm_xp_clip,1,61015,61008,7,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_rv,0,129464,129225,239,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_rv,1,129225,129225,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_rv_clip,0,79064,78825,239,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_rv_clip,1,78825,78825,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_xp,0,121322,121315,7,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_xp,1,121555,121555,0,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_xp_clip,0,70922,70915,7,0
+paired 3x3,wait0_pair_dw3,8x32x32,simd_pair1_asm_xp_clip,1,71155,71155,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_rv,0,22371,21827,544,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_rv,1,21858,21827,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_rv_clip,0,14307,13763,544,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_rv_clip,1,13794,13763,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_xp,0,19525,19525,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_xp,1,19748,19717,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_xp_clip,0,11461,11461,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair0_asm_xp_clip,1,11684,11653,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_rv,0,21251,21251,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_rv,1,21442,21251,191,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_rv_clip,0,13187,13187,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_rv_clip,1,13378,13187,191,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_xp,0,20962,20931,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_xp,1,20739,20739,0,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_xp_clip,0,12898,12867,31,0
+paired 3x3,wait0_pair_dw3,32x8x8,simd_pair1_asm_xp_clip,1,12675,12675,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair0_asm_rv,0,19774,19102,672,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair0_asm_rv,1,19213,19102,111,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair0_asm_xp,0,15414,15407,7,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair0_asm_xp,1,15519,15519,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair1_asm_rv,0,19022,19022,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair1_asm_rv,1,19133,19022,111,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair1_asm_xp,0,17462,17455,7,0
+paired 3x3,wait0_zbb_pair_dw3,8x16x16,simd_pair1_asm_xp,1,17567,17567,0,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair0_asm_rv,0,38405,38182,223,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair0_asm_rv,1,39526,38182,1344,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair0_asm_xp,0,31015,31015,0,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair0_asm_xp,1,30806,30791,15,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair1_asm_rv,0,38421,37973,448,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair1_asm_rv,1,38196,37973,223,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair1_asm_xp,0,35094,35079,15,0
+paired 3x3,wait0_zbb_pair_dw3,16x16x16,simd_pair1_asm_xp,1,34855,34855,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair0_asm_rv,0,85487,85487,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair0_asm_rv,1,89086,85487,3599,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair0_asm_xp,0,68208,68208,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair0_asm_xp,1,68455,68448,7,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair1_asm_rv,0,86504,86265,239,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair1_asm_rv,1,86265,86265,0,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair1_asm_xp,0,78362,78355,7,0
+paired 3x3,wait0_zbb_pair_dw3,8x32x32,simd_pair1_asm_xp,1,78595,78595,0,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair0_asm_rv,0,15651,15107,544,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair0_asm_rv,1,15138,15107,31,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair0_asm_xp,0,12805,12805,0,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair0_asm_xp,1,13028,12997,31,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair1_asm_rv,0,14531,14531,0,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair1_asm_rv,1,14722,14531,191,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair1_asm_xp,0,14242,14211,31,0
+paired 3x3,wait0_zbb_pair_dw3,32x8x8,simd_pair1_asm_xp,1,14019,14019,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_rv,0,27511,26832,679,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_rv,1,26936,26832,104,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_rv_clip,0,18103,17424,679,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_rv_clip,1,17528,17424,104,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_xp,0,23256,23249,7,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_xp,1,23137,23137,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_xp_clip,0,13848,13841,7,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair0_asm_xp_clip,1,13729,13729,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_rv,0,26863,26752,111,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_rv,1,26752,26752,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_rv_clip,0,17455,17344,111,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_rv_clip,1,17344,17344,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_xp,0,25192,25185,7,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_xp,1,25297,25297,0,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_xp_clip,0,15784,15777,7,0
+paired 3x3,wait0_pair_real_dw3,8x16x16,simd_pair1_asm_xp_clip,1,15889,15889,0,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_rv,0,54984,53640,1344,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_rv,1,53863,53640,223,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_rv_clip,0,36168,34824,1344,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_rv_clip,1,35047,34824,223,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_xp,0,46473,46473,0,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_xp,1,46264,46249,15,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_xp_clip,0,27657,27657,0,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair0_asm_xp_clip,1,27448,27433,15,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_rv,0,53671,53448,223,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_rv,1,53896,53448,448,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_rv_clip,0,34855,34632,223,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_rv_clip,1,35080,34632,448,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_xp,0,50552,50537,15,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_xp,1,50313,50313,0,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_xp_clip,0,31736,31721,15,0
+paired 3x3,wait0_pair_real_dw3,16x16x16,simd_pair1_asm_xp_clip,1,31497,31497,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_rv,0,124848,121249,3599,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_rv,1,121249,121249,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_rv_clip,0,81648,78049,3599,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_rv_clip,1,78049,78049,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_xp,0,103970,103970,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_xp,1,104217,104210,7,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_xp_clip,0,60770,60770,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair0_asm_xp_clip,1,61017,61010,7,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_rv,0,122027,122027,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_rv,1,122266,122027,239,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_rv_clip,0,78827,78827,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_rv_clip,1,79066,78827,239,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_xp,0,114358,114358,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_xp,1,114125,114118,7,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_xp_clip,0,71158,71158,0,0
+paired 3x3,wait0_pair_real_dw3,8x32x32,simd_pair1_asm_xp_clip,1,70925,70918,7,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_rv,0,21250,20675,575,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_rv,1,20675,20675,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_rv_clip,0,14338,13763,575,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_rv_clip,1,13763,13763,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_xp,0,18373,18373,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_xp,1,18596,18565,31,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_xp_clip,0,11461,11461,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair0_asm_xp_clip,1,11684,11653,31,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_rv,0,20290,20099,191,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_rv,1,20099,20099,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_rv_clip,0,13378,13187,191,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_rv_clip,1,13187,13187,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_xp,0,19810,19779,31,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_xp,1,19587,19587,0,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_xp_clip,0,12898,12867,31,0
+paired 3x3,wait0_pair_real_dw3,32x8x8,simd_pair1_asm_xp_clip,1,12675,12675,0,0
+paired 3x3,wait0_branch_pair_dw3,8x16x16,simd_pair0_asm_rv,0,21230,20558,672,0
+paired 3x3,wait0_branch_pair_dw3,8x16x16,simd_pair0_asm_rv,1,20669,20558,111,0
+paired 3x3,wait0_branch_pair_dw3,8x16x16,simd_pair1_asm_rv,0,20478,20478,0,0
+paired 3x3,wait0_branch_pair_dw3,8x16x16,simd_pair1_asm_rv,1,20589,20478,111,0
+paired 3x3,wait0_branch_pair_dw3,16x16x16,simd_pair0_asm_rv,0,41317,41094,223,0
+paired 3x3,wait0_branch_pair_dw3,16x16x16,simd_pair0_asm_rv,1,42438,41094,1344,0
+paired 3x3,wait0_branch_pair_dw3,16x16x16,simd_pair1_asm_rv,0,41333,40885,448,0
+paired 3x3,wait0_branch_pair_dw3,16x16x16,simd_pair1_asm_rv,1,41108,40885,223,0
+paired 3x3,wait0_branch_pair_dw3,8x32x32,simd_pair0_asm_rv,0,92447,92447,0,0
+paired 3x3,wait0_branch_pair_dw3,8x32x32,simd_pair0_asm_rv,1,96046,92447,3599,0
+paired 3x3,wait0_branch_pair_dw3,8x32x32,simd_pair1_asm_rv,0,93464,93225,239,0
+paired 3x3,wait0_branch_pair_dw3,8x32x32,simd_pair1_asm_rv,1,93225,93225,0,0
+paired 3x3,wait0_branch_pair_dw3,32x8x8,simd_pair0_asm_rv,0,16611,16067,544,0
+paired 3x3,wait0_branch_pair_dw3,32x8x8,simd_pair0_asm_rv,1,16098,16067,31,0
+paired 3x3,wait0_branch_pair_dw3,32x8x8,simd_pair1_asm_rv,0,15491,15491,0,0
+paired 3x3,wait0_branch_pair_dw3,32x8x8,simd_pair1_asm_rv,1,15682,15491,191,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_rv,0,146688,146450,238,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_rv,1,153854,146450,7404,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_rv_fused,0,125743,124399,1344,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_rv_fused,1,127562,124399,3163,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_xp,0,123996,123966,30,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_xp,1,124205,124190,15,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_xp_fused,0,102335,102335,0,0
+paired 3x3,wait0_block_pair,16x16x16,blk_simd_xp_fused,1,102126,102111,15,0
+paired 3x3,wait0_block_pair,16x16x16,blk_full,0,86364,86334,30,0
+paired 3x3,wait0_block_pair,16x16x16,blk_full,1,86573,86558,15,0
+paired 3x3,wait0_block_pair,16x16x16,blk_full_fused,0,64703,64703,0,0
+paired 3x3,wait0_block_pair,16x16x16,blk_full_fused,1,64494,64479,15,0
+paired 3x3,wait0_branch_pair_real_dw3,8x16x16,simd_pair0_asm_rv,0,25655,23480,1427,748
+paired 3x3,wait0_branch_pair_real_dw3,8x16x16,simd_pair0_asm_rv,1,25080,23480,852,748
+paired 3x3,wait0_branch_pair_real_dw3,8x16x16,simd_pair1_asm_rv,0,25121,23400,973,748
+paired 3x3,wait0_branch_pair_real_dw3,8x16x16,simd_pair1_asm_rv,1,24782,23400,634,748
+paired 3x3,wait0_branch_pair_real_dw3,16x16x16,simd_pair0_asm_rv,0,49482,46684,1344,1454
+paired 3x3,wait0_branch_pair_real_dw3,16x16x16,simd_pair0_asm_rv,1,50551,46684,2413,1454
+paired 3x3,wait0_branch_pair_real_dw3,16x16x16,simd_pair1_asm_rv,0,48408,46492,462,1454
+paired 3x3,wait0_branch_pair_real_dw3,16x16x16,simd_pair1_asm_rv,1,51063,46492,3117,1454
+paired 3x3,wait0_branch_pair_real_dw3,8x32x32,simd_pair0_asm_rv,0,119609,106987,8999,3623
+paired 3x3,wait0_branch_pair_real_dw3,8x32x32,simd_pair0_asm_rv,1,112456,106987,1846,3623
+paired 3x3,wait0_branch_pair_real_dw3,8x32x32,simd_pair1_asm_rv,0,115251,107765,3863,3623
+paired 3x3,wait0_branch_pair_real_dw3,8x32x32,simd_pair1_asm_rv,1,115010,107765,3622,3623
+paired 3x3,wait0_branch_pair_real_dw3,32x8x8,simd_pair0_asm_rv,0,19102,18011,575,516
+paired 3x3,wait0_branch_pair_real_dw3,32x8x8,simd_pair0_asm_rv,1,19559,18011,1032,516
+paired 3x3,wait0_branch_pair_real_dw3,32x8x8,simd_pair1_asm_rv,0,19015,17435,1064,516
+paired 3x3,wait0_branch_pair_real_dw3,32x8x8,simd_pair1_asm_rv,1,18110,17435,159,516

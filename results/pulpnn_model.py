@@ -51,7 +51,7 @@ def both(base): return [load(f'{base}_pad{p}.csv') for p in (0, 1)]
 def best(ds, s, k): return min((ds[0][(s, k)], ds[1][(s, k)]), key=lambda v: v['cycles'])
 def dw_macs(k): return lambda s: (lambda c, h, w: c * (h - k + 1) * (w - k + 1) * k * k)(*map(int, s.split('x')))
 FAMILIES = [  # name, file tag, shapes, MACs, (study full-Xpulp dataset, kernel), (hand scalar), (-O3 C)
-  ('3x3 depthwise', 'dw3', DW, dw_macs(3), ('wait0_clip_dw3', 'simd_unal_asm_xp_clip'), ('wait0_decomp', 'scalar_asm_rv'), ('wait0_eqrequant', 'scalar_O3')),
+  ('3x3 depthwise', 'dw3', DW, dw_macs(3), ('wait0_pair_dw3', 'simd_pair0_asm_xp_clip'), ('wait0_decomp', 'scalar_asm_rv'), ('wait0_eqrequant', 'scalar_O3')),
   ('5x5 depthwise', 'dw5', DW, dw_macs(5), ('wait0_clip_dw5', 'dw5_simd_xp_clip'), ('wait0_dw5os', 'dw5_os_asm_rv'), ('wait0_dw5', 'dw5_C_O3')),
   ('1x1 pointwise', 'pw', PW, lambda s: (lambda a, b, h, w: a * b * h * w)(*map(int, s.split('x'))), ('wait0_clip_pw', 'pw_simd_asm_xp_clip'), ('wait0_pw', 'pw_asm_rv'), ('wait0_pw', 'pw_C_O3')),
 ]
@@ -77,8 +77,8 @@ print("\nspeedup over -O3 C / over the hand scalar kernel:\n")
 print("| kernel | shape | study full Xpulp | " + ' | '.join(f'PULP-NN {b}' for b in cols) + ' |')
 print('|' + '---|' * (3 + len(cols))); print('\n'.join(T2))
 nchk = 0
-for f, oc, ok, shapes in (('dw3', 'wait0_clip_dw3', 'simd_unal_asm_xp_clip', DW), ('dw5', 'wait0_clip_dw5', 'dw5_simd_xp_clip', DW), ('pw', 'wait0_clip_pw', 'pw_simd_asm_xp_clip', PW),
-                          ('real_dw3', 'wait0_clip_real_dw3', 'simd_unal_asm_xp_clip', DW), ('real_pw', 'wait0_clip_real_pw', 'pw_simd_asm_xp_clip', PW)):
+for f, oc, ok, shapes in (('dw3', 'wait0_pair_dw3', 'simd_pair0_asm_xp_clip', DW), ('dw5', 'wait0_clip_dw5', 'dw5_simd_xp_clip', DW), ('pw', 'wait0_clip_pw', 'pw_simd_asm_xp_clip', PW),
+                          ('real_dw3', 'wait0_pair_real_dw3', 'simd_pair0_asm_xp_clip', DW), ('real_pw', 'wait0_clip_real_pw', 'pw_simd_asm_xp_clip', PW)):
     O = both(oc)
     for _, base, _, _ in BUILDS:
         P = both(f'{base}_{f}')
@@ -109,14 +109,16 @@ def shape_defs(s):
     f = s.split('x')
     return ['-DCI=%s' % f[0], '-DCO=%s' % f[1], '-DH=%s' % f[2], '-DW=%s' % f[3]] if len(f) == 4 else ['-DCH=%s' % f[0], '-DH=%s' % f[1], '-DW=%s' % f[2]]
 tmp = tempfile.mkdtemp(prefix='pulpnn_'); rows = []
-for _, f, shapes, *_ in FAMILIES:
+# review round R13: the real-data runs too (96, all six builds), so every zero-wait PULP-NN run is checked
+MODEL_SETS = [(f, shapes, None) for _, f, shapes, *_ in FAMILIES] + [('real_dw3', DW, 'real/dw3'), ('real_pw', PW, 'real/pw')]
+for f, shapes, hdr in MODEL_SETS:
     for b, base, lib, (tp, march) in BUILDS:
-        P = both(f'{base}_{f}')
+        P = both(f'{base}_{f}'); kn = 'pulpnn_' + f.replace('real_', '')
         for s in shapes:
             for p in (0, 1):
-                v = P[p][(s, f'pulpnn_{f}')]; elf = f'{tmp}/x.elf'
+                v = P[p][(s, kn)]; elf = f'{tmp}/x.elf'; realf = ['-DREAL_DATA=1', f'-DREAL_HDR={hdr}_{s}.h'] if hdr else []
                 cmd = [f'{tp}gcc', '-I', 'sw', '-march=rv32imc', '-mabi=ilp32', '-nostdlib', '-nostartfiles', *PNF.split(), f'-march={march}', f'-DPULPNN_LIB={lib}',
-                       f'-DCODE_PAD={p}', *shape_defs(s), '-T', 'sw/link.ld', 'sw/crt0.S', f'sw/pulpnn_{f}.c', '-o', elf]
+                       f'-DCODE_PAD={p}', *realf, *shape_defs(s), '-T', 'sw/link.ld', 'sw/crt0.S', f'sw/{kn}.c', '-o', elf]
                 subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
                 subprocess.run([f'{tp}objcopy', '-O', 'binary', elf, f'{tmp}/x.bin'], check=True)
                 with open(f'{tmp}/x.hex', 'w') as h: subprocess.run(['python3', 'sw/bin2hex.py', f'{tmp}/x.bin'], cwd=ROOT, check=True, stdout=h)
@@ -134,7 +136,7 @@ print("\ncycle model on PULP-NN, per family and build (8 runs each: 4 shapes x 2
       "hardware-loop setups and CORE-V loads/stores (post-increment or register-indexed) in the whole program:\n")
 print("| kernel | build | hwloop setups | CORE-V ld/st | split stores (max) | Ba (max) | jumps (max) | mean resid, four terms | max | mean resid, full model | max | runs over 1% |")
 print("|---|---|---|---|---|---|---|---|---|---|---|---|")
-for _, f, *_ in FAMILIES:
+for f, *_ in MODEL_SETS:
     for b, *_ in BUILDS:
         rs = [r for r in rows if r['f'] == f and r['b'] == b]
         e4 = [abs(r['cyc'] - r['pred4']) / r['cyc'] for r in rs]; e = [abs(r['res']) / r['cyc'] for r in rs]

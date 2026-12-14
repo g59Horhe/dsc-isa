@@ -1940,16 +1940,16 @@ stages, or the depthwise stage storing channel-last directly through a
 strided store (`OSTRIDE = CH`, `DW_OUT_PTR`), which costs nothing extra
 on either ISA because the store already advances a pointer.
 
-| block variant | cycles (pad 0 / pad 1) | cycles/MAC | instructions | data reads | data writes | taken branches | split loads | model residual | checksum (pw) |
-|---|---|---|---|---|---|---|---|---|---|
-| C -O3, transform | 337,690 / 330,078 | 4.21 | 308,117 | 68,233 | 9,697 | 7,837 | 0 | +0.0% | 596 |
-| C -O3, fused store | 311,611 / 313,014 | 3.97 | 294,383 | 66,906 | 6,818 | 4,702 | 0 | +0.0% | 596 |
-| SIMD asm, RV32IMC ctrl, transform | 172,864 / 176,190 | 2.20 | 144,392 | 32,736 | 9,408 | 9,405 | 6,720 | +0.0% | 596 |
-| SIMD asm, RV32IMC ctrl, fused | 153,738 / 148,079 | 1.89 | 128,611 | 29,600 | 6,272 | 6,270 | 6,720 | +0.0% | 596 |
-| SIMD + hw loops, transform | 139,837 / 139,628 | 1.78 | 125,996 | 32,736 | 9,408 | 3,553 | 6,720 | +0.0% | 596 |
-| SIMD + hw loops, fused | 117,967 / 117,758 | 1.50 | 110,411 | 29,600 | 6,272 | 418 | 6,720 | +0.0% | 596 |
-| full Xpulp (+ clip), transform | 102,205 / 101,996 | 1.30 | 88,364 | 32,736 | 9,408 | 3,553 | 6,720 | +0.0% | 596 |
-| full Xpulp (+ clip), fused | 80,335 / 80,126 | 1.02 | 72,779 | 29,600 | 6,272 | 418 | 6,720 | +0.0% | 596 |
+| block variant | cycles (pad 0 / pad 1) | cycles/MAC | better pad | instructions | data reads | data writes | taken branches | load-use stalls | split loads | Ba | J | model residual | checksum (pw) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C -O3, transform | 337,690 / 330,078 | 4.21 | 1 | 308,117 | 68,233 | 9,697 | 7,837 | 6,272 | 0 | 15 | 0 | +0 | 596 |
+| C -O3, fused store | 311,611 / 313,014 | 3.97 | 0 | 294,383 | 66,906 | 6,818 | 4,702 | 6,272 | 0 | 1,552 | 0 | +0 | 596 |
+| SIMD asm, RV32IMC ctrl, transform | 146,688 / 153,854 | 1.87 | 0 | 128,760 | 23,328 | 9,408 | 7,837 | 0 | 2,016 | 238 | 0 | +0 | 596 |
+| SIMD asm, RV32IMC ctrl, fused | 125,743 / 127,562 | 1.60 | 0 | 112,979 | 20,192 | 6,272 | 4,702 | 0 | 2,016 | 1,344 | 0 | +0 | 596 |
+| SIMD + hw loops, transform | 123,996 / 124,205 | 1.58 | 0 | 114,844 | 23,328 | 9,408 | 3,553 | 0 | 2,016 | 30 | 0 | +0 | 596 |
+| SIMD + hw loops, fused | 102,335 / 102,126 | 1.30 | 1 | 99,259 | 20,192 | 6,272 | 418 | 0 | 2,016 | 15 | 0 | +0 | 596 |
+| full Xpulp (+ clip), transform | 86,364 / 86,573 | 1.10 | 0 | 77,212 | 23,328 | 9,408 | 3,553 | 0 | 2,016 | 30 | 0 | +0 | 596 |
+| full Xpulp (+ clip), fused | 64,703 / 64,494 | 0.82 | 1 | 61,627 | 20,192 | 6,272 | 418 | 0 | 2,016 | 15 | 0 | +0 | 596 |
 
 | quantity | value |
 |---|---|
@@ -2490,3 +2490,155 @@ only needed to change the layer or the image).
 
 Regression values: hello 38 cycles / 42; dotp 41 / 10 on Xpulp, TIMEOUT on
 baseline; scalar -O2 at 8x16x16 wait 0: 69,275 cycles, checksum 64747.
+
+
+## Requantisation with a multiplier, and the cycle model on every other zero-wait set (review round R12)
+
+Every other table here requantises with a power-of-two shift. `sw/requant.h` `REQUANT_MUL=1` multiplies, adds and
+shifts, (acc*23 + 1024) >> 11; `REQUANT_MUL=2` is a CMSIS-NN-style single-rounding high multiply (Q31 0.7071, shift 6)
+through `mulh`, five cycles on CV32E40P. The multiplier lives in `tp` (`sw/crt0.S`). With `-DREQUANT_CLIP=1` the clip
+cells keep the scalar add and shift before `cv.clip`; with `-DRQ_FUSE=1` as well they use Xpulp's `cv.addRN`. The
+three hand-written grids and -O3 C, every shape, both alignments: 720 runs (`results/wait0_rqmul{1,2}_*`), every
+checksum equal to `results/requant_mul_ref.py`, and Eq. 1 with four cycles per `mulh` exact on all 720
+(`requant_mul_model.py --align`, `wait0_rqmul_align.csv`). Clip outranks control in every cell of both schemes.
+
+# Requantisation with a real multiplier (R12)
+
+720 runs; checksum mismatches against requant_mul_ref.py: 0
+Eq. 1 with the mulh term (4 cycles each): 720 runs, exact 720, max |residual| 0.000%
+
+| mode | family | shape | hand scalar | -O3 | full Xpulp, clip | full Xpulp, fused | vs stronger baseline: shift (paper) / clip / fused | Shapley dp / ctl / clip, clip cells | fused cells | extra cycles per output: hand scalar / full Xpulp clip / fused |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 3x3 dw | 8x16x16 | 56,809 | 57,663 | 24,679 | 23,111 | 2.49x / 2.30x / 2.46x | 1.52 / 1.15 / 1.32 | 1.54 / 1.15 / 1.39 | 2.00 / 2.00 / 1.00 |
+| 1 | 3x3 dw | 16x16x16 | 113,607 | 115,320 | 49,350 | 46,214 | 2.49x / 2.30x / 2.46x | 1.52 / 1.15 / 1.32 | 1.54 / 1.15 / 1.39 | 2.00 / 2.00 / 1.00 |
+| 1 | 3x3 dw | 8x32x32 | 244,766 | 263,463 | 111,144 | 103,944 | 2.38x / 2.20x / 2.35x | 1.42 / 1.16 / 1.34 | 1.44 / 1.17 / 1.41 | 2.00 / 2.00 / 1.00 |
+| 1 | 3x3 dw | 32x8x8 | 41,058 | 40,840 | 19,460 | 18,308 | 2.23x / 2.10x / 2.23x | 1.44 / 1.12 / 1.31 | 1.45 / 1.12 / 1.38 | 2.00 / 1.86 / 0.86 |
+| 1 | 5x5 dw | 8x16x16 | 133,979 | 158,874 | 38,700 | 37,548 | 3.62x / 3.46x / 3.57x | 2.83 / 1.08 / 1.13 | 2.86 / 1.08 / 1.15 | 2.00 / 2.00 / 1.00 |
+| 1 | 5x5 dw | 16x16x16 | 267,938 | 317,768 | 77,364 | 75,060 | 3.62x / 3.46x / 3.57x | 2.83 / 1.08 / 1.13 | 2.86 / 1.08 / 1.15 | 2.00 / 2.00 / 1.00 |
+| 1 | 5x5 dw | 8x32x32 | 728,285 | 844,102 | 206,015 | 199,743 | 3.70x / 3.54x / 3.65x | 2.87 / 1.09 / 1.13 | 2.90 / 1.09 / 1.15 | 2.00 / 2.00 / 1.00 |
+| 1 | 5x5 dw | 32x8x8 | 60,230 | 78,313 | 19,878 | 19,366 | 3.14x / 3.03x / 3.11x | 2.53 / 1.07 / 1.12 | 2.55 / 1.07 / 1.14 | 2.00 / 2.00 / 1.00 |
+| 1 | 1x1 pw | 16x16x8x8 | 66,884 | 66,882 | 14,086 | 13,062 | 5.39x / 4.75x / 5.12x | 3.11 / 1.19 / 1.28 | 3.19 / 1.20 / 1.34 | 2.00 / 2.00 / 1.00 |
+| 1 | 1x1 pw | 8x8x16x16 | 85,253 | 83,098 | 20,997 | 18,949 | 4.67x / 3.96x / 4.39x | 2.32 / 1.25 / 1.40 | 2.39 / 1.27 / 1.48 | 2.00 / 2.00 / 1.00 |
+| 1 | 1x1 pw | 16x32x8x8 | 132,419 | 132,419 | 27,396 | 25,348 | 5.51x / 4.83x / 5.22x | 3.13 / 1.20 / 1.29 | 3.18 / 1.23 / 1.33 | 2.00 / 2.00 / 1.00 |
+| 1 | 1x1 pw | 16x16x16x16 | 267,784 | 276,484 | 56,327 | 52,231 | 5.39x / 4.75x / 5.13x | 3.11 / 1.19 / 1.28 | 3.19 / 1.20 / 1.34 | 2.00 / 2.00 / 1.00 |
+| 2 | 3x3 dw | 8x16x16 | 64,649 | 65,503 | 32,519 | 29,383 | 2.49x / 1.99x / 2.20x | 1.41 / 1.12 / 1.26 | 1.44 / 1.12 / 1.36 | 7.00 / 7.00 / 5.00 |
+| 2 | 3x3 dw | 16x16x16 | 129,287 | 131,000 | 65,030 | 58,758 | 2.49x / 1.99x / 2.20x | 1.41 / 1.12 / 1.26 | 1.44 / 1.12 / 1.36 | 7.00 / 7.00 / 5.00 |
+| 2 | 3x3 dw | 8x32x32 | 280,766 | 299,463 | 147,144 | 132,744 | 2.38x / 1.91x / 2.12x | 1.33 / 1.13 / 1.27 | 1.35 / 1.13 / 1.38 | 7.00 / 7.00 / 5.00 |
+| 2 | 3x3 dw | 32x8x8 | 46,818 | 46,600 | 25,220 | 22,916 | 2.23x / 1.85x / 2.03x | 1.35 / 1.10 / 1.25 | 1.37 / 1.10 / 1.35 | 7.00 / 6.86 / 4.86 |
+| 2 | 5x5 dw | 8x16x16 | 139,739 | 164,634 | 44,460 | 42,156 | 3.62x / 3.14x / 3.31x | 2.62 / 1.07 / 1.12 | 2.67 / 1.07 / 1.16 | 7.00 / 7.00 / 5.00 |
+| 2 | 5x5 dw | 16x16x16 | 279,458 | 329,288 | 88,884 | 84,276 | 3.62x / 3.14x / 3.32x | 2.62 / 1.07 / 1.12 | 2.67 / 1.07 / 1.16 | 7.00 / 7.00 / 5.00 |
+| 2 | 5x5 dw | 8x32x32 | 759,645 | 875,462 | 237,375 | 224,831 | 3.70x / 3.20x / 3.38x | 2.66 / 1.08 / 1.12 | 2.70 / 1.08 / 1.16 | 7.00 / 7.00 / 5.00 |
+| 2 | 5x5 dw | 32x8x8 | 62,790 | 80,873 | 22,438 | 21,414 | 3.14x / 2.80x / 2.93x | 2.37 / 1.06 / 1.11 | 2.41 / 1.07 / 1.14 | 7.00 / 7.00 / 5.00 |
+| 2 | 1x1 pw | 16x16x8x8 | 72,004 | 72,002 | 19,206 | 17,158 | 5.39x / 3.75x / 4.20x | 2.66 / 1.15 / 1.22 | 2.75 / 1.16 / 1.31 | 7.00 / 7.00 / 5.00 |
+| 2 | 1x1 pw | 8x8x16x16 | 95,493 | 95,491 | 31,237 | 27,141 | 4.67x / 3.06x / 3.52x | 1.98 / 1.19 / 1.30 | 2.05 / 1.21 / 1.42 | 7.00 / 7.00 / 5.00 |
+| 2 | 1x1 pw | 16x32x8x8 | 142,659 | 142,659 | 37,636 | 33,540 | 5.51x / 3.79x / 4.25x | 2.67 / 1.16 / 1.23 | 2.76 / 1.17 / 1.32 | 7.00 / 7.00 / 5.00 |
+| 2 | 1x1 pw | 16x16x16x16 | 288,264 | 296,964 | 76,807 | 68,615 | 5.39x / 3.75x / 4.20x | 2.66 / 1.15 / 1.22 | 2.76 / 1.16 / 1.31 | 7.00 / 7.00 / 5.00 |
+
+`results/align_other.py` counts B_a and J on the Zbb grid, -Os, the branch-saturation kernels, every real-data set
+and the synthetic data through the unsigned path, rebuilding every binary and asserting its cycle count
+(`wait0_align_other.csv`). With the paper's sets, PULP-NN and the multiplier runs, Eq. 1 is exact on 2,028 zero-wait
+CV32E40P runs.
+
+rebuilt 632 binaries; every one reproduces its committed cycle count
+
+| set | runs | four terms: mean / max | Eq. 1: mean / max | exact |
+|---|---|---|---|---|
+| Zbb grid | 128 | 0.72% / 5.88% | 0.000% / 0.000% | 128 / 128 |
+| -Os | 48 | 3.51% / 9.33% | 0.000% / 0.000% | 48 / 48 |
+| branch saturation | 64 | 1.23% / 5.55% | 0.000% / 0.000% | 64 / 64 |
+| real data | 296 | 1.40% / 12.07% | 0.000% / 0.000% | 296 / 296 |
+| synthetic as unsigned | 96 | 0.72% / 4.43% | 0.000% / 0.000% | 96 / 96 |
+| all | 632 | 1.30% / 12.07% | 0.000% / 0.000% | 632 / 632 |
+
+
+## The paired-output 3x3 kernel (review round R13)
+
+A referee compared this study's 3x3 kernel with PULP-NN's and found it 1.2x slower per computed MAC. PULP-NN's
+formulation computes two adjacent outputs from the same three row words, the second against the coefficient vector
+shifted by one byte. `sw/dwconv_simd_pair_asm.c` writes it by hand with this study's arithmetic: `PAIR_MERGE=0` (the
+pointer advances two bytes, so every other pair's loads are misaligned) and `PAIR_MERGE=1` (aligned words only, the odd
+pair's words merged with srli, slli, or). 352 runs in every 3x3 mode plus 32 with branch saturation and 12 block runs
+(`results/wait0_*pair*`, `wait0_block_pair_*`), every checksum equal to the other kernels', Eq. 1 exact on all of them.
+The split form is now the 3x3 grid's SIMD formulation (`clip_model.py`, `paper_tables.py` and every downstream script).
+
+best formulation per cell (3x3 depthwise, 8x16x16): (1, 0, 0): simd_pair1_asm, (1, 1, 0): simd_pair0_asm, (1, 0, 1): simd_pair1_asm, (1, 1, 1): simd_pair0_asm; Shapley datapath 2.35x, control 1.12x, clip 1.48x; datapath only 1.90x
+3x3 formulation simd_pair0_asm (8x16x16, full Xpulp): 13,734 cycles, 7.97 instructions and 0.64 split loads per output, 0.97 cycles per MAC
+3x3 formulation simd_pair1_asm (8x16x16, full Xpulp): 15,782 cycles, 9.92 instructions and 0.00 split loads per output, 1.12 cycles per MAC
+3x3 formulation simd_unal_asm (8x16x16, full Xpulp): 21,543 cycles, 11.45 instructions and 2.14 split loads per output, 1.53 cycles per MAC
+3x3 formulation simd_al_asm (8x16x16, full Xpulp): 26,751 cycles, 16.10 instructions and 0.21 split loads per output, 1.90 cycles per MAC
+with simd_pair1_asm in every SIMD cell (8x16x16): full Xpulp 3.40x; Shapley datapath 2.22x, control 1.06x, clip 1.45x
+with simd_unal_asm in every SIMD cell (8x16x16): full Xpulp 2.49x; Shapley datapath 1.58x, control 1.16x, clip 1.36x
+with simd_al_asm in every SIMD cell (8x16x16): full Xpulp 2.01x; Shapley datapath 1.45x, control 1.04x, clip 1.33x
+
+Headline 3x3: 3.91x over the hand kernel (was 2.49x), 3.97x over -O3; Shapley datapath 2.34x, control 1.13x, clip
+1.48x; split-load share 7.3% (was 15.6%). It beats PULP-NN's 3x3 kernel specialised for the shape by 1.48x per valid
+MAC. The block on it: fused full Xpulp 64,494 cycles (was 80,126); the layout transform is 25% of the accelerated block.
+Gate-level energy, 3x3 real data: 3.19x less core energy per MAC than -O3 (was 2.10x), against 3.86x in cycles.
+
+## A bit-exact layer with TFLite's requantisation (review round R15)
+
+Every other set requantises with a power-of-two shift or a stand-in multiplier, so its outputs are not a model's
+outputs. This set runs MobileNetV1's Conv2d_3_depthwise exactly as TFLite's reference kernels do.
+`sw/real/gen_bitexact.py` runs the quantised model on grace_hopper.jpg under LiteRT with `OpResolverType.BUILTIN_REF`.
+The default XNNPACK delegate rounds differently and is not used. It writes `sw/real/bx_dw3_<shape>.h` for the four
+3x3 shapes: the layer's input, weights, int32 biases, the Q31 multiplier (2080045824) and right shift (4), and the
+interpreter's own outputs. A Python model of TFLite's arithmetic is checked against the interpreter on all 13,056
+outputs before anything is written. The headers regenerate byte-identical from the model and image.
+
+`-DREQUANT_TFL=1` in `sw/requant.h` adds the bias, then SaturatingRoundingDoublingHighMul (mul, mulh, a 64-bit add of
+2^30, the shift by 31) and RoundingDivideByPOT, then the 0..255 clamp. That is 17 instructions before the clamp, one of
+them a mulh. The clamp is the branch-free sequence, or cv.clipu in the clip cells. Assembly kernels take the bias from
+tp, set once per channel (`RQ_CHANNEL`); C call sites add it in C (`RQ_B`). Each kernel compares its outputs with the
+interpreter's and reports the count that differ on AUX. `harness/collect_wait0.sh` records it as the `mismatch` row
+when `MISMATCH_ROW=1`. Without that variable and without `REQUANT_TFL`, every existing binary and dataset is unchanged.
+
+Kernels: -O3 C, the hand-written scalar kernel and the paired-output SIMD kernel in its split and merge forms, each
+over loop control x clip. That is 13 kernels at four shapes and both code alignments, 104 runs
+(`results/wait0_bx_dw3_pad{0,1}.csv`, `results/bitexact_model.py`).
+
+- All 339,456 outputs equal the interpreter's. No run has a mismatch, and every checksum equals the header's.
+- Eq. 1 with four cycles per mulh, one mulh per output, reproduces all 104 runs to the cycle
+  (`bitexact_model.py --align`, `wait0_bx_align.csv`). The zero-wait total is now 2,624 runs.
+- Full Xpulp over the stronger of the hand kernel and -O3 is 1.73x to 1.84x (split form) and 1.67x to 1.76x (merge).
+  With the shift on the same layer's real data it is 3.28x to 3.80x; on synthetic data, the paper's headline,
+  3.36x to 3.91x.
+- The scheme adds 21.0 to 21.6 cycles per output to every hand-written kernel and 21 to 24 to -O3, against the
+  shift on the same data at the better alignment. The counters split it: 17 more instructions per output (the bias
+  add and the 17-instruction sequence, less the shift it replaces) and the mulh's four extra cycles. The rest is per
+  channel: the bias set-up, 3 instructions per channel in the paired kernel, and code that GCC schedules differently
+  around the asm block (-O3 at 32x8x8 also takes 0.33 more taken branches per output). At 8x16x16 the full-Xpulp
+  kernel takes 29.8 cycles per output (3.31 per MAC), and 21.0 of them are the scheme's extra cost.
+- Shapley values over the bit-exact grid: datapath 1.44x to 1.52x, control 1.03x to 1.05x, clip 1.16x at every
+  shape. Clip still outweighs control. With the shift on the same data they are 2.17 to 2.38, 1.09 to 1.14 and 1.39
+  to 1.44.
+
+The existing real-data headers (`sw/real/dw3_*.h`, from `gen_real_data.py`) come from the default interpreter. Their
+weights are identical to these, but 33% to 40% of their activations differ, by up to 14. Both start from the same
+input tensor; the two interpreters' outputs differ from the first layer on and the difference grows with depth
+(`gen_bitexact.py` prints it: 0.2% of op 0's outputs differ, by at most 1; 46.1% of op 4's, the layer's input, by up
+to 22).
+
+`reproduce.sh` collects the set (collect stage), counts B_a and J (align stage) and runs the model (models stage).
+The same round fixed `reproduce.sh`'s `pk()`, which under `set -u` stopped at its first unset argument and so
+collected only the split form of three paired sets. Regenerated, all 153 compared outputs are identical to the
+committed ones.
+
+### The fused form: RoundingDivideByPOT as cv.addRN (review round R17)
+
+TFLite's RoundingDivideByPOT rounds half away from zero; Xpulp's `cv.addRN acc, acc, x0, E` rounds half up. The
+two agree on every non-negative value. On negative values both give at most 0, which the 0..255 clamp turns into 0,
+so the output stays bit-exact. `cv.addRN`'s rounding add cannot overflow while M0 + 2^(E-1) < 2^31, which
+`sw/requant.h` asserts. With `-DREQUANT_CLIP=1 -DRQ_FUSE=1` the clip cells replace the six-instruction rounding shift
+with this one instruction: 14 instructions per output from bias add to clamp, against 19. All 72 existing bit-exact
+binaries and the 98 grid binaries are byte-identical after the change.
+
+48 runs (`results/wait0_bxf_dw3_pad{0,1}.csv`): the scalar and paired split/merge kernels in both control modes,
+fused clip, four shapes, both alignments.
+
+- Every output equals the interpreter's: 0 of 496,128 across the 152 bit-exact runs.
+- Eq. 1 with four cycles per mulh reproduces all 152 runs (`wait0_bx_align.csv`). The zero-wait total is 2,672.
+- `cv.addRN` saves exactly 5.00 cycles per output on full Xpulp (4.93 to 5.00 on the hand clip kernel).
+- Full Xpulp over the stronger baseline: 2.06x to 2.21x (split), 1.98x to 2.10x (merge), against 1.73x to 1.84x
+  without the fusion. The shift's speedup on the same data is 1.59x to 1.73x higher than the fused bit-exact one.
+- Shapley values with the fused clip cells: datapath 1.49 to 1.57, control 1.04 to 1.06, clip 1.33 to 1.35. Crediting
+  `cv.addRN` to saturation support makes it worth more than in the power-of-two grid's clip cells relative to control.

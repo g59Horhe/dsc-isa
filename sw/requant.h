@@ -42,9 +42,62 @@
  * ReLU6 in the quantised domain. Eight instructions, no branch. */
 typedef unsigned char act_t;
 typedef unsigned char out_t;
+#if REQUANT_MUL
+#error "REQUANT_MUL is a synthetic-data measurement only"
+#endif
 #undef SHIFT
 #define SHIFT REAL_SHIFT
-#if REQUANT_CLIP
+#if REQUANT_TFL
+/* Review round R15: TFLite's uint8 requantisation, bit-exact with its reference kernels (-DREAL_HDR=real/bx_*.h, which
+ * defines real_bias[], BX_M0, BX_E and BX_ZP). out = clamp(RDBPOT(SRDHM(acc + bias, M0), E) + zp, 0, 255), where
+ *   SRDHM(a, M0) = (a*M0 + nudge) / 2^31 truncated toward zero, nudge 2^30 or 1 - 2^30 by the product's sign, which
+ *     equals floor((a*M0 + 2^30) / 2^31) for every sign (M0 > 0, so the saturating case never occurs): mul, mulh,
+ *     a 64-bit add of 2^30 with carry, and the 64-bit shift by 31;
+ *   RDBPOT(x, E) = (x >> E) + (rem > thr), rem = x & (2^E - 1), thr = (2^E - 1) / 2 + (x < 0): round half away from 0.
+ * Assembly kernels take the channel's bias from tp (RQ_CHANNEL sets it, a volatile asm at the top of each channel);
+ * C call sites add it in C (RQ_B) and use REQUANT_ASM_NB, so no non-volatile asm depends on tp.
+ * M0 is loaded with lui/addi in the sequence (no register to spare in the asm blocks). Clamp: the default branch-free
+ * 0..255 clamp, or cv.clipu with -DREQUANT_CLIP=1. */
+#if BX_ZP != 0
+#error "the bit-exact layer's output zero point is 0; a nonzero one needs an addi"
+#endif
+#define RQ_TFL_SRDHM(acc, t, u) \
+  "lui " t ",%%hi(" RQ_XS(BX_M0) ")\n addi " t "," t ",%%lo(" RQ_XS(BX_M0) ")\n" \
+  "mulh " u "," acc "," t "\n mul " acc "," acc "," t "\n" \
+  "lui " t ",0x40000\n add " acc "," acc "," t "\n sltu " t "," acc "," t "\n add " u "," u "," t "\n" \
+  "slli " u "," u ",1\n srli " acc "," acc ",31\n or " acc "," acc "," u "\n"
+#define RQ_TFL_RDBPOT(acc, t, u) \
+  "andi " t "," acc "," RQ_XS(((1 << BX_E) - 1)) "\n srli " u "," acc ",31\n addi " u "," u "," RQ_XS((((1 << BX_E) - 1) >> 1)) "\n" \
+  "slt " u "," u "," t "\n srai " acc "," acc "," RQ_XS(BX_E) "\n add " acc "," acc "," u "\n"
+#if REQUANT_CLIP && RQ_FUSE
+/* Review round R17: RoundingDivideByPOT as Xpulp's cv.addRN acc,acc,x0,E (round half up; opcode 0x5b, funct3 010,
+ * funct7 = 0b10:E). For x >= 0 it equals RDBPOT's round half away from zero; for x < 0 both are <= 0 and the clamp
+ * below makes both 0, so the output stays bit-exact. x + 2^(E-1) cannot overflow: for every int32 acc + bias,
+ * x <= ((2^31 - 1) * M0 + 2^30) / 2^31 < M0 + 1, and M0 + 2^(E-1) < 2^31 is asserted below. Clip cells only. */
+#if BX_E < 1 || BX_E > 31 || BX_M0 + (1 << (BX_E - 1)) >= 2147483647
+#error "the fused bit-exact form needs 1 <= E <= 31 and M0 + 2^(E-1) < 2^31 - 1 (no overflow in cv.addRN's rounding add)"
+#endif
+#define RQ_TFL_CORE(acc, t, u) RQ_TFL_SRDHM(acc, t, u) ".insn r 0x5b, 0x2, " RQ_XS((0x40 | BX_E)) ", " acc ", " acc ", x0\n"
+#else
+#define RQ_TFL_CORE(acc, t, u) RQ_TFL_SRDHM(acc, t, u) RQ_TFL_RDBPOT(acc, t, u)
+#endif
+#if REQUANT_CLIP && RQ_FUSE
+#define RQ_TFL_CLAMP(acc, t) ".insn r 0x2b, 0x3, 0x39, " acc ", " acc ", x9\n"
+#define RQ_N 14   /* bias add + 11 + cv.addRN + cv.clipu */
+#elif REQUANT_CLIP
+#define RQ_TFL_CLAMP(acc, t) ".insn r 0x2b, 0x3, 0x39, " acc ", " acc ", x9\n"
+#define RQ_N 19   /* bias add + 17 + cv.clipu */
+#else
+#define RQ_TFL_CLAMP(acc, t) \
+  "srai " t "," acc ",31\n xori " t "," t ",-1\n and " acc "," acc "," t "\n" \
+  "sltiu " t "," acc ",256\n addi " t "," t ",-1\n or " acc "," acc "," t "\n andi " acc "," acc ",255\n"
+#define RQ_N 25   /* bias add + 17 + 7 */
+#endif
+#define REQUANT_ASM(acc, t, u) "add " acc "," acc ",tp\n" RQ_TFL_CORE(acc, t, u) RQ_TFL_CLAMP(acc, t)
+#define REQUANT_ASM_NB(acc, t, u) RQ_TFL_CORE(acc, t, u) RQ_TFL_CLAMP(acc, t)
+#define RQ_CHANNEL(c) asm volatile ("mv tp,%0" : : "r"(real_bias[c]))
+#define RQ_B(acc, c) ((acc) + real_bias[c])
+#elif REQUANT_CLIP
 /* Xpulp cv.clipu rD, rs1, Is2: rD = clamp(rs1, 0, 2^(Is2-1)-1); Is2 = 9 -> 0..255.
  * R-type, opcode 0x2b, funct3 011, funct7 0x39, Is2 in the rs2 field (x9). */
 #define RQ_N 2
@@ -97,7 +150,54 @@ typedef signed char out_t;
 #ifndef SHIFT
 #define SHIFT 7
 #endif
-#if REQUANT_CLIP
+#if REQUANT_MUL
+/* Review measurement (2026-12-04, R12): requantisation with a real multiplier in place of the
+ * power-of-two shift. The multiplier lives in tp, set once by sw/crt0.S (GCC never allocates tp), so
+ * no kernel gains an asm operand. Synthetic data only. Saturation as in the default form (8
+ * instructions after the shift), or cv.clip with -DREQUANT_CLIP=1.
+ *   REQUANT_MUL=1, multiply-add-shift: (acc * 23 + 1024) >> 11, i.e. a scale of about 1/89 with
+ *     round-half-up (mul, addi, srai; mul is one cycle on CV32E40P).
+ *   REQUANT_MUL=2, high multiply with single rounding, as CMSIS-NN's requantize: Q31 multiplier
+ *     1518500250 (0.7071) and right shift 6, ((acc * M) >> 36 + 1) >> 1 computed exactly as
+ *     ((mulh(acc, M) >> 4) + 1) >> 1 (mulh, srai, addi, srai; mulh is five cycles).
+ * With -DREQUANT_CLIP=1 -DRQ_FUSE=1 the final add-and-shift becomes Xpulp's cv.addRN
+ * (rD = (rs1 + rs2 + 2^(Is3-1)) >>> Is3: opcode 0x5b, funct3 010, bits 31:30 = 10, Is3 in 29:25),
+ * the same arithmetic in one instruction. */
+#if REQUANT_MUL == 1
+#define RQ_MUL_TP 23
+#define RQ_PRE(acc) "mul " acc "," acc ",tp\n addi " acc "," acc ",1024\n srai " acc "," acc ",11\n"
+#define RQ_N_SAT 11   /* mul, addi, srai + 8 */
+#define RQ_N_CLIP 4
+#define RQ_FUSED(acc) "mul " acc "," acc ",tp\n .insn r 0x5b, 0x2, 0x4b, " acc ", " acc ", x0\n"   /* cv.addRN acc,acc,x0,11 */
+#elif REQUANT_MUL == 2
+#define RQ_MUL_TP 1518500250
+#define RQ_PRE(acc) "mulh " acc "," acc ",tp\n srai " acc "," acc ",4\n addi " acc "," acc ",1\n srai " acc "," acc ",1\n"
+#define RQ_N_SAT 12   /* mulh, srai, addi, srai + 8 */
+#define RQ_N_CLIP 5
+#define RQ_FUSED(acc) "mulh " acc "," acc ",tp\n .insn r 0x5b, 0x2, 0x45, " acc ", " acc ", x0\n"  /* cv.addRN acc,acc,x0,5 */
+#else
+#error "REQUANT_MUL must be 1 or 2"
+#endif
+#if REQUANT_CLIP && RQ_FUSE
+#define RQ_N 3
+#define REQUANT_ASM(acc, t, u) RQ_FUSED(acc) ".insn r 0x2b, 0x3, 0x38, " acc ", " acc ", x8\n"
+#elif REQUANT_CLIP
+#define RQ_N RQ_N_CLIP
+#define REQUANT_ASM(acc, t, u) RQ_PRE(acc) ".insn r 0x2b, 0x3, 0x38, " acc ", " acc ", x8\n"
+#else
+#define RQ_N RQ_N_SAT
+#define REQUANT_ASM(acc, t, u) \
+  RQ_PRE(acc) \
+  "addi " t "," acc ",128\n" \
+  "sltiu " t "," t ",256\n" \
+  "addi " t "," t ",-1\n" \
+  "srai " u "," acc ",31\n" \
+  "xori " u "," u ",127\n" \
+  "xor " u "," u "," acc "\n" \
+  "and " u "," u "," t "\n" \
+  "xor " acc "," acc "," u "\n"
+#endif
+#elif REQUANT_CLIP
 /* Xpulp cv.clip rD, rs1, Is2: rD = clamp(rs1, -2^(Is2-1), 2^(Is2-1)-1); Is2 = 8 -> int8.
  * R-type, opcode 0x2b, funct3 011, funct7 0x38, Is2 in the rs2 field (x8). */
 #define RQ_N 2
@@ -152,6 +252,18 @@ typedef signed char out_t;
 #ifndef RQ_INIT
 #define RQ_INIT(u) ""
 #endif
+/* RQ_CHANNEL(c): per-channel set-up at the top of each channel loop of an assembly kernel (the bit-exact mode's bias
+ * in tp); RQ_B(acc, c): what a C call site adds before requant() (its bias); REQUANT_ASM_NB: requant()'s sequence.
+ * All empty or the identity outside REQUANT_TFL, so every other build is unchanged. */
+#ifndef RQ_CHANNEL
+#define RQ_CHANNEL(c) do {} while (0)
+#endif
+#ifndef RQ_B
+#define RQ_B(acc, c) (acc)
+#endif
+#ifndef REQUANT_ASM_NB
+#define REQUANT_ASM_NB REQUANT_ASM
+#endif
 
 static inline out_t requant(int acc) {
     int t, u;
@@ -162,7 +274,7 @@ static inline out_t requant(int acc) {
     asm (REQUANT_ASM_LH("%0", "tp", "%[hi]") : "+r"(acc) : [hi]"r"(127));
     (void)t; (void)u;
 #else
-    asm (REQUANT_ASM("%0", "%1", "%2") : "+r"(acc), "=&r"(t), "=&r"(u));
+    asm (REQUANT_ASM_NB("%0", "%1", "%2") : "+r"(acc), "=&r"(t), "=&r"(u));
 #endif
     return (out_t)acc;
 }

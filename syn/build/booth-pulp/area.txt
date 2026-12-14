@@ -1,0 +1,13 @@
+cells      30247
+area       235,808.7 um^2
+NAND2 eq   62,822
+  sky130_fd_sc_hd__nand2_1                 4537
+  sky130_fd_sc_hd__o21ai_0                 2928
+  sky130_fd_sc_hd__nor2_1                  2740
+  sky130_fd_sc_hd__a21oi_1                 2525
+  sky130_fd_sc_hd__dfrtp_1                 2479
+  sky130_fd_sc_hd__xnor2_1                 1938
+  sky130_fd_sc_hd__xor2_1                  1455
+  sky130_fd_sc_hd__a22oi_1                 1136
+  sky130_fd_sc_hd__o221ai_1                828
+  sky130_fd_sc_hd__o22ai_1                 800

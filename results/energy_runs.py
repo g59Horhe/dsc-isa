@@ -23,16 +23,17 @@ SWEEP = 'syn/build/sweep-or26rc-rep2'
 OUT = os.environ.get('ENERGY_OUT', os.path.join(ROOT, 'results', 'energy_runs.csv'))   # reproduce.sh writes to results/repro/
 XP, CL = '-DXPULP_CTRL=1', '-DREQUANT_CLIP=1'
 DW, PW = '-DCH=8 -DH=16 -DW=16', '-DCI=16 -DCO=16 -DH=8 -DW=8'
+# review round R13: the 3x3 full-Xpulp kernel is the paired-output one (PAIR_MERGE defaults to 0, the split form)
 # family, data, shape, defines, real-data header, [(role, source, cflags, dataset, dataset kernel)]
 KERNELS = [
   ('dw3', 'syn', '8x16x16', DW, None, [('O3', 'sw/dwconv_opt.c', '-O3', 'wait0_eqrequant', 'scalar_O3'),
-      ('hand', 'sw/dwconv_asm.c', '-O2', 'wait0_decomp', 'scalar_asm_rv'), ('full', 'sw/dwconv_simd_asm.c', f'-O2 {XP} {CL}', 'wait0_clip_dw3', 'simd_unal_asm_xp_clip')]),
+      ('hand', 'sw/dwconv_asm.c', '-O2', 'wait0_decomp', 'scalar_asm_rv'), ('full', 'sw/dwconv_simd_pair_asm.c', f'-O2 {XP} {CL}', 'wait0_pair_dw3', 'simd_pair0_asm_xp_clip')]),
   ('dw5', 'syn', '8x16x16', DW, None, [('O3', 'sw/dwconv5.c', '-O3', 'wait0_dw5', 'dw5_C_O3'),
       ('hand', 'sw/dwconv5_os_asm.c', '-O2', 'wait0_dw5os', 'dw5_os_asm_rv'), ('full', 'sw/dwconv5_simd_asm.c', f'-O2 {XP} {CL}', 'wait0_clip_dw5', 'dw5_simd_xp_clip')]),
   ('pw', 'syn', '16x16x8x8', PW, None, [('O3', 'sw/pwconv.c', '-O3', 'wait0_pw', 'pw_C_O3'),
       ('hand', 'sw/pwconv_asm.c', '-O2', 'wait0_pw', 'pw_asm_rv'), ('full', 'sw/pwconv_simd_asm.c', f'-O2 {XP} {CL}', 'wait0_clip_pw', 'pw_simd_asm_xp_clip')]),
   ('dw3', 'real', '8x16x16', DW, 'real/dw3_8x16x16.h', [('O3', 'sw/dwconv_opt.c', '-O3', 'wait0_real_dw3', 'scalar_O3'),
-      ('hand', 'sw/dwconv_asm.c', '-O2', 'wait0_real_dw3', 'scalar_asm_rv'), ('full', 'sw/dwconv_simd_asm.c', f'-O2 {XP} {CL}', 'wait0_clip_real_dw3', 'simd_unal_asm_xp_clip')]),
+      ('hand', 'sw/dwconv_asm.c', '-O2', 'wait0_real_dw3', 'scalar_asm_rv'), ('full', 'sw/dwconv_simd_pair_asm.c', f'-O2 {XP} {CL}', 'wait0_pair_real_dw3', 'simd_pair0_asm_xp_clip')]),
   ('pw', 'real', '16x16x8x8', PW, 'real/pw_16x16x8x8.h', [('O3', 'sw/pwconv.c', '-O3', 'wait0_real_pw', 'pw_C_O3'),
       ('hand', 'sw/pwconv_asm.c', '-O2', 'wait0_real_pw', 'pw_asm_rv'), ('full', 'sw/pwconv_simd_asm.c', f'-O2 {XP} {CL}', 'wait0_clip_real_pw', 'pw_simd_asm_xp_clip')]),
 ]

@@ -31,6 +31,8 @@ for shape in $SHAPES; do
   [ -n "$m" ] && [ -n "$evl" ] || { echo "$shape,$name,plain,RUNFAIL," >> $OUT; continue; }
   for f in cycles:'MEASURED \K[0-9]+' dread:'dread=\K[0-9]+' dwrite:'dwrite=\K[0-9]+' ifetch:'ifetch=\K[0-9]+'; do IFS=: read -r k p <<< "$f"; echo "$SNAME,$name,$k,$(echo "$m" | grep -oP "$p"),$chk" >> $OUT; done
   for e in $EVENTS; do echo "$SNAME,$name,ev$e,$(echo "$evl" | grep -oP "\bev$e=\K[0-9]+"),$chk" >> $OUT; done
+  # MISMATCH_ROW=1 (review round R15, bit-exact builds): the kernel's AUX word, its count of outputs that differ from TFLite's
+  [ -n "$MISMATCH_ROW" ] && echo "$SNAME,$name,mismatch,$(echo "$r" | grep -oP '^AUX \K[0-9]+' | tail -1),$chk" >> $OUT
  done
 done
 rm -rf $D; echo DONE >> $OUT
