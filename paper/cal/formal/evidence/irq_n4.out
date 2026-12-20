@@ -1,0 +1,20 @@
+SBY 18:51:03 [irq_n4] Removing directory 'paper/cal/formal/runs/irq_n4'.
+SBY 18:51:03 [irq_n4] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/irq_n4/src/cv32e40p_fv.v'.
+SBY 18:51:03 [irq_n4] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/irq_n4/src/fv_top.sv'.
+SBY 18:51:03 [irq_n4] engine_0: aiger rIC3
+SBY 18:51:03 [irq_n4] base: starting process "cd irq_n4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:51:25 [irq_n4] base: finished (returncode=0)
+SBY 18:51:26 [irq_n4] prep: starting process "cd irq_n4/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:51:29 [irq_n4] prep: finished (returncode=0)
+SBY 18:51:29 [irq_n4] aig: starting process "cd irq_n4/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:51:36 [irq_n4] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY 18:51:36 [irq_n4] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY 18:51:36 [irq_n4] aig: finished (returncode=0)
+SBY 18:51:36 [irq_n4] engine_0: starting process "cd irq_n4; rIC3 --witness model/design_aiger.aig"
+SBY 21:51:04 [irq_n4] Reached TIMEOUT (10800 seconds). Terminating all subprocesses.
+SBY 21:51:04 [irq_n4] engine_0: terminating process
+SBY 21:51:04 [irq_n4] summary: Elapsed clock time [H:MM:SS (secs)]: 3:00:01 (10801)
+SBY 21:51:04 [irq_n4] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:31 (31)
+SBY 21:51:04 [irq_n4] summary: engine_0 (aiger rIC3) did not return a status
+SBY 21:51:04 [irq_n4] summary: engine_0 did not produce any traces
+SBY 21:51:04 [irq_n4] DONE (TIMEOUT, rc=8)

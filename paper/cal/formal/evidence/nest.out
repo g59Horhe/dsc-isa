@@ -1,0 +1,20 @@
+SBY 21:51:13 [nest] Removing directory 'paper/cal/formal/runs/nest'.
+SBY 21:51:13 [nest] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/nest/src/cv32e40p_fv.v'.
+SBY 21:51:13 [nest] Copy 'paper/cal/formal/runs/fv_nest.sv' to 'paper/cal/formal/runs/nest/src/fv_nest.sv'.
+SBY 21:51:13 [nest] engine_0: aiger rIC3
+SBY 21:51:13 [nest] base: starting process "cd nest/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:51:38 [nest] base: finished (returncode=0)
+SBY 21:51:38 [nest] prep: starting process "cd nest/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:51:42 [nest] prep: finished (returncode=0)
+SBY 21:51:42 [nest] aig: starting process "cd nest/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 21:51:48 [nest] aig: Warning: Treating undriven bit fv_nest.\clk like $anyseq.
+SBY 21:51:48 [nest] aig: Warning: Treating a total of 1 undriven bits in fv_nest like $anyseq.
+SBY 21:51:49 [nest] aig: finished (returncode=0)
+SBY 21:51:49 [nest] engine_0: starting process "cd nest; rIC3 --witness model/design_aiger.aig"
+SBY  0:51:15 [nest] Reached TIMEOUT (10800 seconds). Terminating all subprocesses.
+SBY  0:51:15 [nest] engine_0: terminating process
+SBY  0:51:15 [nest] summary: Elapsed clock time [H:MM:SS (secs)]: 3:00:01 (10801)
+SBY  0:51:15 [nest] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:31 (31)
+SBY  0:51:15 [nest] summary: engine_0 (aiger rIC3) did not return a status
+SBY  0:51:15 [nest] summary: engine_0 did not produce any traces
+SBY  0:51:15 [nest] DONE (TIMEOUT, rc=8)

@@ -1,0 +1,26 @@
+[options]
+mode prove
+depth 80
+multiclock off
+timeout 10800
+
+[engines]
+aiger rIC3
+
+[script]
+read -formal cv32e40p_fv.v
+read -formal fv_nest.sv
+chparam -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set KW 2 fv_nest
+prep -flatten -top fv_nest
+async2sync
+opt -full
+techmap
+opt -fast
+memory_map -formal
+simplemap
+setundef -anyseq
+opt_clean
+
+[files]
+cv32e40p_fv.v
+fv_nest.sv

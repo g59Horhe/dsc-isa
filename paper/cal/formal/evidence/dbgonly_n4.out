@@ -1,0 +1,15 @@
+SBY  3:25:28 [dbgonly_n4] Removing directory 'paper/cal/formal/runs/dbgonly_n4'.
+SBY  3:25:28 [dbgonly_n4] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/dbgonly_n4/src/cv32e40p_fv.v'.
+SBY  3:25:28 [dbgonly_n4] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/dbgonly_n4/src/fv_top.sv'.
+SBY  3:25:28 [dbgonly_n4] engine_0: aiger rIC3
+SBY  3:25:28 [dbgonly_n4] base: starting process "cd dbgonly_n4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  3:25:36 [dbgonly_n4] base: finished (returncode=0)
+SBY  3:25:36 [dbgonly_n4] prep: starting process "cd dbgonly_n4/model; yosys -ql design_prep.log design_prep.ys"
+SBY  3:25:37 [dbgonly_n4] prep: finished (returncode=0)
+SBY  3:25:37 [dbgonly_n4] aig: starting process "cd dbgonly_n4/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  3:25:39 [dbgonly_n4] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY  3:25:39 [dbgonly_n4] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY  3:25:40 [dbgonly_n4] aig: finished (returncode=0)
+SBY  3:25:40 [dbgonly_n4] engine_0: starting process "cd dbgonly_n4; rIC3 --witness model/design_aiger.aig"
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY  3:33:21 [dbgonly_n4] engine_0: terminating process

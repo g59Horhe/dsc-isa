@@ -1,0 +1,22 @@
+18a19,24
+> #ifndef RVC_BODY
+> #define RVC_BODY 0
+> #endif
+> #ifndef HWL_WORDS
+> #define HWL_WORDS (3*(21+RQ_N)+1)
+> #endif
+157c163,166
+<               HWLOOP0("%[cnt]", RQ_XS(3*(21+RQ_N)+1))   /* 3 pixels x (3 loads + 18 + requant) + 1 */
+---
+>               HWLOOP0("%[cnt]", XS(HWL_WORDS))
+> #if RVC_BODY
+>               ".option rvc\n"
+> #endif
+163a173,179
+> #if NEG_END == 1   /* c.mv at end-8, c.mv at end-6, 32-bit at end-4 */
+>               "mv %[t],%[acc]\n" "mv %[t],%[acc]\n" LBA_INC("%[t]","%[r0]","0")
+> #elif NEG_END == 2 /* c.mv, 32-bit at end-10, c.mv at end-6, 32-bit at end-4: nothing at end-8 */
+>               "mv %[t],%[acc]\n" LBA_INC("%[t]","%[r0]","0") "mv %[t],%[acc]\n" LBA_INC("%[t]","%[r0]","0")
+> #elif NEG_END == 3 /* control: c.mv, c.mv, then 32-bit at end-8 and end-4 */
+>               "mv %[t],%[acc]\n" "mv %[t],%[acc]\n" LBA_INC("%[t]","%[r0]","0") LBA_INC("%[t]","%[r0]","0")
+> #endif

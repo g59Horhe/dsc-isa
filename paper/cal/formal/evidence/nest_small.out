@@ -1,0 +1,2 @@
+SBY  3:24:47 [nest_small] Removing directory 'paper/cal/formal/runs/nest_small'.
+SBY  3:24:47 [nest_small] ERROR: Missing mode. Please specify a `mode` in the [options] section.

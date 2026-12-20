@@ -1,0 +1,108 @@
+SBY 16:12:17 [wit_nest_dbg] Removing directory 'paper/cal/formal/runs/wit_nest_dbg'.
+SBY 16:12:17 [wit_nest_dbg] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/wit_nest_dbg/src/cv32e40p_fv.v'.
+SBY 16:12:17 [wit_nest_dbg] Copy 'paper/cal/formal/runs/fv_nest.sv' to 'paper/cal/formal/runs/wit_nest_dbg/src/fv_nest.sv'.
+SBY 16:12:17 [wit_nest_dbg] engine_0: aiger rIC3
+SBY 16:12:17 [wit_nest_dbg] base: starting process "cd wit_nest_dbg/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:12:45 [wit_nest_dbg] base: finished (returncode=0)
+SBY 16:12:46 [wit_nest_dbg] prep: starting process "cd wit_nest_dbg/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:12:50 [wit_nest_dbg] prep: finished (returncode=0)
+SBY 16:12:50 [wit_nest_dbg] aig: starting process "cd wit_nest_dbg/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 16:12:58 [wit_nest_dbg] aig: Warning: Treating undriven bit fv_nest.\clk like $anyseq.
+SBY 16:12:58 [wit_nest_dbg] aig: Warning: Treating a total of 1 undriven bits in fv_nest like $anyseq.
+SBY 16:12:59 [wit_nest_dbg] aig: finished (returncode=0)
+SBY 16:12:59 [wit_nest_dbg] engine_0: starting process "cd wit_nest_dbg; rIC3 --witness model/design_aiger.aig"
+SBY 16:36:41 [wit_nest_dbg] engine_0: finished (returncode=10)
+SBY 16:36:41 [wit_nest_dbg] engine_0: Status returned by engine: FAIL
+SBY 16:36:41 [wit_nest_dbg] smt2: starting process "cd wit_nest_dbg/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:36:41 [wit_nest_dbg] engine_0: starting process "cd wit_nest_dbg; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY 16:36:41 [wit_nest_dbg] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 16:36:41 [wit_nest_dbg] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 16:36:41 [wit_nest_dbg] engine_0: Converted 66 time steps.
+SBY 16:36:41 [wit_nest_dbg] engine_0: finished (returncode=0)
+SBY 16:36:42 [wit_nest_dbg] smt2: finished (returncode=0)
+SBY 16:36:42 [wit_nest_dbg] engine_0: starting process "cd wit_nest_dbg; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY 16:36:42 [wit_nest_dbg] engine_0: ##   0:00:00  Solver: yices
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 0..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 1..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 2..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 3..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 4..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 5..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 6..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 7..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 8..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 9..
+SBY 16:37:36 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 10..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 11..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 12..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 13..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 14..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 15..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:54  Skipping step 16..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 17..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 18..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 19..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 20..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 21..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 22..
+SBY 16:37:37 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 23..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 24..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 25..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 26..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 27..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:55  Skipping step 28..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 29..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 30..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 31..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 32..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 33..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 34..
+SBY 16:37:38 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 35..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 36..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 37..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 38..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 39..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 40..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:56  Skipping step 41..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 42..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 43..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 44..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 45..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 46..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 47..
+SBY 16:37:39 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 48..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 49..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 50..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 51..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 52..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:57  Skipping step 53..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 54..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 55..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 56..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 57..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 58..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 59..
+SBY 16:37:40 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 60..
+SBY 16:37:41 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 61..
+SBY 16:37:41 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 62..
+SBY 16:37:41 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 63..
+SBY 16:37:41 [wit_nest_dbg] engine_0: ##   0:00:58  Skipping step 64..
+SBY 16:37:41 [wit_nest_dbg] engine_0: ##   0:00:59  Checking assertions in step 65..
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  BMC failed!
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Value for anyconst fv_nest.sz (fv_nest.sv:41.31-41.33): 121
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Value for anyconst fv_nest.c1 (fv_nest.sv:44.31-44.33): 1
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Value for anyconst fv_nest.c0 (fv_nest.sv:43.31-43.33): 2
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Value for anyconst fv_nest.kind (fv_nest.sv:42.34-42.38): 14124
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Assert failed in fv_nest: fv_nest.sv:299.21-299.55 (_witness_.assert_fv_nest_sv_299_assert_1253)
+SBY 16:37:43 [wit_nest_dbg] engine_0: ##   0:01:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 16:38:34 [wit_nest_dbg] engine_0: ##   0:01:52  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 16:38:34 [wit_nest_dbg] engine_0: ##   0:01:52  Writing trace to constraints file: engine_0/trace.smtc
+SBY 16:38:35 [wit_nest_dbg] engine_0: ##   0:01:52  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 16:38:40 [wit_nest_dbg] engine_0: ##   0:01:57  Status: FAILED
+SBY 16:38:40 [wit_nest_dbg] engine_0: finished (returncode=1)
+SBY 16:38:40 [wit_nest_dbg] summary: Elapsed clock time [H:MM:SS (secs)]: 0:26:22 (1582)
+SBY 16:38:40 [wit_nest_dbg] summary: Elapsed process time [H:MM:SS (secs)]: 0:15:53 (953)
+SBY 16:38:40 [wit_nest_dbg] summary: engine_0 (aiger rIC3) returned FAIL
+SBY 16:38:40 [wit_nest_dbg] summary: counterexample trace: wit_nest_dbg/engine_0/trace.vcd
+SBY 16:38:40 [wit_nest_dbg] summary:   failed assertion fv_nest._witness_.assert_fv_nest_sv_299_assert_1253 at fv_nest.sv:299.21-299.55 step 65
+SBY 16:38:40 [wit_nest_dbg] DONE (FAIL, rc=2)

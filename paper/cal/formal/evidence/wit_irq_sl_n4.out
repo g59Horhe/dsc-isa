@@ -1,0 +1,72 @@
+SBY 15:57:32 [wit_irq_sl_n4] Removing directory 'paper/cal/formal/runs/wit_irq_sl_n4'.
+SBY 15:57:32 [wit_irq_sl_n4] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/wit_irq_sl_n4/src/cv32e40p_fv.v'.
+SBY 15:57:32 [wit_irq_sl_n4] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/wit_irq_sl_n4/src/fv_top.sv'.
+SBY 15:57:32 [wit_irq_sl_n4] engine_0: aiger rIC3
+SBY 15:57:32 [wit_irq_sl_n4] base: starting process "cd wit_irq_sl_n4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:57:40 [wit_irq_sl_n4] base: finished (returncode=0)
+SBY 15:57:40 [wit_irq_sl_n4] prep: starting process "cd wit_irq_sl_n4/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:57:41 [wit_irq_sl_n4] prep: finished (returncode=0)
+SBY 15:57:41 [wit_irq_sl_n4] aig: starting process "cd wit_irq_sl_n4/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 15:57:43 [wit_irq_sl_n4] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY 15:57:43 [wit_irq_sl_n4] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY 15:57:43 [wit_irq_sl_n4] aig: finished (returncode=0)
+SBY 15:57:43 [wit_irq_sl_n4] engine_0: starting process "cd wit_irq_sl_n4; rIC3 --witness model/design_aiger.aig"
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: finished (returncode=10)
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: Status returned by engine: FAIL
+SBY 16:04:22 [wit_irq_sl_n4] smt2: starting process "cd wit_irq_sl_n4/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: starting process "cd wit_irq_sl_n4; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: Converted 31 time steps.
+SBY 16:04:22 [wit_irq_sl_n4] engine_0: finished (returncode=0)
+SBY 16:04:23 [wit_irq_sl_n4] smt2: finished (returncode=0)
+SBY 16:04:23 [wit_irq_sl_n4] engine_0: starting process "cd wit_irq_sl_n4; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY 16:04:23 [wit_irq_sl_n4] engine_0: ##   0:00:00  Solver: yices
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 0..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 1..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 2..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 3..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 4..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 5..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 6..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 7..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 8..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 9..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 10..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 11..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 12..
+SBY 16:05:36 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 13..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:13  Skipping step 14..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 15..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 16..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 17..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 18..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 19..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 20..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 21..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 22..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 23..
+SBY 16:05:37 [wit_irq_sl_n4] engine_0: ##   0:01:14  Skipping step 24..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Skipping step 25..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Skipping step 26..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Skipping step 27..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Skipping step 28..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Skipping step 29..
+SBY 16:05:38 [wit_irq_sl_n4] engine_0: ##   0:01:15  Checking assertions in step 30..
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  BMC failed!
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  Value for anyconst fv_top.sz_any (fv_top.sv:63.30-63.36): 12
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  Value for anyconst fv_top.cnt_any (fv_top.sv:65.30-65.37): 2
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  Value for anyconst fv_top.kind_any (fv_top.sv:64.33-64.41): 143
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  Assert failed in fv_top: fv_top.sv:307.21-307.53 (_witness_.assert_fv_top_sv_307_assert_766)
+SBY 16:05:39 [wit_irq_sl_n4] engine_0: ##   0:01:16  Writing trace to VCD file: engine_0/trace.vcd
+SBY 16:06:02 [wit_irq_sl_n4] engine_0: ##   0:01:39  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 16:06:02 [wit_irq_sl_n4] engine_0: ##   0:01:39  Writing trace to constraints file: engine_0/trace.smtc
+SBY 16:06:02 [wit_irq_sl_n4] engine_0: ##   0:01:39  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 16:06:05 [wit_irq_sl_n4] engine_0: ##   0:01:42  Status: FAILED
+SBY 16:06:06 [wit_irq_sl_n4] engine_0: finished (returncode=1)
+SBY 16:06:06 [wit_irq_sl_n4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:08:33 (513)
+SBY 16:06:06 [wit_irq_sl_n4] summary: Elapsed process time [H:MM:SS (secs)]: 0:05:01 (301)
+SBY 16:06:06 [wit_irq_sl_n4] summary: engine_0 (aiger rIC3) returned FAIL
+SBY 16:06:06 [wit_irq_sl_n4] summary: counterexample trace: wit_irq_sl_n4/engine_0/trace.vcd
+SBY 16:06:06 [wit_irq_sl_n4] summary:   failed assertion fv_top._witness_.assert_fv_top_sv_307_assert_766 at fv_top.sv:307.21-307.53 step 30
+SBY 16:06:06 [wit_irq_sl_n4] DONE (FAIL, rc=2)

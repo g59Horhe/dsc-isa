@@ -1,0 +1,20 @@
+SBY  2:12:34 [xcheck_suprove] Removing directory 'paper/cal/formal/runs/xcheck_suprove'.
+SBY  2:12:34 [xcheck_suprove] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/xcheck_suprove/src/cv32e40p_fv.v'.
+SBY  2:12:34 [xcheck_suprove] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/xcheck_suprove/src/fv_top.sv'.
+SBY  2:12:34 [xcheck_suprove] engine_0: aiger suprove
+SBY  2:12:34 [xcheck_suprove] base: starting process "cd xcheck_suprove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  2:12:57 [xcheck_suprove] base: finished (returncode=0)
+SBY  2:12:57 [xcheck_suprove] prep: starting process "cd xcheck_suprove/model; yosys -ql design_prep.log design_prep.ys"
+SBY  2:13:01 [xcheck_suprove] prep: finished (returncode=0)
+SBY  2:13:01 [xcheck_suprove] aig: starting process "cd xcheck_suprove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  2:13:08 [xcheck_suprove] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY  2:13:08 [xcheck_suprove] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY  2:13:08 [xcheck_suprove] aig: finished (returncode=0)
+SBY  2:13:08 [xcheck_suprove] engine_0: starting process "cd xcheck_suprove; suprove model/design_aiger.aig"
+SBY  3:23:54 [xcheck_suprove] engine_0: finished (returncode=0)
+SBY  3:23:54 [xcheck_suprove] engine_0: Status returned by engine: UNKNOWN
+SBY  3:23:54 [xcheck_suprove] summary: Elapsed clock time [H:MM:SS (secs)]: 1:11:19 (4279)
+SBY  3:23:54 [xcheck_suprove] summary: Elapsed process time [H:MM:SS (secs)]: 9:56:11 (35771)
+SBY  3:23:54 [xcheck_suprove] summary: engine_0 (aiger suprove) returned UNKNOWN
+SBY  3:23:54 [xcheck_suprove] summary: engine_0 did not produce any traces
+SBY  3:23:54 [xcheck_suprove] DONE (UNKNOWN, rc=4)

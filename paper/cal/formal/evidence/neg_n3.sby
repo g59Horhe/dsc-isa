@@ -1,0 +1,25 @@
+[options]
+mode prove
+depth 80
+multiclock off
+
+[engines]
+aiger rIC3
+
+[script]
+read -formal cv32e40p_fv.v
+read -formal fv_top.sv
+chparam -set N 3 -set CMAX 3 -set RELAX 0 -set KW 2 fv_top
+prep -flatten -top fv_top
+async2sync
+opt -full
+techmap
+opt -fast
+memory_map -formal
+simplemap
+setundef -anyseq
+opt_clean
+
+[files]
+cv32e40p_fv.v
+fv_top.sv

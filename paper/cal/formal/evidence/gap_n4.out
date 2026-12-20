@@ -1,0 +1,20 @@
+SBY  0:51:24 [gap_n4] Removing directory 'paper/cal/formal/runs/gap_n4'.
+SBY  0:51:24 [gap_n4] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/gap_n4/src/cv32e40p_fv.v'.
+SBY  0:51:24 [gap_n4] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/gap_n4/src/fv_top.sv'.
+SBY  0:51:24 [gap_n4] engine_0: aiger rIC3
+SBY  0:51:24 [gap_n4] base: starting process "cd gap_n4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  0:51:49 [gap_n4] base: finished (returncode=0)
+SBY  0:51:49 [gap_n4] prep: starting process "cd gap_n4/model; yosys -ql design_prep.log design_prep.ys"
+SBY  0:51:52 [gap_n4] prep: finished (returncode=0)
+SBY  0:51:52 [gap_n4] aig: starting process "cd gap_n4/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  0:52:00 [gap_n4] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY  0:52:00 [gap_n4] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY  0:52:01 [gap_n4] aig: finished (returncode=0)
+SBY  0:52:01 [gap_n4] engine_0: starting process "cd gap_n4; rIC3 --witness model/design_aiger.aig"
+SBY  1:50:34 [gap_n4] engine_0: finished (returncode=20)
+SBY  1:50:34 [gap_n4] engine_0: Status returned by engine: PASS
+SBY  1:50:34 [gap_n4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:59:09 (3549)
+SBY  1:50:34 [gap_n4] summary: Elapsed process time [H:MM:SS (secs)]: 0:28:19 (1699)
+SBY  1:50:34 [gap_n4] summary: engine_0 (aiger rIC3) returned PASS
+SBY  1:50:34 [gap_n4] summary: engine_0 did not produce any traces
+SBY  1:50:34 [gap_n4] DONE (PASS, rc=0)

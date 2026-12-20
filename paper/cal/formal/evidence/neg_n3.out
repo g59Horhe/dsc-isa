@@ -1,0 +1,52 @@
+SBY 15:42:57 [neg_n3] Removing directory 'paper/cal/formal/runs/neg_n3'.
+SBY 15:42:57 [neg_n3] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/neg_n3/src/cv32e40p_fv.v'.
+SBY 15:42:57 [neg_n3] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/neg_n3/src/fv_top.sv'.
+SBY 15:42:57 [neg_n3] engine_0: aiger rIC3
+SBY 15:42:57 [neg_n3] base: starting process "cd neg_n3/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:43:05 [neg_n3] base: finished (returncode=0)
+SBY 15:43:05 [neg_n3] prep: starting process "cd neg_n3/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:43:06 [neg_n3] prep: finished (returncode=0)
+SBY 15:43:06 [neg_n3] aig: starting process "cd neg_n3/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 15:43:08 [neg_n3] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY 15:43:08 [neg_n3] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY 15:43:09 [neg_n3] aig: finished (returncode=0)
+SBY 15:43:09 [neg_n3] engine_0: starting process "cd neg_n3; rIC3 --witness model/design_aiger.aig"
+SBY 15:43:45 [neg_n3] engine_0: finished (returncode=10)
+SBY 15:43:45 [neg_n3] engine_0: Status returned by engine: FAIL
+SBY 15:43:45 [neg_n3] smt2: starting process "cd neg_n3/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:43:45 [neg_n3] engine_0: starting process "cd neg_n3; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY 15:43:45 [neg_n3] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 15:43:45 [neg_n3] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 15:43:45 [neg_n3] engine_0: Converted 11 time steps.
+SBY 15:43:45 [neg_n3] engine_0: finished (returncode=0)
+SBY 15:43:45 [neg_n3] smt2: finished (returncode=0)
+SBY 15:43:45 [neg_n3] engine_0: starting process "cd neg_n3; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY 15:43:45 [neg_n3] engine_0: ##   0:00:00  Solver: yices
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 0..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 1..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 2..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 3..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 4..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 5..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 6..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 7..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 8..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Skipping step 9..
+SBY 15:44:15 [neg_n3] engine_0: ##   0:00:30  Checking assertions in step 10..
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  BMC failed!
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  Value for anyconst fv_top.sz_any (fv_top.sv:63.30-63.36): 1
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  Value for anyconst fv_top.cnt_any (fv_top.sv:65.30-65.37): 3
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  Value for anyconst fv_top.kind_any (fv_top.sv:64.33-64.41): 63
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  Assert failed in fv_top: fv_top.sv:298.7-298.20 (_witness_.assert_fv_top_sv_298_assert_658)
+SBY 15:44:16 [neg_n3] engine_0: ##   0:00:30  Writing trace to VCD file: engine_0/trace.vcd
+SBY 15:44:18 [neg_n3] engine_0: ##   0:00:33  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 15:44:18 [neg_n3] engine_0: ##   0:00:33  Writing trace to constraints file: engine_0/trace.smtc
+SBY 15:44:18 [neg_n3] engine_0: ##   0:00:33  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 15:44:20 [neg_n3] engine_0: ##   0:00:35  Status: FAILED
+SBY 15:44:20 [neg_n3] engine_0: finished (returncode=1)
+SBY 15:44:20 [neg_n3] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:23 (83)
+SBY 15:44:20 [neg_n3] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:10 (70)
+SBY 15:44:20 [neg_n3] summary: engine_0 (aiger rIC3) returned FAIL
+SBY 15:44:20 [neg_n3] summary: counterexample trace: neg_n3/engine_0/trace.vcd
+SBY 15:44:20 [neg_n3] summary:   failed assertion fv_top._witness_.assert_fv_top_sv_298_assert_658 at fv_top.sv:298.7-298.20 step 10
+SBY 15:44:20 [neg_n3] DONE (FAIL, rc=2)

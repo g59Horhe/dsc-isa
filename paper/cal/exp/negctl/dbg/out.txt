@@ -1,0 +1,23 @@
+== NEG_END=1
+first exit with count 3 at cycle 28740; before it:
+  28733 000002c6
+  28734 000002c8
+  28735 000002cc
+  28736 000002d0
+  28737 000002d4
+  28738 000002d6
+  28739 000002d8
+  28740 000002dc
+first issue at 0 after start, cycle 28897; before it:
+== NEG_END=2
+first exit with count 3 at cycle 28742; before it:
+  28734 000002c8
+  28735 000002cc
+  28736 000002d0
+  28737 000002d4
+  28738 000002d6
+  28740 000002da
+  28741 000002dc
+  28742 000002e0
+first issue at 0 after start, cycle 28827; before it:
+== NEG_END=3

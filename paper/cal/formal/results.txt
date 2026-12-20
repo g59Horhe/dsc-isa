@@ -1,0 +1,29 @@
+# name | testbench | mode | expected | status | wall s | steps (cex/cover) | verdict | parameters
+spec_n3 | fv_top | prove | PASS | PASS | 935 |  | ok | -set N 3 -set CMAX 3 -set RELAX 1 -set KW 2
+rel_n4 | fv_top | prove | PASS | PASS | 2572 |  | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set KW 2
+rel_n5 | fv_top | prove | PASS | PASS | 7929 |  | ok | -set N 5 -set CMAX 3 -set RELAX 1 -set KW 2
+rel_n6 | fv_top | prove | PASS | TIMEOUT | 10801 |  | UNEXPECTED | -set N 6 -set CMAX 3 -set RELAX 1 -set KW 2
+irq_n4 | fv_top | prove | PASS | TIMEOUT | 10801 |  | UNEXPECTED | -set N 4 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set KW 2
+irq_n5 | fv_top | prove | PASS | TIMEOUT | 10801 |  | UNEXPECTED | -set N 5 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set KW 2
+nest | fv_nest | prove | PASS | TIMEOUT | 10801 |  | UNEXPECTED | -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set KW 2
+nest_irq | fv_nest | prove | PASS | TIMEOUT | 10801 |  | UNEXPECTED | -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set IRQ 1 -set DBG 1 -set KW 2
+gap_n4 | fv_top | prove | PASS | PASS | 3549 |  | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set WMAX 2 -set GAP 16 -set KW 2
+irqonly_n4 | fv_top | prove | PASS | NONE | -1 |  | UNEXPECTED | -set N 4 -set CMAX 2 -set RELAX 1 -set IRQ 1 -set KW 2
+dbgonly_n4 | fv_top | prove | PASS | NONE | -1 |  | UNEXPECTED | -set N 4 -set CMAX 2 -set RELAX 1 -set DBG 1 -set KW 2
+nest_small | fv_nest | prove | PASS | NONE | -1 |  | UNEXPECTED | -set NA 0 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set KW 2
+xcheck_ric3 | fv_top | prove | PASS | PASS | 1304 |  | ok | -set N 4 -set FIXED 1 -set SZV 12 -set KINDV 110 -set CNTV 2 -set RELAX 1 -set KW 2
+xcheck_suprove | fv_top | prove | PASS | UNKNOWN | 4279 |  | UNEXPECTED | -set N 4 -set FIXED 1 -set SZV 12 -set KINDV 110 -set CNTV 2 -set RELAX 1 -set KW 2
+neg_n3 | fv_top | prove | FAIL | FAIL | 83 | 10 | ok | -set N 3 -set CMAX 3 -set RELAX 0 -set KW 2
+neg_n4 | fv_top | prove | FAIL | FAIL | 83 | 12 | ok | -set N 4 -set CMAX 3 -set RELAX 0 -set KW 2
+neg_irq_n4 | fv_top | prove | FAIL | FAIL | 326 | 18 | ok | -set N 4 -set CMAX 3 -set RELAX 0 -set IRQ 1 -set DBG 1 -set KW 2
+neg_nest_inner | fv_nest | prove | FAIL | FAIL | 180 | 20 | ok | -set NA 1 -set NB 4 -set NC 3 -set C0MAX 2 -set C1MAX 2 -set RELAX 2 -set KW 2
+neg_nest_tail | fv_nest | prove | FAIL | FAIL | 268 | 20 | ok | -set NA 1 -set NB 4 -set NC 3 -set C0MAX 2 -set C1MAX 2 -set RELAX 3 -set KW 2
+cov_rel_n4 | fv_top | cover | PASS | PASS | 59 | 12 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set KW 2
+wit_irq_n4 | fv_top | prove | FAIL | FAIL | 442 | 30 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 2 -set KW 2
+wit_dbg_n4 | fv_top | prove | FAIL | FAIL | 324 | 30 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 3 -set KW 2
+wit_irq_sl_n4 | fv_top | prove | FAIL | FAIL | 513 | 30 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 4 -set KW 2
+wit_dbg_l_n4 | fv_top | prove | FAIL | FAIL | 868 | 43 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 5 -set KW 2
+wit_nest | fv_nest | prove | FAIL | FAIL | 182 | 17 | ok | -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set WIT 1 -set KW 2
+wit_nest_irq | fv_nest | prove | FAIL | FAIL | 592 | 30 | ok | -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 2 -set KW 2
+wit_nest_dbg | fv_nest | prove | FAIL | FAIL | 1582 | 65 | ok | -set NA 1 -set NB 4 -set NC 2 -set C0MAX 2 -set C1MAX 2 -set RELAX 1 -set IRQ 1 -set DBG 1 -set WIT 3 -set KW 2
+cov_gap_n4 | fv_top | cover | PASS | PASS | 58 | 12 | ok | -set N 4 -set CMAX 3 -set RELAX 1 -set WMAX 2 -set GAP 16 -set KW 2

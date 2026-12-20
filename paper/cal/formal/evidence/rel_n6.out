@@ -1,0 +1,20 @@
+SBY 17:20:17 [rel_n6] Removing directory 'paper/cal/formal/runs/rel_n6'.
+SBY 17:20:17 [rel_n6] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/rel_n6/src/cv32e40p_fv.v'.
+SBY 17:20:17 [rel_n6] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/rel_n6/src/fv_top.sv'.
+SBY 17:20:17 [rel_n6] engine_0: aiger rIC3
+SBY 17:20:17 [rel_n6] base: starting process "cd rel_n6/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 17:20:41 [rel_n6] base: finished (returncode=0)
+SBY 17:20:41 [rel_n6] prep: starting process "cd rel_n6/model; yosys -ql design_prep.log design_prep.ys"
+SBY 17:20:45 [rel_n6] prep: finished (returncode=0)
+SBY 17:20:45 [rel_n6] aig: starting process "cd rel_n6/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 17:20:51 [rel_n6] aig: Warning: Treating undriven bit fv_top.\clk like $anyseq.
+SBY 17:20:51 [rel_n6] aig: Warning: Treating a total of 1 undriven bits in fv_top like $anyseq.
+SBY 17:20:52 [rel_n6] aig: finished (returncode=0)
+SBY 17:20:52 [rel_n6] engine_0: starting process "cd rel_n6; rIC3 --witness model/design_aiger.aig"
+SBY 20:20:19 [rel_n6] Reached TIMEOUT (10800 seconds). Terminating all subprocesses.
+SBY 20:20:19 [rel_n6] engine_0: terminating process
+SBY 20:20:19 [rel_n6] summary: Elapsed clock time [H:MM:SS (secs)]: 3:00:01 (10801)
+SBY 20:20:19 [rel_n6] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:31 (31)
+SBY 20:20:19 [rel_n6] summary: engine_0 (aiger rIC3) did not return a status
+SBY 20:20:19 [rel_n6] summary: engine_0 did not produce any traces
+SBY 20:20:19 [rel_n6] DONE (TIMEOUT, rc=8)

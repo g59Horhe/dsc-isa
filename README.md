@@ -1,3 +1,9 @@
+# CAL research artifact · v1.0-cal-submission
+
+[Start here for CAL code, data and verification](paper/cal/README.md). The remaining instructions below describe the TC baseline at v1.3-tc-submission.
+
+---
+
 # Where an ISA extension's speedup comes from
 
 A counter-validated measurement of the Xpulp extension on CV32E40P for the

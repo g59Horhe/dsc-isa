@@ -1,0 +1,63 @@
+SBY 15:47:37 [neg_nest_tail] Removing directory 'paper/cal/formal/runs/neg_nest_tail'.
+SBY 15:47:37 [neg_nest_tail] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/neg_nest_tail/src/cv32e40p_fv.v'.
+SBY 15:47:37 [neg_nest_tail] Copy 'paper/cal/formal/runs/fv_nest.sv' to 'paper/cal/formal/runs/neg_nest_tail/src/fv_nest.sv'.
+SBY 15:47:37 [neg_nest_tail] engine_0: aiger rIC3
+SBY 15:47:37 [neg_nest_tail] base: starting process "cd neg_nest_tail/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:48:02 [neg_nest_tail] base: finished (returncode=0)
+SBY 15:48:02 [neg_nest_tail] prep: starting process "cd neg_nest_tail/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:48:06 [neg_nest_tail] prep: finished (returncode=0)
+SBY 15:48:06 [neg_nest_tail] aig: starting process "cd neg_nest_tail/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 15:48:13 [neg_nest_tail] aig: Warning: Treating undriven bit fv_nest.\clk like $anyseq.
+SBY 15:48:13 [neg_nest_tail] aig: Warning: Treating a total of 1 undriven bits in fv_nest like $anyseq.
+SBY 15:48:13 [neg_nest_tail] aig: finished (returncode=0)
+SBY 15:48:13 [neg_nest_tail] engine_0: starting process "cd neg_nest_tail; rIC3 --witness model/design_aiger.aig"
+SBY 15:50:35 [neg_nest_tail] engine_0: finished (returncode=10)
+SBY 15:50:35 [neg_nest_tail] engine_0: Status returned by engine: FAIL
+SBY 15:50:35 [neg_nest_tail] smt2: starting process "cd neg_nest_tail/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:50:35 [neg_nest_tail] engine_0: starting process "cd neg_nest_tail; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY 15:50:35 [neg_nest_tail] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 15:50:35 [neg_nest_tail] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 15:50:35 [neg_nest_tail] engine_0: Converted 21 time steps.
+SBY 15:50:35 [neg_nest_tail] engine_0: finished (returncode=0)
+SBY 15:50:35 [neg_nest_tail] smt2: finished (returncode=0)
+SBY 15:50:35 [neg_nest_tail] engine_0: starting process "cd neg_nest_tail; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY 15:50:35 [neg_nest_tail] engine_0: ##   0:00:00  Solver: yices
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 0..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 1..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 2..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 3..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 4..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 5..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 6..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 7..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 8..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 9..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 10..
+SBY 15:51:45 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 11..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 12..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 13..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 14..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 15..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 16..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:10  Skipping step 17..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:11  Skipping step 18..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:11  Skipping step 19..
+SBY 15:51:46 [neg_nest_tail] engine_0: ##   0:01:11  Checking assertions in step 20..
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:11  BMC failed!
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:11  Value for anyconst fv_nest.sz (fv_nest.sv:41.31-41.33): 159
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:11  Value for anyconst fv_nest.c1 (fv_nest.sv:44.31-44.33): 2
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:11  Value for anyconst fv_nest.c0 (fv_nest.sv:43.31-43.33): 1
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:11  Value for anyconst fv_nest.kind (fv_nest.sv:42.34-42.38): 2878
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:12  Assert failed in fv_nest: fv_nest.sv:291.7-291.20 (_witness_.assert_fv_nest_sv_291_assert_1357)
+SBY 15:51:47 [neg_nest_tail] engine_0: ##   0:01:12  Writing trace to VCD file: engine_0/trace.vcd
+SBY 15:52:02 [neg_nest_tail] engine_0: ##   0:01:27  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 15:52:02 [neg_nest_tail] engine_0: ##   0:01:27  Writing trace to constraints file: engine_0/trace.smtc
+SBY 15:52:02 [neg_nest_tail] engine_0: ##   0:01:27  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 15:52:05 [neg_nest_tail] engine_0: ##   0:01:30  Status: FAILED
+SBY 15:52:05 [neg_nest_tail] engine_0: finished (returncode=1)
+SBY 15:52:05 [neg_nest_tail] summary: Elapsed clock time [H:MM:SS (secs)]: 0:04:28 (268)
+SBY 15:52:05 [neg_nest_tail] summary: Elapsed process time [H:MM:SS (secs)]: 0:04:01 (241)
+SBY 15:52:05 [neg_nest_tail] summary: engine_0 (aiger rIC3) returned FAIL
+SBY 15:52:05 [neg_nest_tail] summary: counterexample trace: neg_nest_tail/engine_0/trace.vcd
+SBY 15:52:05 [neg_nest_tail] summary:   failed assertion fv_nest._witness_.assert_fv_nest_sv_291_assert_1357 at fv_nest.sv:291.7-291.20 step 20
+SBY 15:52:05 [neg_nest_tail] DONE (FAIL, rc=2)

@@ -1,0 +1,39 @@
+SBY 16:20:27 [cov_gap_n4] Removing directory 'paper/cal/formal/runs/cov_gap_n4'.
+SBY 16:20:27 [cov_gap_n4] Copy 'paper/cal/formal/runs/cv32e40p_fv.v' to 'paper/cal/formal/runs/cov_gap_n4/src/cv32e40p_fv.v'.
+SBY 16:20:27 [cov_gap_n4] Copy 'paper/cal/formal/runs/fv_top.sv' to 'paper/cal/formal/runs/cov_gap_n4/src/fv_top.sv'.
+SBY 16:20:27 [cov_gap_n4] engine_0: smtbmc yices
+SBY 16:20:27 [cov_gap_n4] base: starting process "cd cov_gap_n4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:20:52 [cov_gap_n4] base: finished (returncode=0)
+SBY 16:20:52 [cov_gap_n4] prep: starting process "cd cov_gap_n4/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:20:56 [cov_gap_n4] prep: finished (returncode=0)
+SBY 16:20:56 [cov_gap_n4] smt2: starting process "cd cov_gap_n4/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:20:57 [cov_gap_n4] smt2: finished (returncode=0)
+SBY 16:20:57 [cov_gap_n4] engine_0: starting process "cd cov_gap_n4; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 120  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 16:20:57 [cov_gap_n4] engine_0: ##   0:00:00  Solver: yices
+SBY 16:20:59 [cov_gap_n4] engine_0: ##   0:00:01  Checking cover reachability in step 0..
+SBY 16:21:01 [cov_gap_n4] engine_0: ##   0:00:03  Checking cover reachability in step 1..
+SBY 16:21:02 [cov_gap_n4] engine_0: ##   0:00:04  Checking cover reachability in step 2..
+SBY 16:21:03 [cov_gap_n4] engine_0: ##   0:00:06  Checking cover reachability in step 3..
+SBY 16:21:05 [cov_gap_n4] engine_0: ##   0:00:07  Checking cover reachability in step 4..
+SBY 16:21:06 [cov_gap_n4] engine_0: ##   0:00:09  Checking cover reachability in step 5..
+SBY 16:21:08 [cov_gap_n4] engine_0: ##   0:00:10  Checking cover reachability in step 6..
+SBY 16:21:09 [cov_gap_n4] engine_0: ##   0:00:12  Checking cover reachability in step 7..
+SBY 16:21:11 [cov_gap_n4] engine_0: ##   0:00:13  Checking cover reachability in step 8..
+SBY 16:21:13 [cov_gap_n4] engine_0: ##   0:00:15  Checking cover reachability in step 9..
+SBY 16:21:14 [cov_gap_n4] engine_0: ##   0:00:17  Checking cover reachability in step 10..
+SBY 16:21:16 [cov_gap_n4] engine_0: ##   0:00:18  Checking cover reachability in step 11..
+SBY 16:21:17 [cov_gap_n4] engine_0: ##   0:00:20  Checking cover reachability in step 12..
+SBY 16:21:18 [cov_gap_n4] engine_0: ##   0:00:20  Reached cover statement in step 12 at fv_top: fv_top.sv:312.5-312.23 (_witness_.cover_fv_top_sv_312_cover_792)
+SBY 16:21:18 [cov_gap_n4] engine_0: ##   0:00:20  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 16:21:24 [cov_gap_n4] engine_0: ##   0:00:27  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 16:21:24 [cov_gap_n4] engine_0: ##   0:00:27  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 16:21:24 [cov_gap_n4] engine_0: ##   0:00:27  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 16:21:25 [cov_gap_n4] engine_0: ##   0:00:27  Status: passed
+SBY 16:21:26 [cov_gap_n4] engine_0: finished (returncode=0)
+SBY 16:21:26 [cov_gap_n4] engine_0: Status returned by engine: pass
+SBY 16:21:26 [cov_gap_n4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:58 (58)
+SBY 16:21:26 [cov_gap_n4] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:52 (52)
+SBY 16:21:26 [cov_gap_n4] summary: engine_0 (smtbmc yices) returned pass
+SBY 16:21:26 [cov_gap_n4] summary: cover trace: cov_gap_n4/engine_0/trace0.vcd
+SBY 16:21:26 [cov_gap_n4] summary:   reached cover statement fv_top._witness_.cover_fv_top_sv_312_cover_792 at fv_top.sv:312.5-312.23 step 12
+SBY 16:21:26 [cov_gap_n4] DONE (PASS, rc=0)
